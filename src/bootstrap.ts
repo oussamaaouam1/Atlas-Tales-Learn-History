@@ -7,6 +7,9 @@ import { applyLayoutDirection } from './providers/LanguageProvider';
 import { SPLASH_ICON_COUNT } from './features/onboarding/onboardingArt';
 import { loadPreferences, loadRtlSyncAttempt, saveRtlSyncAttempt, takeSplashIconIndex } from './services/preferences';
 import { reloadApp } from './services/reload';
+import { deleteAllDownloads, listDownloads } from './services/offline';
+import { loadIsPro } from './services/pro';
+import { shouldPurgeDownloads } from './features/offline/offlineLogic';
 
 export interface BootState {
   language: Language;
@@ -35,6 +38,14 @@ export async function bootstrap(): Promise<BootState | null> {
       return null;
     }
     console.warn(`[bootstrap] Layout direction could not be switched to ${target}.`);
+  }
+
+  // If Pro has ended, offline copies are removed on this launch; streaming keeps working (§7.3).
+  try {
+    const isPro = await loadIsPro();
+    if (shouldPurgeDownloads(isPro, (await listDownloads()).length)) deleteAllDownloads();
+  } catch {
+    // Never block the app start on storage housekeeping.
   }
 
   const splashIcon = await takeSplashIconIndex(SPLASH_ICON_COUNT);

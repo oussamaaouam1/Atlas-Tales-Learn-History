@@ -7,13 +7,15 @@ import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
 import { tokens } from '../../theme/tokens';
 import { guideNavigator } from '../onboarding/onboardingArt';
+import type { RootScreenProps } from '../../navigation/types';
+import { DownloadsSection } from './DownloadsSection';
 import { LanguagePicker } from './LanguagePicker';
 
 /**
  * Settings / parent portal. Phase 1: language switch, with the language guide pointing at the
  * cards (owner, BACKLOG #23). Parent gate arrives in Phase 7.
  */
-export function SettingsScreen() {
+export function SettingsScreen({ navigation }: RootScreenProps<'Settings'>) {
   const { t, language, setLanguage } = useLanguage();
   const { ownerKey, status } = useSession();
   const { height: screenHeight } = useWindowDimensions();
@@ -30,6 +32,7 @@ export function SettingsScreen() {
             {t('settings.language')}
           </AppText>
           <LanguagePicker selected={language} onSelect={(next) => void setLanguage(next)} />
+          <DownloadsSection onPlay={(slug) => navigation.navigate('Reader', { slug })} />
           {/* Technical install ID on one small line (always left-to-right). */}
           <AppText variant="caption" color="textMuted" selectable numberOfLines={1} style={{ writingDirection: 'ltr' }}>
             {t('settings.installId')}: {ownerKey ?? '…'} · {status}
@@ -44,5 +47,5 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.color.background },
   row: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: tokens.spacing.md, paddingHorizontal: tokens.spacing.lg },
   scroll: { flex: 1, alignSelf: 'stretch' },
-  content: { gap: tokens.spacing.sm, paddingVertical: tokens.spacing.sm, maxWidth: 560, width: '100%', alignSelf: 'center', flexGrow: 1, justifyContent: 'center' },
+  content: { gap: tokens.spacing.sm, paddingVertical: tokens.spacing.md, maxWidth: 560, width: '100%', alignSelf: 'center' },
 });

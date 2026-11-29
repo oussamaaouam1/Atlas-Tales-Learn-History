@@ -137,3 +137,6 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - Phase 4 closed. Follow-ups: Arabic pages 17–18 narration; #44 music (parked); #48 safe re-uploads before launch.
 
 ## 2026-11-29 - Phase 5 (offline) started
+- Built: tested offline logic (prefetch window, sliding download order, local-first story data, sizes, Pro-expiry purge); file storage under documentDirectory/stories/<storyId>/<lang>/ with a manifest written last; app-wide download manager (keeps running when the card closes); story card Download button with progress and PRO badge; Settings downloads manager (list, size, play offline, delete, total) and a development-only Pro test switch (placeholder until Phase 7); reader opens after the first page's narration and next pages' art are cached (2 s cap), keeps 3 pages ahead cached (art + narration), plays local files first, resumes offline from the phone's saved page, and switches to the downloaded language when offline; downloads removed at launch when not Pro.
+- Server-side refusal of downloads without Pro needs signed URLs and real entitlements: Phase 7.
+- Validation: typecheck; 142 tests (99 app, 43 server); Android export bundles. Device acceptance pending (under 2 s on 4G; airplane-mode playback).

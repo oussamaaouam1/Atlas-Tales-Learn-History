@@ -79,3 +79,21 @@ export async function saveReaderPrefs(prefs: ReaderPrefs): Promise<void> {
   const current = await loadReaderPrefs();
   await AsyncStorage.setItem(READER_KEY, JSON.stringify({ ...current, ...prefs }));
 }
+
+/** Last page per story on this phone, so resume also works offline (§7.3). */
+const PAGES_KEY = 'atlas.lastPages';
+export async function loadLocalPage(slug: string): Promise<number | null> {
+  try {
+    const map = JSON.parse((await AsyncStorage.getItem(PAGES_KEY)) ?? '{}') as Record<string, unknown>;
+    const page = map[slug];
+    return typeof page === 'number' && Number.isInteger(page) && page > 0 ? page : null;
+  } catch {
+    return null;
+  }
+}
+export async function saveLocalPage(slug: string, page: number | null): Promise<void> {
+  const map = JSON.parse((await AsyncStorage.getItem(PAGES_KEY)) ?? '{}') as Record<string, number>;
+  if (page === null) delete map[slug];
+  else map[slug] = page;
+  await AsyncStorage.setItem(PAGES_KEY, JSON.stringify(map));
+}

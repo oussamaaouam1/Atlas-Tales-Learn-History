@@ -19,7 +19,9 @@ import type { Language } from '../../i18n/languages';
 import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
-import { loadReaderPrefs, saveReaderPrefs } from '../../services/preferences';
+import { cacheAudio, cachedAudio, findDownload, type DownloadManifest } from '../../services/offline';
+import { loadLocalPage, loadReaderPrefs, saveLocalPage, saveReaderPrefs } from '../../services/preferences';
+import { prefetchPages } from '../offline/offlineLogic';
 import { tokens } from '../../theme/tokens';
 import { guideExplorer } from '../onboarding/onboardingArt';
 import { ImageSequencer } from './ImageSequencer';
@@ -56,7 +58,14 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   // Landscape phones have a camera cutout on one side only: mirror the larger inset so cards stay centred (#45).
   const insets = useSafeAreaInsets();
   const sideInset = Math.max(insets.left, insets.right);
-  const data = useQuery(api.stories.getStory, { slug });
+  const remote = useQuery(api.stories.getStory, { slug });
+  // Local first (§7.3): a downloaded copy opens with no connection; otherwise the live story.
+  const [download, setDownload] = useState<DownloadManifest | null | undefined>(undefined);
+  useEffect(() => {
+    findDownload(slug).then(setDownload).catch(() => setDownload(null));
+  }, [slug]);
+  // The manifest stores exactly the getStory result with local file URIs, so the shapes match.
+  const data = (download?.data as unknown as typeof remote) ?? remote;
   const saved = useQuery(api.progress.get, installToken ? { installToken, slug } : 'skip');
   const saveProgress = useMutation(api.progress.save);
   const completeStory = useMutation(api.progress.complete);
@@ -93,12 +102,45 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     void saveReaderPrefs({ storyLanguage: value });
   };
 
-  // Resume where the reader stopped (§7.2); a finished story starts again from page 1.
+  // Resume where the reader stopped (§7.2): the server's saved page, or this phone's when offline.
+  // A finished story starts again from page 1. Never wait more than 1.5 s for the server.
+  const [localPage, setLocalPage] = useState<number | null | undefined>(undefined);
+  const [serverWaitOver, setServerWaitOver] = useState(false);
   useEffect(() => {
-    if (page !== null || !data) return;
-    if (installToken && saved === undefined) return;
-    setPage(saved && !saved.completed ? saved.currentPage : 1);
-  }, [data, saved, installToken, page]);
+    void loadLocalPage(slug).then(setLocalPage);
+    const timer = setTimeout(() => setServerWaitOver(true), 1500);
+    return () => clearTimeout(timer);
+  }, [slug]);
+  useEffect(() => {
+    if (page !== null || !data || localPage === undefined) return;
+    if (installToken && saved === undefined && !serverWaitOver) return;
+    const fromServer = saved ? (saved.completed ? 1 : saved.currentPage) : null;
+    setPage(fromServer ?? localPage ?? 1);
+  }, [data, saved, installToken, page, localPage, serverWaitOver]);
+
+  // Offline with a downloaded copy: read it in the language that was downloaded (its narration is local).
+  useEffect(() => {
+    if (download && remote === undefined && serverWaitOver && download.language !== storyLanguage) setStoryLanguage(download.language);
+  }, [download, remote, serverWaitOver]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Open after the first pages are ready (§7.3): this page's narration and the next pages' art,
+  // capped at 2 s so a slow network never blocks the story.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (ready || page === null || !data) return;
+    let alive = true;
+    const firstAudio = data.pages.find((p) => p.page === page)?.audio[storyLanguage].url;
+    const art = prefetchPages(page, data.pages.length, 2)
+      .flatMap((p) => imagesForPage(data.images, p).map((i) => i.url))
+      .filter((url) => url.startsWith('http'));
+    const work = Promise.all([firstAudio ? cacheAudio(firstAudio) : Promise.resolve(''), art.length ? Image.prefetch(art) : Promise.resolve(true)]);
+    void Promise.race([work, new Promise((resolve) => setTimeout(resolve, 2000))]).then(() => {
+      if (alive) setReady(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [ready, page, data, storyLanguage]);
 
   const story = data?.story;
   const pages = useMemo(() => [...(data?.pages ?? [])].sort((a, b) => a.page - b.page), [data]);
@@ -117,11 +159,12 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     void setAudioModeAsync({ playsInSilentMode: true });
   }, []);
   useEffect(() => {
-    if (!audioUrl) return;
-    player.replace({ uri: audioUrl });
+    if (!audioUrl || !ready) return;
+    // Cached or downloaded file when available, else stream (§7.3 local first).
+    player.replace({ uri: cachedAudio(audioUrl) ?? audioUrl });
     if (playing && !chapterBreak) player.play();
-    // Only when the page or language changes; play/pause has its own effect.
-  }, [audioUrl]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Only when the page, language or readiness changes; play/pause has its own effect.
+  }, [audioUrl, ready]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (playing && !chapterBreak) player.play();
     else player.pause();
@@ -145,13 +188,21 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     if (page === null || !installToken) return;
     saveProgress({ installToken, slug, page }).catch(() => undefined);
   }, [page, installToken, slug, saveProgress]);
+  useEffect(() => {
+    if (page !== null) void saveLocalPage(slug, page);
+  }, [page, slug]);
 
-  // Prefetch the next page's art so it is ready (§7.3 streaming).
+  // Keep the next 3 pages ready while reading (§7.3 streaming): art and this language's narration.
   useEffect(() => {
     if (page === null || !data) return;
-    const next = imagesForPage(data.images, page + 1).map((i) => i.url);
-    if (next.length) void Image.prefetch(next);
-  }, [page, data]);
+    const ahead = prefetchPages(page, data.pages.length, 3).slice(1);
+    const art = ahead.flatMap((p) => imagesForPage(data.images, p).map((i) => i.url)).filter((url) => url.startsWith('http'));
+    if (art.length) void Image.prefetch(art);
+    for (const p of ahead) {
+      const url = data.pages.find((x) => x.page === p)?.audio[storyLanguage].url;
+      if (url) void cacheAudio(url);
+    }
+  }, [page, data, storyLanguage]);
 
   const goNext = useCallback(() => {
     if (page === null || !story) return;
@@ -160,6 +211,7 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     else if (action.type === 'chapterBreak') setChapterBreak(action);
     else {
       if (installToken) completeStory({ installToken, slug }).catch(() => undefined);
+      void saveLocalPage(slug, null); // finished: start from page 1 next time
       navigation.replace('End', { slug });
     }
   }, [page, story, pageCount, chapters, installToken, completeStory, slug, navigation]);
@@ -188,7 +240,7 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
       </View>
     );
   }
-  if (!story || page === null) {
+  if (!story || page === null || !ready) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={tokens.color.primary} accessibilityLabel={t('common.loading')} />

@@ -12,6 +12,8 @@ import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
 import { tokens } from '../../theme/tokens';
+import { startDownload, useDownloadState } from '../../services/downloadManager';
+import { useIsPro } from '../../services/pro';
 import { chapterMinutes, sortedChapters } from '../reader/readerLogic';
 
 /**
@@ -31,6 +33,23 @@ export function StoryCardSheet({ navigation, route }: RootScreenProps<'StoryCard
   const minutes = Math.max(1, Math.round(durations.reduce((s, d) => s + d, 0) / 60));
   const chapters = sortedChapters(story?.chapters ?? []);
   const resumeChapter = progress && !progress.completed && progress.currentPage > 1 ? progress.currentChapter : null;
+
+  // Downloads (Pro, §7.3): the whole story in the current language, pages near the reader first.
+  const isPro = useIsPro();
+  const download = useDownloadState(slug, language);
+  const startOrUpsell = () => {
+    if (!isPro) {
+      navigation.navigate('Paywall');
+      return;
+    }
+    if (result) startDownload(result, language, progress?.currentPage ?? 1);
+  };
+  const downloadLabel =
+    download.state === 'done'
+      ? t('offline.downloaded')
+      : download.state === 'downloading'
+        ? t('offline.downloading', { percent: formatter.format(download.percent) })
+        : t('offline.download');
 
   return (
     <View
@@ -92,10 +111,38 @@ export function StoryCardSheet({ navigation, route }: RootScreenProps<'StoryCard
                   );
                 })}
               </View>
-              <Button
-                label={resumeChapter ? t('story.continueChapter', { n: formatter.format(resumeChapter) }) : t('story.start')}
-                onPress={() => navigation.replace('Reader', { slug })}
-              />
+              <View style={styles.actions}>
+                <View style={styles.flex}>
+                  <Button
+                    label={resumeChapter ? t('story.continueChapter', { n: formatter.format(resumeChapter) }) : t('story.start')}
+                    onPress={() => navigation.replace('Reader', { slug })}
+                  />
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={downloadLabel}
+                  accessibilityState={{ busy: download.state === 'downloading', disabled: download.state === 'done' }}
+                  onPress={startOrUpsell}
+                  style={({ pressed }) => [styles.download, download.state === 'done' && styles.downloadDone, pressed && styles.pressed]}
+                >
+                  <Icon name={download.state === 'done' ? 'check' : 'download'} size={18} color={download.state === 'done' ? tokens.color.success : tokens.color.primary} />
+                  <AppText variant="caption" bold color={download.state === 'done' ? 'success' : 'primary'}>
+                    {downloadLabel}
+                  </AppText>
+                  {!isPro && (
+                    <View style={styles.pro}>
+                      <AppText variant="caption" bold color="textOnPrimary" style={styles.proText}>
+                        PRO
+                      </AppText>
+                    </View>
+                  )}
+                </Pressable>
+              </View>
+              {download.state === 'error' && (
+                <AppText variant="caption" color="danger">
+                  {t('offline.failed')}
+                </AppText>
+              )}
             </View>
           </>
         )}
@@ -135,4 +182,20 @@ const styles = StyleSheet.create({
   badge: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: '#E1EAFB' },
   badgeDone: { backgroundColor: tokens.color.success },
   flex: { flex: 1 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: tokens.spacing.sm },
+  download: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 52,
+    paddingHorizontal: tokens.spacing.md,
+    borderRadius: tokens.radius.md,
+    borderWidth: 1.5,
+    borderColor: tokens.color.primary,
+    backgroundColor: tokens.color.surface,
+  },
+  downloadDone: { borderColor: tokens.color.success },
+  pressed: { opacity: 0.85 },
+  pro: { paddingHorizontal: 6, borderRadius: tokens.radius.pill, backgroundColor: tokens.color.pro },
+  proText: { fontSize: 10, lineHeight: 14 },
 });

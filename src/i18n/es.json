@@ -112,5 +112,17 @@
     "scoreGood": "¡Bien hecho! La historia está llena de sorpresas.",
     "upNext": "A continuación",
     "backToMap": "Volver al mapa"
+  },
+  "offline": {
+    "download": "Descargar",
+    "downloading": "Descargando… {{percent}} %",
+    "downloaded": "Descargada",
+    "delete": "Eliminar",
+    "downloads": "Descargas",
+    "empty": "Aún no hay historias descargadas. Usa Descargar en la ficha de una historia (Pro).",
+    "play": "Reproducir",
+    "total": "{{count}} historias · {{size}}",
+    "failed": "La descarga falló. Revisa tu conexión e inténtalo de nuevo.",
+    "devPro": "Pro (interruptor de prueba, solo versiones de desarrollo)"
   }
 }

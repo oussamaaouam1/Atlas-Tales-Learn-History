@@ -112,5 +112,17 @@
     "scoreGood": "Well done! History is full of surprises.",
     "upNext": "Up next",
     "backToMap": "Back to the map"
+  },
+  "offline": {
+    "download": "Download",
+    "downloading": "Downloading… {{percent}}%",
+    "downloaded": "Downloaded",
+    "delete": "Delete",
+    "downloads": "Downloads",
+    "empty": "No downloaded stories yet. Use Download on a story card (Pro).",
+    "play": "Play",
+    "total": "{{count}} stories · {{size}}",
+    "failed": "Download failed. Check your connection and try again.",
+    "devPro": "Pro (test switch, development builds only)"
   }
 }

@@ -112,5 +112,17 @@
     "scoreGood": "Bien joué ! L'histoire est pleine de surprises.",
     "upNext": "À suivre",
     "backToMap": "Retour à la carte"
+  },
+  "offline": {
+    "download": "Télécharger",
+    "downloading": "Téléchargement… {{percent}} %",
+    "downloaded": "Téléchargée",
+    "delete": "Supprimer",
+    "downloads": "Téléchargements",
+    "empty": "Aucune histoire téléchargée. Utilise Télécharger sur une fiche d’histoire (Pro).",
+    "play": "Lire",
+    "total": "{{count}} histoires · {{size}}",
+    "failed": "Échec du téléchargement. Vérifie ta connexion et réessaie.",
+    "devPro": "Pro (interrupteur de test, versions de développement)"
   }
 }

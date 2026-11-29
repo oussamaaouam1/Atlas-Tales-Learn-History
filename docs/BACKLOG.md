@@ -54,4 +54,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 46 | 2026-11-20 | Player: show the text line by line (one sentence at a time) so the screen is not saturated | done | Current sentence only, follows the narration, fades in, word highlight inside; steady two-line height. |
 | 47 | 2026-11-29 | R2 layout: stories/<slug>/cover.webp, images/1..N.webp, audio/AR|FR|ES|EN/<page>.m4a; migrate existing stories | done | Version tag ?v=<hash> in stored URLs for cache busting. |
 | 48 | 2026-11-29 | Before launch: safe re-uploads of live stories (per-file retry, "incomplete" warning, staging folder then switch) | todo | Low risk now; do before real users. |
-| 49 | 2026-11-29 | Phase 5 (offline) approved | doing | |
+| 49 | 2026-11-29 | Phase 5 (offline) approved | doing | Built; owner device test (download, airplane mode, delete) pending. |

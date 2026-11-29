@@ -1,7 +1,7 @@
 import Svg, { Path, Rect } from 'react-native-svg';
 
 /** Icons from the design token sheet: 24 grid, 2 pt rounded stroke. Directional ones mirror via DirectionalIcon. */
-export type IconName = 'home' | 'textSize' | 'moon' | 'chapters' | 'play' | 'pause' | 'close' | 'text' | 'wave' | 'check' | 'wrong' | 'bulb' | 'book';
+export type IconName = 'home' | 'textSize' | 'moon' | 'chapters' | 'play' | 'pause' | 'close' | 'text' | 'wave' | 'check' | 'wrong' | 'bulb' | 'book' | 'download' | 'trash';
 
 interface IconProps {
   name: IconName;
@@ -46,6 +46,8 @@ export function Icon({ name, size = 24, color }: IconProps) {
           <Path d="M9 17h6M10 20h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" {...stroke} />
         </>
       )}
+      {name === 'download' && <Path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" {...stroke} />}
+      {name === 'trash' && <Path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" {...stroke} />}
       {name === 'book' && <Path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10" {...stroke} />}
     </Svg>
   );
