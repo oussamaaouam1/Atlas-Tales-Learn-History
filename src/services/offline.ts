@@ -27,10 +27,18 @@ function ensure(dir: Directory) {
   if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
 }
 
+/**
+ * Downloads into a temporary .part file and renames it when complete, so a half-downloaded file is never
+ * mistaken for a finished one (a partial narration file plays silence).
+ */
 async function downloadTo(url: string, file: File) {
   if (file.exists && file.size > 0) return;
   ensure(file.parentDirectory);
-  await File.downloadFileAsync(url, file, { idempotent: true });
+  const part = new File(file.parentDirectory, `${file.name}.part`);
+  if (part.exists) part.delete();
+  await File.downloadFileAsync(url, part, { idempotent: true });
+  if (file.exists) file.delete();
+  part.moveSync(file);
 }
 
 /**
@@ -128,6 +136,7 @@ function cacheName(url: string): string {
 /** Local URI for a narration file if it is already cached, else null (synchronous check). */
 export function cachedAudio(url: string): string | null {
   if (!url.startsWith('http')) return url; // already a local file (downloaded story)
+  if (inFlight.has(url)) return null; // still downloading: stream it instead
   const file = new File(Paths.cache, 'narration', cacheName(url));
   return file.exists && file.size > 0 ? file.uri : null;
 }
@@ -151,4 +160,13 @@ export function cacheAudio(url: string): Promise<string> {
   })();
   inFlight.set(url, job);
   return job;
+}
+
+/** Clears the narration cache once per cache version (v2 drops partial files saved before the .part fix). */
+export function resetNarrationCacheIfOld(version = 'v2'): void {
+  const dir = new Directory(Paths.cache, 'narration');
+  const marker = new File(Paths.cache, `narration-${version}.marker`);
+  if (marker.exists) return;
+  if (dir.exists) dir.delete();
+  marker.create({ intermediates: true, overwrite: true });
 }

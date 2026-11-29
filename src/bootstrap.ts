@@ -7,7 +7,7 @@ import { applyLayoutDirection } from './providers/LanguageProvider';
 import { SPLASH_ICON_COUNT } from './features/onboarding/onboardingArt';
 import { loadPreferences, loadRtlSyncAttempt, saveRtlSyncAttempt, takeSplashIconIndex } from './services/preferences';
 import { reloadApp } from './services/reload';
-import { deleteAllDownloads, listDownloads } from './services/offline';
+import { deleteAllDownloads, listDownloads, resetNarrationCacheIfOld } from './services/offline';
 import { loadIsPro } from './services/pro';
 import { shouldPurgeDownloads } from './features/offline/offlineLogic';
 
@@ -42,6 +42,7 @@ export async function bootstrap(): Promise<BootState | null> {
 
   // If Pro has ended, offline copies are removed on this launch; streaming keeps working (§7.3).
   try {
+    resetNarrationCacheIfOld();
     const isPro = await loadIsPro();
     if (shouldPurgeDownloads(isPro, (await listDownloads()).length)) deleteAllDownloads();
   } catch {
