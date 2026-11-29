@@ -5,10 +5,10 @@ Start here in a new session. Read [CLAUDE.md](../CLAUDE.md), [BUILD_GUIDE.md](..
 Repo: `main` on github.com/oussamaaouam1/Atlas-Tales-Learn-History (clean, every checkpoint pushed).
 
 ## Where we are
-- Phases 0–4 **accepted** by the owner. **Phase 5 (offline) is built and in owner device testing.**
-- Next after Phase 5 sign-off: Phase 6 (stamps, passport, streaks, weekly releases). RevenueCat/AdMob (Phase 7) last.
+- Phases 0–5 **accepted** by the owner (Phase 5 offline accepted 2026-11-29).
+- **Now: Phase 6 (stamps, passport, streaks, weekly releases, "new" badges)** — plan sent, awaiting owner approval. RevenueCat/AdMob (Phase 7) last.
 
-## Phase 5 status (owner retest pending)
+## Phase 5 summary (accepted)
 - Streaming: reader opens after first page narration + next art are cached (2 s cap); 3 pages ahead cached.
 - Downloads (Pro): story card Download (app language); `documentDirectory/stories/<storyId>/media/` (shared art) +
   `<lang>/{manifest.json, audio/<page>.m4a}`; app-wide manager (`src/services/downloadManager.ts`); Settings list/size/
@@ -17,8 +17,7 @@ Repo: `main` on github.com/oussamaaouam1/Atlas-Tales-Learn-History (clean, every
   an in-screen offer to download it (`LanguageDownloadModal`, overlay — NOT a native Modal: a second Modal while the
   sheet closes froze iOS, BACKLOG #53).
 - Fixed: half-downloaded cache files (.part then rename, #50); offline silence from language mismatch (#51).
-- Owner to verify: language-switch offer no longer freezes; download second language; airplane mode plays both.
-- Acceptance: story opens < 2 s on 4G; downloaded story plays in airplane mode (owner confirmed for one language).
+- Acceptance: story opens < 2 s on 4G; downloaded story plays in airplane mode (owner confirmed, two languages).
 
 ## Test story & content pipeline
 - `test-tariq-711` ("The Mountain of Tariq"), 18 pages, paper-cut art (GPT image gen via Codex threads on the bb
