@@ -1,18 +1,43 @@
-# Atlas Tales development handoff
+# Atlas Tales — handoff (updated 2026-11-29)
 
-Start here after returning to the main Claude chat. The checkout is on `main` in the [Atlas Tales Learn History repository](https://github.com/oussamaaouam1/Atlas-Tales-Learn-History). Read [CLAUDE.md](../CLAUDE.md), [BUILD_GUIDE.md](../BUILD_GUIDE.md), and [PROGRESS.md](PROGRESS.md) before continuing. Commit and push each verified checkpoint, as requested by the owner.
+Start here in a new session. Read [CLAUDE.md](../CLAUDE.md), [BUILD_GUIDE.md](../BUILD_GUIDE.md),
+[PROGRESS.md](PROGRESS.md) and the owner instruction sheet [BACKLOG.md](BACKLOG.md) before editing.
+Repo: `main` on github.com/oussamaaouam1/Atlas-Tales-Learn-History (clean, every checkpoint pushed).
 
-## What was done
+## Where we are
+- Phases 0–4 **accepted** by the owner. **Phase 5 (offline) is built and in owner device testing.**
+- Next after Phase 5 sign-off: Phase 6 (stamps, passport, streaks, weekly releases). RevenueCat/AdMob (Phase 7) last.
 
-1. **Phase 0 and 1.** Set up Expo Go, landscape orientation, navigation, locale switching, anonymous installs and the Convex development backend. Applied the Bright Explorer design tokens and separate Arabic text sizing. The owner verified landscape, navigation, Arabic RTL and install registration on a phone. Exact Baloo fonts remain a design follow-up.
-2. **Phase 2.** Built Zod validation, fixture generation, versioned R2 uploads and authenticated Convex upserts. Added indexed content tables, paginated map results and release scheduling. Uploaded `placeholder-one` and `placeholder-two` to development. Each returned 32 pages, 40 images and 128 audio references. Sample cover, image and audio files loaded from R2. The repo includes a two-second silent M4A, so future fixture generation works without FFmpeg. The setup and commands are in [CONTENT_PIPELINE.md](CONTENT_PIPELINE.md). This checkpoint was pushed as `c3ffc5a`.
-3. **Phase 3 map checkpoint.** Used the Round 3 map frame from the supplied design ZIP for floating labels, compass and route details, pin styling, and the story sheet. Generated seven independent transparent continent layers with built-in GPT ImageGen. Africa has dunes, savanna, a lion, and an elephant. The other six have their own terrain and details. The optimized WebP files are in [assets/map](../assets/map), with prompts in [assets/_prompts](../assets/_prompts).
-4. **Map interaction.** Tapping a continent opens an animated zoom view with pan and pinch. A story pin lifts the continent slightly and opens a preview with live cover, localized title and hook, chapter list and reader navigation. The two existing fixtures share their Timbuktu coordinates. Tap the pin with a count of two to choose either story. The map stays geographically oriented in Arabic. Continent membership uses Natural Earth coordinates, and pin placement within the stylized art is approximate.
-5. **Verification.** TypeScript checks, all 63 tests, and an offline Android Expo export passed. The export bundled all seven continent images. The user asked to stop the Expo Go development server and defer phone verification. The BB terminal was closed.
+## Phase 5 status (owner retest pending)
+- Streaming: reader opens after first page narration + next art are cached (2 s cap); 3 pages ahead cached.
+- Downloads (Pro): story card Download (app language); `documentDirectory/stories/<storyId>/media/` (shared art) +
+  `<lang>/{manifest.json, audio/<page>.m4a}`; app-wide manager (`src/services/downloadManager.ts`); Settings list/size/
+  play/delete + dev-only Pro test switch (`src/services/pro.ts`, placeholder until Phase 7); purge at launch when not Pro.
+- Reader: local first; downloaded stories open in a downloaded language; switching to a non-downloaded language shows
+  an in-screen offer to download it (`LanguageDownloadModal`, overlay — NOT a native Modal: a second Modal while the
+  sheet closes froze iOS, BACKLOG #53).
+- Fixed: half-downloaded cache files (.part then rename, #50); offline silence from language mismatch (#51).
+- Owner to verify: language-switch offer no longer freezes; download second language; airplane mode plays both.
+- Acceptance: story opens < 2 s on 4G; downloaded story plays in airplane mode (owner confirmed for one language).
 
-## Resume here
+## Test story & content pipeline
+- `test-tariq-711` ("The Mountain of Tariq"), 18 pages, paper-cut art (GPT image gen via Codex threads on the bb
+  account pool). Narration: en/fr/es 18/18, **ar 16/18 (pages 17–18 missing)** — run at next free quota reset:
+  `$env:FFMPEG=<portable ffmpeg>; $env:GEMINI_TTS_MODEL='gemini-3.1-flash-tts-preview'; pnpm story:narrate content/test-tariq-711 --lang ar --delay 21000`
+  then `pnpm story:upload content/test-tariq-711 --test`. Free tier: 10 req/day per model; models usable:
+  gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts,
+  gemini-2.5-pro-preview-tts. Portable ffmpeg: `C:\Users\oussa\.bb\thread-storage\ffmpeg-portable\build\ffmpeg-7.1.1-essentials_build\bin\ffmpeg.exe`.
+- R2 layout (owner, #47): `stories/<slug>/cover.webp`, `images/1..N.webp`, `audio/AR|FR|ES|EN/<page>.m4a`; URLs `?v=<hash>`.
 
-1. Pull the latest `main` and check `git status` before editing. The active development deployment is `effervescent-oriole-223`. Keep `.env.local` and the R2 and Convex upload credentials out of Git. Read `convex/_generated/ai/guidelines.md` before editing Convex code.
-2. When phone testing resumes, launch `pnpm start` in a BB terminal and scan the Expo Go QR code. In English and Arabic, verify all seven continent taps and the back action, pinch and pan, the two-story Timbuktu pin, opening and dismissing each story sheet, and navigation to the reader placeholder. Check the map on a small landscape screen and assess animation smoothness on Android.
-3. Phase 3 device acceptance is pending. Default, new, grouped and selected markers work with the current data. Completed and Pro early-access markers need the later progress and entitlement features. The reader is Phase 4. RevenueCat and AdMob are deferred until the end as the owner requested.
-4. Keep using GPT ImageGen where useful for artwork. Follow the design ZIP and save prompts with the bitmap assets. Keep labels, pins and other interactive controls in code.
+## Working rules (owner)
+- Log every owner instruction in `docs/BACKLOG.md` first; don't interrupt the current task.
+- Run `pnpm typecheck` and `pnpm test` after every change; commit + push each verified checkpoint.
+- Long-running commands in visible bb terminals. Dev server: `pnpm start --port 8082` (Expo Go). PC LAN IP changes:
+  read the `exp://…` URL from the terminal (last: `exp://10.162.11.114:8082`).
+- Owner tests on an Android phone and an iPad with Expo Go (no emulator). Landscape app; Arabic RTL.
+- Free rein for GPT-generated assets (prompts in `assets/_prompts/`, masters in `assets/_masters/`).
+- Shell gotcha: avoid backticks/`${}` inside `node -e` strings in Bash; use the Write/Edit tools for multi-line code.
+
+## Open / parked
+- #7 map buttons/pins exactly like the design (parked) · #44 background music (needs tracks) · #48 safe re-uploads
+  before launch · Arabic pages 17–18 narration · iOS dev build waits for the Apple account.
