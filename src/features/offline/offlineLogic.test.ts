@@ -60,3 +60,10 @@ describe('local-first story data', () => {
     expect(local.pages[1]!.audio.fr.durationSec).toBe(10);
   });
 });
+
+import { estimateNarrationBytes } from './offlineLogic';
+
+test('extra language size is estimated from its narration length', () => {
+  expect(estimateNarrationBytes([20, 20])).toBe(400_000);
+  expect(estimateNarrationBytes([])).toBe(0);
+});

@@ -123,6 +123,11 @@
     "play": "Reproducir",
     "total": "{{count}} historias · {{size}}",
     "failed": "La descarga falló. Revisa tu conexión e inténtalo de nuevo.",
-    "devPro": "Pro (interruptor de prueba, solo versiones de desarrollo)"
+    "devPro": "Pro (interruptor de prueba, solo versiones de desarrollo)",
+    "offerTitle": "¿Escuchar sin conexión en {{language}}?",
+    "offerBody": "Esta historia está descargada en {{current}}. Descarga también la narración en {{language}} (unos {{size}}) para escucharla sin internet.",
+    "notNow": "Ahora no",
+    "seePro": "Ver Pro",
+    "needInternet": "Este idioma no está descargado. Conéctate a internet para descargarlo o escucharlo en línea."
   }
 }

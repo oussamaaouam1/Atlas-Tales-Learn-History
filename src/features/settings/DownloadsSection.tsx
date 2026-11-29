@@ -8,7 +8,7 @@ import { Icon } from '../../components/icons';
 import { NATIVE_NAMES } from '../../i18n/languages';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { resetDownload } from '../../services/downloadManager';
-import { deleteDownload, listDownloads, type DownloadManifest } from '../../services/offline';
+import { deleteDownload, listDownloads, totalDownloadBytes, type DownloadManifest } from '../../services/offline';
 import { setDevPro, useIsPro } from '../../services/pro';
 import { tokens } from '../../theme/tokens';
 import { formatBytes } from '../offline/offlineLogic';
@@ -24,7 +24,8 @@ export function DownloadsSection({ onPlay }: { onPlay: (slug: string) => void })
   }, []);
   useFocusEffect(refresh);
 
-  const total = items.reduce((sum, d) => sum + d.bytes, 0);
+  // Everything on the phone: shared art plus each language's narration.
+  const total = items.length ? totalDownloadBytes() : 0;
 
   return (
     <View style={styles.section}>

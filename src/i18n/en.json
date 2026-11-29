@@ -123,6 +123,11 @@
     "play": "Play",
     "total": "{{count}} stories · {{size}}",
     "failed": "Download failed. Check your connection and try again.",
-    "devPro": "Pro (test switch, development builds only)"
+    "devPro": "Pro (test switch, development builds only)",
+    "offerTitle": "Listen offline in {{language}}?",
+    "offerBody": "This story is downloaded in {{current}}. Download the {{language}} narration too (about {{size}}) to listen without internet.",
+    "notNow": "Not now",
+    "seePro": "See Pro",
+    "needInternet": "This language is not downloaded. Connect to the internet to download it or to listen online."
   }
 }

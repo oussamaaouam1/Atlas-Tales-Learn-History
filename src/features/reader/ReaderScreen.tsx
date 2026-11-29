@@ -19,9 +19,12 @@ import type { Language } from '../../i18n/languages';
 import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
-import { cacheAudio, cachedAudio, findDownload, type DownloadManifest } from '../../services/offline';
+import { startDownload, useDownloadState } from '../../services/downloadManager';
+import { cacheAudio, cachedAudio, findDownloads, type DownloadManifest } from '../../services/offline';
+import { useIsPro } from '../../services/pro';
 import { loadLocalPage, loadReaderPrefs, saveLocalPage, saveReaderPrefs } from '../../services/preferences';
-import { prefetchPages } from '../offline/offlineLogic';
+import { estimateNarrationBytes, formatBytes, prefetchPages } from '../offline/offlineLogic';
+import { LanguageDownloadModal } from './LanguageDownloadModal';
 import { tokens } from '../../theme/tokens';
 import { guideExplorer } from '../onboarding/onboardingArt';
 import { ImageSequencer } from './ImageSequencer';
@@ -59,13 +62,12 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   const insets = useSafeAreaInsets();
   const sideInset = Math.max(insets.left, insets.right);
   const remote = useQuery(api.stories.getStory, { slug });
-  // Local first (§7.3): a downloaded copy opens with no connection; otherwise the live story.
-  const [download, setDownload] = useState<DownloadManifest | null | undefined>(undefined);
-  useEffect(() => {
-    findDownload(slug).then(setDownload).catch(() => setDownload(null));
+  // Local first (§7.3): downloaded copies (one per language) open with no connection.
+  const [downloads, setDownloads] = useState<DownloadManifest[] | undefined>(undefined);
+  const refreshDownloads = useCallback(() => {
+    findDownloads(slug).then(setDownloads).catch(() => setDownloads([]));
   }, [slug]);
-  // The manifest stores exactly the getStory result with local file URIs, so the shapes match.
-  const data = (download?.data as unknown as typeof remote) ?? remote;
+  useEffect(refreshDownloads, [refreshDownloads]);
   const saved = useQuery(api.progress.get, installToken ? { installToken, slug } : 'skip');
   const saveProgress = useMutation(api.progress.save);
   const completeStory = useMutation(api.progress.complete);
@@ -81,6 +83,15 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   // Guide intro on page 1 (design 7C, owner BACKLOG #42); dismissed by Let's go / Skip intro or leaving page 1.
   const [intro, setIntro] = useState(true);
   const [prefsLoaded, setPrefsLoaded] = useState(false);
+  // Language offered for download after switching to one that is not on the phone (#52).
+  const [offerLanguage, setOfferLanguage] = useState<Language | null>(null);
+  const isPro = useIsPro();
+
+  // The downloaded copy for the chosen language (else any downloaded copy, else the live story).
+  // The manifest stores exactly the getStory result with local file URIs, so the shapes match.
+  const download = downloads?.find((d) => d.language === storyLanguage) ?? downloads?.[0] ?? null;
+  const data = (download?.data as unknown as typeof remote) ?? remote;
+  const online = remote !== undefined && remote !== null;
 
   // Remember reader settings between stories (owner, BACKLOG #41).
   useEffect(() => {
@@ -102,7 +113,19 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   const chooseStoryLanguage = (value: Language) => {
     setStoryLanguage(value);
     void saveReaderPrefs({ storyLanguage: value });
+    // Downloaded in another language: offer to download this one too, for listening offline (#52).
+    if (downloads && downloads.length > 0 && !downloads.some((d) => d.language === value)) {
+      setSheet(null);
+      setOfferLanguage(value);
+    }
   };
+  const offerState = useDownloadState(slug, offerLanguage ?? storyLanguage);
+  useEffect(() => {
+    if (offerLanguage && offerState.state === 'done') {
+      refreshDownloads();
+      setOfferLanguage(null);
+    }
+  }, [offerLanguage, offerState.state, refreshDownloads]);
 
   // Resume where the reader stopped (§7.2): the server's saved page, or this phone's when offline.
   // A finished story starts again from page 1. Never wait more than 1.5 s for the server.
@@ -124,10 +147,10 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   // always plays offline (it wins over the remembered story language; the sheet can still change it).
   const appliedDownloadLanguage = useRef(false);
   useEffect(() => {
-    if (!download || !prefsLoaded || appliedDownloadLanguage.current) return;
+    if (!downloads || downloads.length === 0 || !prefsLoaded || appliedDownloadLanguage.current) return;
     appliedDownloadLanguage.current = true;
-    setStoryLanguage(download.language);
-  }, [download, prefsLoaded]);
+    if (!downloads.some((d) => d.language === storyLanguage)) setStoryLanguage(downloads[0]!.language);
+  }, [downloads, prefsLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Open after the first pages are ready (§7.3): this page's narration and the next pages' art,
   // capped at 2 s so a slow network never blocks the story.
@@ -514,6 +537,22 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
           setPage(first);
           setPlaying(true);
         }}
+      />
+      <LanguageDownloadModal
+        language={offerLanguage}
+        downloadedLanguage={downloads?.[0]?.language ?? null}
+        sizeLabel={formatBytes(estimateNarrationBytes(pages.map((p) => (offerLanguage ? p.audio[offerLanguage].durationSec : 0))), uiLanguage)}
+        isPro={isPro}
+        online={online}
+        state={offerState}
+        onDownload={() => {
+          if (remote && offerLanguage) startDownload(remote, offerLanguage, page);
+        }}
+        onSeePro={() => {
+          setOfferLanguage(null);
+          navigation.navigate('Paywall');
+        }}
+        onClose={() => setOfferLanguage(null)}
       />
       <TextLanguageSheet
         visible={sheet === 'text'}

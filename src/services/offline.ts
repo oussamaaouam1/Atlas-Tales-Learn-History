@@ -1,6 +1,7 @@
 /**
  * Offline storage (BUILD_GUIDE §7.3):
- *   documentDirectory/stories/<storyId>/<lang>/{manifest.json, cover.webp, images/<n>.webp, audio/<page>.m4a}
+ *   documentDirectory/stories/<storyId>/media/{cover.webp, images/<n>.webp}   (shared by all languages)
+ *   documentDirectory/stories/<storyId>/<lang>/{manifest.json, audio/<page>.m4a}
  * plus a small streaming cache for upcoming narration (Paths.cache/narration).
  */
 import { Directory, File, Paths } from 'expo-file-system';
@@ -22,6 +23,7 @@ export interface DownloadManifest<T extends ReaderStoryData = ReaderStoryData> {
 
 const root = () => new Directory(Paths.document, 'stories');
 const storyDir = (storyId: string, language: Language) => new Directory(Paths.document, 'stories', storyId, language);
+const mediaDir = (storyId: string) => new Directory(Paths.document, 'stories', storyId, 'media');
 
 function ensure(dir: Directory) {
   if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
@@ -52,7 +54,11 @@ export async function downloadStory<T extends ReaderStoryData>(
   options: { fromPage?: number; onProgress?: (done: number, total: number) => void; isCancelled?: () => boolean } = {},
 ): Promise<DownloadManifest<T> | null> {
   const dir = storyDir(data.story._id, language);
+  const media = mediaDir(data.story._id);
   ensure(dir);
+  ensure(media);
+  // Art is shared by all languages (a second language only downloads its narration).
+  const fileFor = (path: string) => (path.startsWith('audio/') ? new File(dir, path) : new File(media, path));
   const names = imageFileNames(data.images);
   const pageCount = data.pages.length;
   const jobs: { url: string; path: string }[] = [{ url: data.story.coverImageUrl, path: 'cover.webp' }];
@@ -65,7 +71,7 @@ export async function downloadStory<T extends ReaderStoryData>(
   options.onProgress?.(0, jobs.length);
   for (const job of jobs) {
     if (options.isCancelled?.()) return null;
-    await downloadTo(job.url, new File(dir, job.path));
+    await downloadTo(job.url, fileFor(job.path));
     done++;
     options.onProgress?.(done, jobs.length);
   }
@@ -77,7 +83,7 @@ export async function downloadStory<T extends ReaderStoryData>(
     title: (data.story as unknown as { title: Record<Language, string> }).title,
     savedAtMs: Date.now(),
     bytes: dir.size ?? 0,
-    data: localizeStory(data, language, (path) => new File(dir, path).uri),
+    data: localizeStory(data, language, (path) => fileFor(path).uri),
   };
   await new File(dir, 'manifest.json').write(JSON.stringify(manifest));
   return manifest;
@@ -114,8 +120,22 @@ export async function findDownload(slug: string, language?: Language): Promise<D
 export function deleteDownload(storyId: string, language: Language): void {
   const dir = storyDir(storyId, language);
   if (dir.exists) dir.delete();
+  // When no language is left, remove the shared art too.
   const parent = new Directory(Paths.document, 'stories', storyId);
-  if (parent.exists && parent.list().length === 0) parent.delete();
+  if (!parent.exists) return;
+  const languagesLeft = parent.list().filter((entry) => entry instanceof Directory && new File(entry, 'manifest.json').exists);
+  if (languagesLeft.length === 0) parent.delete();
+}
+
+/** Every downloaded language of a story. */
+export async function findDownloads(slug: string): Promise<DownloadManifest[]> {
+  return (await listDownloads()).filter((d) => d.slug === slug);
+}
+
+/** Total bytes used by downloads (art + every language). */
+export function totalDownloadBytes(): number {
+  const base = root();
+  return base.exists ? (base.size ?? 0) : 0;
 }
 
 export function deleteAllDownloads(): void {

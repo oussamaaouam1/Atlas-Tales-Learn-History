@@ -123,6 +123,11 @@
     "play": "Lire",
     "total": "{{count}} histoires · {{size}}",
     "failed": "Échec du téléchargement. Vérifie ta connexion et réessaie.",
-    "devPro": "Pro (interrupteur de test, versions de développement)"
+    "devPro": "Pro (interrupteur de test, versions de développement)",
+    "offerTitle": "Écouter hors ligne en {{language}} ?",
+    "offerBody": "Cette histoire est téléchargée en {{current}}. Télécharge aussi la narration en {{language}} (environ {{size}}) pour l’écouter sans internet.",
+    "notNow": "Plus tard",
+    "seePro": "Voir Pro",
+    "needInternet": "Cette langue n’est pas téléchargée. Connecte-toi à internet pour la télécharger ou l’écouter en ligne."
   }
 }

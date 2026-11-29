@@ -70,3 +70,8 @@ export function localizeStory<T extends ReaderStoryData>(data: T, language: Lang
     })),
   };
 }
+
+/** Rough narration download size for a language (AAC mono ~80 kbit/s ≈ 10 KB per second). */
+export function estimateNarrationBytes(durationsSec: readonly number[]): number {
+  return Math.round(durationsSec.reduce((sum, d) => sum + Math.max(0, d), 0) * 10_000);
+}
