@@ -153,3 +153,4 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - New queries `engagement.passport` (stamps + unfinished stories, released only) and `engagement.streak` (shown streak for the phone's date; 0 after a missed day).
 - Reader sends the local date with each page. Future-dated stories were already hidden server-side (scheduled release, tested in Phase 2).
 - Deployed to Convex dev. Validation: typecheck; 157 tests (101 app, 56 server).
+- Step 2: tested rules for the screens. `passportLogic.ts`: passport pages by continent (Americas together, Antarctica only when used), counts, earned stamps first (oldest first) then in progress then silhouettes, opens on the page of the latest stamp. `storyBadge.ts`: Completed > Early access (Pro, before the public date) > New (7 days after release). Typecheck; 164 tests (108 app, 56 server).
