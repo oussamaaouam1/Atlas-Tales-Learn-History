@@ -56,3 +56,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 48 | 2026-11-29 | Before launch: safe re-uploads of live stories (per-file retry, "incomplete" warning, staging folder then switch) | todo | Low risk now; do before real users. |
 | 49 | 2026-11-29 | Phase 5 (offline) approved | doing | Built; owner device test (download, airplane mode, delete) pending. |
 | 50 | 2026-11-29 | Phase 5 test: downloaded story works fully offline, but narration does not play online | done | Half-downloaded prefetch files were picked up; now download to .part then rename, stream while in flight, one-time cache reset. Owner retest pending. |
+| 51 | 2026-11-29 | Offline: downloaded story plays without audio (size 8.2 MB looked like images only) | done | Size includes audio (~4.1 MB art + ~3.7 MB narration). Cause: remembered story language ≠ downloaded language; downloaded stories now open in the downloaded language. Owner retest pending. |

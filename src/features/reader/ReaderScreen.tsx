@@ -80,6 +80,7 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   const [chrome, setChrome] = useState(true);
   // Guide intro on page 1 (design 7C, owner BACKLOG #42); dismissed by Let's go / Skip intro or leaving page 1.
   const [intro, setIntro] = useState(true);
+  const [prefsLoaded, setPrefsLoaded] = useState(false);
 
   // Remember reader settings between stories (owner, BACKLOG #41).
   useEffect(() => {
@@ -87,6 +88,7 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
       if (prefs.textScale) setScale(prefs.textScale);
       if (prefs.showText !== undefined) setShowText(prefs.showText);
       if (prefs.storyLanguage) setStoryLanguage(prefs.storyLanguage);
+      setPrefsLoaded(true);
     });
   }, []);
   const chooseScale = (value: TextScale) => {
@@ -118,10 +120,14 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     setPage(fromServer ?? localPage ?? 1);
   }, [data, saved, installToken, page, localPage, serverWaitOver]);
 
-  // Offline with a downloaded copy: read it in the language that was downloaded (its narration is local).
+  // A downloaded story opens in the language that was downloaded, whose narration is on the phone, so it
+  // always plays offline (it wins over the remembered story language; the sheet can still change it).
+  const appliedDownloadLanguage = useRef(false);
   useEffect(() => {
-    if (download && remote === undefined && serverWaitOver && download.language !== storyLanguage) setStoryLanguage(download.language);
-  }, [download, remote, serverWaitOver]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!download || !prefsLoaded || appliedDownloadLanguage.current) return;
+    appliedDownloadLanguage.current = true;
+    setStoryLanguage(download.language);
+  }, [download, prefsLoaded]);
 
   // Open after the first pages are ready (§7.3): this page's narration and the next pages' art,
   // capped at 2 s so a slow network never blocks the story.
