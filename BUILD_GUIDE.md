@@ -344,7 +344,7 @@ Splash ──► AgeScreen (first launch only) ──► LanguageScreen (first l
 
 - **Story folder** (local, from production): `content/<slug>/story.json` (format in `STORY_SPEC.md`), `cover.webp`, `images/<id>.webp`, `audio/<lang>/<page>.m4a`.
 - `scripts/validateStory.ts <folder>`: zod schema check: 4 languages everywhere, 32–40 pages, 3 chapters, every page has ≥ 1 image, every image has `durationSec`, quiz has 3 questions with a valid `answerIndex`, `location` and `era` set, every referenced file exists. Fails loudly with a list of problems.
-- `scripts/uploadStory.ts <folder> [--release YYYY-MM-DD]`: runs the validation, uploads files to R2 under `stories/<slug>/…`, then calls a Convex admin mutation (`admin.upsertStory`, protected by an admin key) that writes `stories`, `storyPages`, `storyImages` and the `releases` row. Idempotent: re-running updates the story.
+- `scripts/uploadStory.ts <folder> [--release YYYY-MM-DD]`: runs the validation, uploads files to R2 as `stories/<slug>/cover.webp`, `images/1..N.webp` (story order) and `audio/AR|FR|ES|EN/<page>.m4a` (versioned URLs `?v=<hash>`; old objects of the story are removed after a successful upload), then calls a Convex admin mutation (`admin.upsertStory`, protected by an admin key) that writes `stories`, `storyPages`, `storyImages` and the `releases` row. Idempotent: re-running updates the story.
 - Audio format: AAC/M4A mono 64–96 kbps. Images: WebP (Oussama's own optimization tool).
 
 ---

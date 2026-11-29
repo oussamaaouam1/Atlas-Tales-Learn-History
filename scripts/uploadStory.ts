@@ -3,12 +3,13 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { setDefaultResultOrder } from 'node:dns';
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { DeleteObjectsCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { parseFile } from 'music-metadata';
 import { ConvexHttpClient } from 'convex/browser';
 import { api } from '../convex/_generated/api';
 import { validateStory, mediaPaths } from './validateStory';
 import { languages } from './storySchema';
+import { imageNumbers, r2Key, staleKeys, versionedUrl } from './r2Layout';
 setDefaultResultOrder('ipv4first');
 function required(name: string) { const value = process.env[name]?.trim(); if (!value) throw new Error(`Missing ${name}`); return value; }
 export async function uploadStory(folder: string, release?: string, options: { test?: boolean } = {}) {
@@ -22,7 +23,9 @@ export async function uploadStory(folder: string, release?: string, options: { t
   const bucket = required('R2_BUCKET_NAME');
   const s3 = new S3Client({ region: 'auto', endpoint: required('R2_ENDPOINT'), credentials: { accessKeyId: required('R2_ACCESS_KEY_ID'), secretAccessKey: required('R2_SECRET_ACCESS_KEY') } });
   const files = mediaPaths(story);
-  // Content-addressed media prevents a failed re-upload from replacing live story media.
+  // R2 layout (owner, BACKLOG #47): stories/<slug>/cover.webp, images/1..N.webp, audio/AR|FR|ES|EN/<page>.m4a.
+  const numbers = imageNumbers(story);
+  const written = new Set<string>();
   const urls: Record<string, string> = {};
   const durations: Record<string, number> = {};
   for (const file of files) if (file.endsWith('.m4a')) {
@@ -33,9 +36,11 @@ export async function uploadStory(folder: string, release?: string, options: { t
   for (const file of files) {
     const body = await readFile(join(folder, file));
     const hash = createHash('sha256').update(body).digest('hex').slice(0, 24);
-    const key = `stories/${story.id}/${hash}/${file}`;
-    await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: body, ContentType: file.endsWith('.webp') ? 'image/webp' : 'audio/mp4', CacheControl: 'public, max-age=31536000, immutable' }));
-    urls[file] = `${base}/${key}`;
+    const key = r2Key(story.id, file, numbers);
+    // Names stay stable; the ?v= version in the stored URL makes updated files load fresh.
+    await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: body, ContentType: file.endsWith('.webp') ? 'image/webp' : 'audio/mp4', CacheControl: 'public, max-age=31536000' }));
+    urls[file] = versionedUrl(base, key, hash);
+    written.add(key);
   }
   const pages = story.pages.map(p => {
     const audio = (lang: typeof languages[number]) => ({ url: urls[`audio/${lang}/${p.page}.m4a`]!, durationSec: durations[`audio/${lang}/${p.page}.m4a`]! });
@@ -48,6 +53,19 @@ export async function uploadStory(folder: string, release?: string, options: { t
     releaseAt, proEarlyAccessAt: releaseAt - 3 * 86400000, status: 'published',
   }, pages, images: story.images.map(im => ({ page: im.page, order: im.order, url: urls[`images/${im.id}.webp`]!, type: im.type, shot: im.shot, durationSec: im.durationSec })) });
   console.log(`Uploaded ${story.id}: ${storyId} (${pages.length} pages, ${story.images.length} images)`);
+  // After Convex points at the new files, remove this story's old objects (e.g. the former hash folders).
+  const existing: string[] = [];
+  let token: string | undefined;
+  do {
+    const page = await s3.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: `stories/${story.id}/`, ContinuationToken: token }));
+    for (const item of page.Contents ?? []) if (item.Key) existing.push(item.Key);
+    token = page.IsTruncated ? page.NextContinuationToken : undefined;
+  } while (token);
+  const stale = staleKeys(existing, written, story.id);
+  for (let i = 0; i < stale.length; i += 1000) {
+    await s3.send(new DeleteObjectsCommand({ Bucket: bucket, Delete: { Objects: stale.slice(i, i + 1000).map((Key) => ({ Key })) } }));
+  }
+  if (stale.length) console.log(`Removed ${stale.length} old objects from R2.`);
   return storyId;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

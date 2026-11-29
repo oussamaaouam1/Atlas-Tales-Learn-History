@@ -9,11 +9,14 @@ These fixtures are labelled as test content, not historical stories.
   R2 bucket and Convex deployment configured in `.env.local`. Dates are midnight UTC.
   Without a date the story is immediately available.
 
-The uploader reads actual narration durations. It uploads media under
-`stories/<slug>/<content-hash>/...` and commits metadata in one authenticated
-mutation after every upload succeeds. Repeat uploads preserve the story ID and
-replace its pages, images and release row. Failed uploads can leave unused R2
-objects; they do not replace live database records or overwrite existing media.
+The uploader reads actual narration durations and writes this layout to R2 (owner decision, 2026-11-29):
+
+\
+Stored URLs carry a short content version (), so a re-uploaded file loads fresh even
+though its name stays the same. Metadata is committed in one authenticated mutation after every
+file is uploaded; afterwards the uploader deletes any other objects under that story's folder
+(for example older layouts). Repeat uploads preserve the story ID and replace its pages, images
+and release row. Short test stories need  and a  slug.
 
 `CONVEX_ADMIN_KEY` must match between `.env.local` and the target Convex deployment.
 Never expose this key or R2 credentials through EXPO_PUBLIC variables.
