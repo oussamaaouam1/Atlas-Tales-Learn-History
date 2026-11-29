@@ -152,4 +152,4 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - `progress.save` takes the phone's local date (optional for older builds) and counts the day: same day once, next day +1, missed day back to 1, best kept; dates more than a day from the server clock are refused.
 - New queries `engagement.passport` (stamps + unfinished stories, released only) and `engagement.streak` (shown streak for the phone's date; 0 after a missed day).
 - Reader sends the local date with each page. Future-dated stories were already hidden server-side (scheduled release, tested in Phase 2).
-- Deployed to Convex dev. Validation: typecheck; 158 tests (102 app, 56 server).
+- Deployed to Convex dev. Validation: typecheck; 157 tests (101 app, 56 server).
