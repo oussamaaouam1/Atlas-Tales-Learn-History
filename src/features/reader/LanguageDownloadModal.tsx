@@ -1,4 +1,4 @@
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { AppText } from '../../components/AppText';
@@ -26,6 +26,8 @@ interface LanguageDownloadModalProps {
 /**
  * Small offer shown when the reader picks a story language that is not downloaded (owner, BACKLOG #52):
  * download its narration too, to listen without internet. Pro feature; needs a connection.
+ * Drawn as an overlay inside the player, not a native Modal: opening a native Modal while the language
+ * sheet's Modal is closing leaves an invisible layer that blocks all touches on iOS.
  */
 export function LanguageDownloadModal(props: LanguageDownloadModalProps) {
   const { language, downloadedLanguage, sizeLabel, isPro, online, state, onDownload, onSeePro, onClose } = props;
@@ -35,7 +37,7 @@ export function LanguageDownloadModal(props: LanguageDownloadModalProps) {
   const busy = state.state === 'downloading';
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onClose} supportedOrientations={['landscape']}>
+    <View style={styles.overlay}>
       <Pressable style={styles.scrim} onPress={busy ? undefined : onClose} accessibilityRole="button" accessibilityLabel={t('common.close')}>
         <Animated.View entering={FadeIn.duration(200)} style={styles.card} onStartShouldSetResponder={() => true}>
           <View style={styles.titleRow}>
@@ -74,11 +76,12 @@ export function LanguageDownloadModal(props: LanguageDownloadModalProps) {
           </View>
         </Animated.View>
       </Pressable>
-    </Modal>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  overlay: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, zIndex: 20, elevation: 20 },
   scrim: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.overlay },
   card: {
     width: '62%',

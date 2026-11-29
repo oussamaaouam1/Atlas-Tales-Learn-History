@@ -116,7 +116,8 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     // Downloaded in another language: offer to download this one too, for listening offline (#52).
     if (downloads && downloads.length > 0 && !downloads.some((d) => d.language === value)) {
       setSheet(null);
-      setOfferLanguage(value);
+      // Show the offer only after the sheet has finished closing.
+      setTimeout(() => setOfferLanguage(value), 450);
     }
   };
   const offerState = useDownloadState(slug, offerLanguage ?? storyLanguage);
