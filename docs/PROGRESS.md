@@ -131,3 +131,9 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - Not in Phase 4 by the guide's order: pre-roll ad (7A/B), sleep timer (Pro), stamp award (9A, Phase 6), Arabic word-by-word reveal (follow-up).
 - Validation: typecheck; 109 tests (79 app, 30 server); Android export bundles.
 - 2026-11-20 Test story (BACKLOG #32): "The Mountain of Tariq" (test-tariq-711), 18 pages / 3 chapters / 4 languages, 20 paper-cut diorama images + cover via GPT image generation, uploaded with the new --test mode (12+ pages, test- slugs only, client and server). Narration with Gemini 3.8 Flash TTS (Sulafat narrator / Achird guide): free tier allows 10 requests/day for this model, so English pages 1–12 are narrated and the other 60 files are silent placeholders that the script replaces on later runs. Facts follow Britannica sources; legends/disputed points are tagged; owner fact review still required before any real use.
+
+## 2026-11-29 - Phase 4 accepted
+- Owner confirmed on device: the test story plays end to end (English, French, Spanish; Arabic to page 16, pages 17–18 pending free TTS quota), chapter breaks, end screen and quiz, resume after restart.
+- Phase 4 closed. Follow-ups: Arabic pages 17–18 narration; #44 music (parked); #48 safe re-uploads before launch.
+
+## 2026-11-29 - Phase 5 (offline) started
