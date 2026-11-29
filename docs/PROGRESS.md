@@ -145,3 +145,11 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - Owner confirmed on device: narration plays online and offline, the language switch in the player no longer freezes (#53), the offer downloads a second language (#52), and downloaded stories play in airplane mode.
 - Phase 5 closed. Not separately timed: story opening under 2 s on 4G (opening waits at most 2 s by design). Follow-ups: server-side download refusal without Pro (signed URLs, Phase 7); #48 safe re-uploads before launch; Arabic pages 17–18 narration.
 - Next: Phase 6 (engagement) plan sent for approval.
+
+## 2026-11-29 - Phase 6 (engagement) step 1: stamps and streaks on the server
+- New tables `stamps` (one per owner and story) and `streaks` (current, best, last local date).
+- `progress.complete` now awards the stamp in the same transaction and returns `{ newStamp }`; replaying never adds a second stamp; stories finished before stamps existed get theirs on the next completion.
+- `progress.save` takes the phone's local date (optional for older builds) and counts the day: same day once, next day +1, missed day back to 1, best kept; dates more than a day from the server clock are refused.
+- New queries `engagement.passport` (stamps + unfinished stories, released only) and `engagement.streak` (shown streak for the phone's date; 0 after a missed day).
+- Reader sends the local date with each page. Future-dated stories were already hidden server-side (scheduled release, tested in Phase 2).
+- Deployed to Convex dev. Validation: typecheck; 158 tests (102 app, 56 server).

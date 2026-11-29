@@ -1,8 +1,9 @@
 import { ConvexError, v } from 'convex/values';
 
-import { mutation, query } from './_generated/server';
+import { mutation, query, type MutationCtx } from './_generated/server';
 import { requireInstall } from './lib/installAuth';
 import { chapterForPage, requireReadableStory } from './lib/stories';
+import { nextStreak, requireLocalDate } from './lib/streaks';
 
 const progressValidator = v.object({
   currentPage: v.number(),
@@ -32,9 +33,12 @@ export const get = query({
   },
 });
 
-/** Saves the current page (called at each page, §7.2). maxPageReached never goes backwards. */
+/**
+ * Saves the current page (called at each page, §7.2). maxPageReached never goes backwards.
+ * `localDate` (the phone's calendar date) counts the day for the streak (§7.4); optional for older app builds.
+ */
 export const save = mutation({
-  args: { installToken: v.string(), slug: v.string(), page: v.number() },
+  args: { installToken: v.string(), slug: v.string(), page: v.number(), localDate: v.optional(v.string()) },
   returns: v.null(),
   handler: async (ctx, args) => {
     const install = await requireInstall(ctx, args.installToken);
@@ -44,6 +48,7 @@ export const save = mutation({
     }
     const chapter = chapterForPage(story.chapters, args.page);
     const now = Date.now();
+    if (args.localDate !== undefined) await recordListenDay(ctx, install.ownerKey, requireLocalDate(args.localDate, now));
     const row = await ctx.db
       .query('storyProgress')
       .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey).eq('storyId', story._id))
@@ -70,10 +75,13 @@ export const save = mutation({
   },
 });
 
-/** Marks the story finished (after the last page). Idempotent; stamps are added here in Phase 6. */
+/**
+ * Marks the story finished (after the last page) and awards its passport stamp in the same transaction (§7.4).
+ * Idempotent: replaying never adds a second stamp. `newStamp` is true only the first time.
+ */
 export const complete = mutation({
   args: { installToken: v.string(), slug: v.string() },
-  returns: v.null(),
+  returns: v.object({ newStamp: v.boolean() }),
   handler: async (ctx, args) => {
     const install = await requireInstall(ctx, args.installToken);
     const story = await requireReadableStory(ctx, args.slug);
@@ -98,6 +106,23 @@ export const complete = mutation({
     } else if (row.completedAtMs === undefined) {
       await ctx.db.patch('storyProgress', row._id, { maxPageReached: last, completedAtMs: now, updatedAtMs: now });
     }
-    return null;
+    // Checked on the stamps table, not on completedAtMs, so stories finished before stamps existed still get one.
+    const stamp = await ctx.db
+      .query('stamps')
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey).eq('storyId', story._id))
+      .unique();
+    if (stamp) return { newStamp: false };
+    await ctx.db.insert('stamps', { ownerType: 'install', ownerKey: install.ownerKey, storyId: story._id, place: story.location.name, earnedAtMs: now });
+    return { newStamp: true };
   },
 });
+
+async function recordListenDay(ctx: MutationCtx, ownerKey: string, localDate: string): Promise<void> {
+  const row = await ctx.db
+    .query('streaks')
+    .withIndex('by_ownerKey', (q) => q.eq('ownerKey', ownerKey))
+    .unique();
+  const next = nextStreak(row, localDate);
+  if (!row) await ctx.db.insert('streaks', { ownerType: 'install', ownerKey, ...next });
+  else if (next !== row) await ctx.db.patch('streaks', row._id, next);
+}

@@ -37,6 +37,22 @@ export default defineSchema({
     total: v.number(),
     answeredAtMs: v.number(),
   }).index('by_ownerKey_and_storyId', ['ownerKey', 'storyId']),
+  // One stamp per owner and story, added in the same mutation that marks the story finished (§7.4).
+  stamps: defineTable({
+    ownerType: v.union(v.literal('install'), v.literal('user')),
+    ownerKey: v.string(),
+    storyId: v.id('stories'),
+    place: v.string(),
+    earnedAtMs: v.number(),
+  }).index('by_ownerKey_and_storyId', ['ownerKey', 'storyId']),
+  // One row per owner; dates are the reader's local calendar date (YYYY-MM-DD).
+  streaks: defineTable({
+    ownerType: v.union(v.literal('install'), v.literal('user')),
+    ownerKey: v.string(),
+    currentDays: v.number(),
+    bestDays: v.number(),
+    lastListenDate: v.string(),
+  }).index('by_ownerKey', ['ownerKey']),
   // Identity: one row per app install (anonymous first).
   // The raw install token never leaves the device's SecureStore; only its SHA-256 hash is stored.
   installs: defineTable({

@@ -20,6 +20,7 @@ import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
 import { startDownload, useDownloadState } from '../../services/downloadManager';
+import { localDate } from '../../services/localDate';
 import { cacheAudio, cachedAudio, findDownloads, type DownloadManifest } from '../../services/offline';
 import { useIsPro } from '../../services/pro';
 import { loadLocalPage, loadReaderPrefs, saveLocalPage, saveReaderPrefs } from '../../services/preferences';
@@ -216,7 +217,7 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   // Save progress at each page (§7.2).
   useEffect(() => {
     if (page === null || !installToken) return;
-    saveProgress({ installToken, slug, page }).catch(() => undefined);
+    saveProgress({ installToken, slug, page, localDate: localDate() }).catch(() => undefined);
   }, [page, installToken, slug, saveProgress]);
   useEffect(() => {
     if (page !== null) void saveLocalPage(slug, page);
