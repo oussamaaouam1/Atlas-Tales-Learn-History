@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { usePaginatedQuery } from 'convex/react';
+import { usePaginatedQuery, useQuery } from 'convex/react';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -9,7 +9,12 @@ import { api } from '../../../convex/_generated/api';
 import type { Doc } from '../../../convex/_generated/dataModel';
 import { AppText } from '../../components/AppText';
 import { DirectionalIcon } from '../../components/DirectionalIcon';
+import { Icon } from '../../components/icons';
 import { useLanguage } from '../../providers/LanguageProvider';
+import { useSession } from '../../providers/SessionProvider';
+import { localDate } from '../../services/localDate';
+import { useIsPro } from '../../services/pro';
+import { storyBadge } from './storyBadge';
 import { tokens } from '../../theme/tokens';
 import { continentAt, groupNearby, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
 import { OCEAN, WorldMap } from './WorldMap';
@@ -31,6 +36,11 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
   const [choices, setChoices] = useState<Story[]>([]);
   const [selected, setSelected] = useState<string>();
   const { results, status, loadMore } = usePaginatedQuery(api.stories.listForMap, {}, { initialNumItems: 100 });
+  const { installToken } = useSession();
+  const isPro = useIsPro();
+  const passport = useQuery(api.engagement.passport, installToken ? { installToken } : 'skip');
+  const streak = useQuery(api.engagement.streak, installToken ? { installToken, localDate: localDate() } : 'skip');
+  const completed = useMemo(() => new Set(passport?.stamps.map((s) => s.slug)), [passport]);
   const stories = useMemo(() => continent ? results.filter(s => continentAt(s.location.lat, s.location.lng) === continent) : [], [results, continent]);
   const showMore = status === 'CanLoadMore';
   const frame = continent
@@ -99,12 +109,13 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
                 <Image source={continentArt[continent]} style={StyleSheet.absoluteFill} contentFit="fill" accessibilityIgnoresInvertColors />
                 {groups.map(group => {
                   const isSelected = group.items.some(s => s.slug === selected);
-                  const isNew = group.items.some(s => Date.now() - s.releaseAt < 7 * 86400000);
                   const single = group.items[0]!;
+                  const badge = storyBadge(single, Date.now(), { completed: completed.has(single.slug), isPro });
+                  const isNew = group.items.some(s => storyBadge(s, Date.now(), { completed: completed.has(s.slug), isPro }) === 'new');
                   return <Pressable key={single.slug} accessibilityRole="button" accessibilityLabel={group.items.length > 1 ? t('map.storyCount', { count: group.items.length }) : single.title[language]}
                     onPress={() => group.items.length > 1 ? setChoices(group.items) : selectStory(single)}
-                    style={[styles.pin, { start: group.x - 22, top: group.y - 40 }, isNew && styles.newPin, isSelected && styles.selectedPin]}>
-                    <AppText bold align="center">{group.items.length > 1 ? group.items.length : isNew ? '★' : '◆'}</AppText>
+                    style={[styles.pin, { start: group.x - 22, top: group.y - 40 }, isNew && styles.newPin, group.items.length === 1 && badge === 'completed' && styles.donePin, isSelected && styles.selectedPin]}>
+                    <AppText bold align="center" color={group.items.length === 1 && badge === 'completed' ? 'textOnPrimary' : 'text'}>{group.items.length > 1 ? group.items.length : badge === 'completed' ? '✓' : isNew ? '★' : '◆'}</AppText>
                     <View style={styles.pinPoint} />
                     <View style={styles.pinLabel}>
                       <AppText variant="caption" bold numberOfLines={1}>{single.location.name}</AppText>
@@ -119,6 +130,8 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
                 stories={results}
                 onContinent={openContinent}
                 onStories={(group) => (group.length > 1 ? setChoices(group) : selectStory(group[0]!))}
+                completed={completed}
+                isPro={isPro}
               />
             ))}
           </Animated.View>
@@ -135,6 +148,12 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
           <View style={styles.chip}><AppText variant="title" bold>{continent ? t(`map.${continent}`) : t('map.explore')}</AppText></View>
         </View>
         <View style={styles.actions}>
+          {streak && (
+            <View style={[styles.chip, styles.streak]} accessibilityLabel={streak.currentDays > 0 ? t('map.streak', { count: streak.currentDays }) : t('map.streakNone')}>
+              <Icon name="flame" size={18} color={streak.currentDays > 0 ? tokens.color.secondary : tokens.color.textMuted} />
+              <AppText bold>{streak.currentDays > 0 ? t('map.streak', { count: streak.currentDays }) : t('map.streakNone')}</AppText>
+            </View>
+          )}
           <Pressable style={[styles.chip, styles.passport]} accessibilityRole="button" onPress={openPassport}><AppText bold>{t('map.openPassport')}</AppText></Pressable>
           {openSettings && <Pressable style={[styles.chip, styles.settings]} accessibilityRole="button" onPress={openSettings}><AppText bold color="textOnPrimary">{t('map.openSettings')}</AppText></Pressable>}
         </View>
@@ -177,6 +196,8 @@ const styles = StyleSheet.create({
   footer: { position: 'absolute', bottom: 6, start: 0, end: 0, alignItems: 'center' },
   pin: { position: 'absolute', width: 44, height: 44, borderRadius: 22, borderWidth: 3, borderColor: tokens.color.text, backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center', ...tokens.shadow.card },
   pinPoint: { position: 'absolute', bottom: -6, height: 8, width: 8, borderRadius: 2, backgroundColor: tokens.color.text, transform: [{ rotate: '45deg' }] },
+  donePin: { backgroundColor: tokens.color.success, borderColor: '#FFF' },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   newPin: { backgroundColor: tokens.color.secondary, borderColor: '#FFF' },
   pinLabel: { position: 'absolute', top: 47, minWidth: 60, maxWidth: 130, alignItems: 'center', backgroundColor: '#FFF', paddingHorizontal: 7, borderRadius: 14 },
   selectedPin: { borderColor: tokens.color.primary, transform: [{ scale: 1.16 }] },

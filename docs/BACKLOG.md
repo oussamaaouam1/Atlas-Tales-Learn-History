@@ -64,3 +64,5 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 56 | 2026-11-29 | Passport must look like a real passport: booklet pages and stamp prints | doing (mockup approved) | Phase 6 step 3: paper booklet with security-pattern pages, rubber-stamp ink prints (slight angle, ink colours, place + date drawn in code, never in the image). |
 | 57 | 2026-11-29 | Smooth animation of the achievement being printed (stamped) into the passport | doing | Rubber stamp presses the print onto the page after "Add to my passport"; reduce motion shows the print directly. |
 | 58 | 2026-11-30 | Commit and push; continue tomorrow | done | Phase 6 step 3 checkpoint pushed; remaining step 3 work listed in HANDOFF. |
+| 59 | 2026-11-30 | Finish the remaining test-story narration (Arabic pages 17–18) | done | Arabic 18/18; all 72 narrations uploaded (test-tariq-711). |
+| 60 | 2026-11-30 | New story on another continent: GPT images + one JSON with the 4-language script; owner records and delivers the audio folder later | doing | |

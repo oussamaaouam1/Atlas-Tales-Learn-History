@@ -1,0 +1,860 @@
+{
+  "id": "test-zheng-he-1405",
+  "version": 2,
+  "title": {
+    "ar": "أسطول الكنوز لجنغ خه",
+    "fr": "La flotte des trésors de Zheng He",
+    "es": "La flota del tesoro de Zheng He",
+    "en": "The Treasure Fleet of Zheng He"
+  },
+  "hook": {
+    "ar": "صبي من الجبال صار أميرال أكبر أسطول خشبي في التاريخ… وعاد بزرافة!",
+    "fr": "Un garçon des montagnes devenu amiral de la plus grande flotte en bois de l’histoire… et qui rapporta une girafe.",
+    "es": "Un niño de las montañas que llegó a almirante de la mayor flota de madera de la historia… y volvió con una jirafa.",
+    "en": "A boy from the mountains who became admiral of the biggest wooden fleet in history… and brought home a giraffe."
+  },
+  "keyTakeaway": {
+    "ar": "بين عامي 1405 و1433 قاد جنغ خه سبع رحلات كبرى من الصين في عهد أسرة مينغ عبر المحيط الهندي إلى الهند وجزيرة العرب وشرق أفريقيا.",
+    "fr": "Entre 1405 et 1433, Zheng He mena sept grands voyages depuis la Chine des Ming à travers l’océan Indien, jusqu’en Inde, en Arabie et en Afrique de l’Est.",
+    "es": "Entre 1405 y 1433, Zheng He dirigió siete grandes viajes desde la China Ming a través del océano Índico, hasta la India, Arabia y África oriental.",
+    "en": "Between 1405 and 1433, Zheng He led seven great voyages from Ming China across the Indian Ocean to India, Arabia and East Africa."
+  },
+  "era": {
+    "period": "Ming dynasty",
+    "yearStart": 1405,
+    "yearEnd": 1433,
+    "region": "China and the Indian Ocean"
+  },
+  "location": {
+    "name": "Nanjing",
+    "lat": 32.0603,
+    "lng": 118.7969
+  },
+  "masterLanguage": "en",
+  "accuracyMode": "strict",
+  "names": [
+    {
+      "id": "zheng-he",
+      "ar": "جنغ خه",
+      "fr": "Zheng He",
+      "es": "Zheng He",
+      "en": "Zheng He"
+    },
+    {
+      "id": "ma-he",
+      "ar": "ما خه",
+      "fr": "Ma He",
+      "es": "Ma He",
+      "en": "Ma He"
+    },
+    {
+      "id": "yongle",
+      "ar": "الإمبراطور يونغله",
+      "fr": "l'empereur Yongle",
+      "es": "el emperador Yongle",
+      "en": "the Yongle Emperor"
+    },
+    {
+      "id": "zhu-di",
+      "ar": "جو دي",
+      "fr": "Zhu Di",
+      "es": "Zhu Di",
+      "en": "Zhu Di"
+    },
+    {
+      "id": "chen-zuyi",
+      "ar": "تشن زويي",
+      "fr": "Chen Zuyi",
+      "es": "Chen Zuyi",
+      "en": "Chen Zuyi"
+    },
+    {
+      "id": "tianfei",
+      "ar": "تيانفي",
+      "fr": "Tianfei",
+      "es": "Tianfei",
+      "en": "Tianfei"
+    },
+    {
+      "id": "calicut",
+      "ar": "قاليقوط",
+      "fr": "Calicut",
+      "es": "Calicut",
+      "en": "Calicut"
+    },
+    {
+      "id": "malindi",
+      "ar": "ماليندي",
+      "fr": "Malindi",
+      "es": "Malindi",
+      "en": "Malindi"
+    }
+  ],
+  "characters": {
+    "zheng-he": {
+      "role": "Ming admiral",
+      "age": "30s–60s",
+      "isReligiousFigure": false,
+      "depict": true,
+      "appearance": "tall, calm round face, short black beard (grey-streaked when old), deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, rolled sea chart",
+      "personality": "calm, curious, brave, diplomatic"
+    },
+    "young-ma-he": {
+      "role": "Zheng He as a boy",
+      "age": "10",
+      "isReligiousFigure": false,
+      "depict": true,
+      "appearance": "simple blue cotton tunic, black hair in a small topknot, curious bright eyes",
+      "personality": "curious, dreamy"
+    },
+    "yongle": {
+      "role": "Ming emperor",
+      "age": "40s",
+      "isReligiousFigure": false,
+      "depict": true,
+      "appearance": "black beard, yellow robe with a gold dragon pattern, black imperial cap",
+      "personality": "ambitious, proud"
+    },
+    "guide": {
+      "role": "narrator guide",
+      "appearance": "from the style bible",
+      "personality": "curious, funny"
+    }
+  },
+  "settings": [
+    {
+      "id": "nanjing",
+      "name": "The river at Nanjing",
+      "description": "Wide misty Yangtze river with a great harbour and city walls."
+    },
+    {
+      "id": "yunnan",
+      "name": "Yunnan",
+      "description": "Green terraced mountains and a small earthen village."
+    },
+    {
+      "id": "beiping",
+      "name": "The northern city",
+      "description": "Snowy Ming city with curved tiled roofs and red gates."
+    },
+    {
+      "id": "palace",
+      "name": "The imperial palace",
+      "description": "Red columns, golden roofs, a raised throne and courtyards."
+    },
+    {
+      "id": "shipyard",
+      "name": "Longjiang shipyard",
+      "description": "Riverside dry docks with giant wooden hulls and scaffolding."
+    },
+    {
+      "id": "river",
+      "name": "Departure",
+      "description": "The fleet leaving the river mouth for the open sea."
+    },
+    {
+      "id": "deck",
+      "name": "On deck",
+      "description": "The deck and stern of a treasure ship at sea."
+    },
+    {
+      "id": "calicut",
+      "name": "Calicut",
+      "description": "Tropical spice harbour with palm trees and merchants."
+    },
+    {
+      "id": "strait-malacca",
+      "name": "Near Sumatra",
+      "description": "Narrow jungle-lined tropical strait."
+    },
+    {
+      "id": "storm",
+      "name": "Storm at sea",
+      "description": "Night storm on the open ocean."
+    },
+    {
+      "id": "hormuz",
+      "name": "East African coast",
+      "description": "Coral-stone towns, palm trees and turquoise sea."
+    },
+    {
+      "id": "galle",
+      "name": "Galle, Sri Lanka",
+      "description": "Tropical hillside above the sea."
+    },
+    {
+      "id": "ocean",
+      "name": "The open ocean",
+      "description": "Calm wide ocean at sunset."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "firstPage": 1,
+      "title": {
+        "ar": "ابن الجبال",
+        "fr": "Le garçon des montagnes",
+        "es": "El niño de las montañas",
+        "en": "The Boy from the Mountains"
+      }
+    },
+    {
+      "number": 2,
+      "firstPage": 7,
+      "title": {
+        "ar": "أسطول الكنوز",
+        "fr": "La flotte des trésors",
+        "es": "La flota del tesoro",
+        "en": "The Treasure Fleet"
+      }
+    },
+    {
+      "number": 3,
+      "firstPage": 13,
+      "title": {
+        "ar": "زرافة للإمبراطور",
+        "fr": "Une girafe pour l'empereur",
+        "es": "Una jirafa para el emperador",
+        "en": "A Giraffe for the Emperor"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "chapter": 1,
+      "beat": "cold-open",
+      "year": "1405",
+      "settingId": "nanjing",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "مرحبًا أيها المستكشف! نحن في عام 1405. على نهر عريض في الصين، ترتفع غابة من الصواري وسط ضباب الصباح. أكثر من ستين سفينة عملاقة تستعد للإبحار، بأشرعة حمراء كبيرة ككبر البيوت. وعلى الضفة يهتف آلاف الناس. لكن من يقود هذا الأسطول الهائل؟ لنعد قليلًا إلى الوراء…",
+        "fr": "Bonjour, explorateur ! Nous sommes en 1405. Sur un large fleuve de Chine, une forêt de mâts se dresse dans la brume du matin. Plus de soixante navires géants sont prêts à partir, avec des voiles rouges grandes comme des maisons. Des milliers de gens applaudissent sur la rive. Mais qui commande cette flotte immense ? Remontons un peu le temps…",
+        "es": "¡Hola, explorador! Estamos en el año 1405. Sobre un ancho río de China, un bosque de mástiles se alza entre la niebla de la mañana. Más de sesenta barcos gigantes están listos para zarpar, con velas rojas grandes como casas. Miles de personas aplauden desde la orilla. Pero ¿quién dirige esta flota enorme? Volvamos un poco atrás…",
+        "en": "Hello, explorer! It is the year 1405. On a wide river in China, a forest of masts rises into the morning mist. More than sixty giant ships are ready to sail, with red sails as big as houses. Thousands of people cheer from the shore. But who is leading this enormous fleet? Let's go back a little…"
+      },
+      "historicalNote": "Fleet departs from the Nanjing area in 1405 (Britannica, Zheng He).",
+      "images": [
+        "img-01"
+      ]
+    },
+    {
+      "page": 2,
+      "chapter": 1,
+      "beat": "rewind",
+      "year": "about 1371",
+      "settingId": "yunnan",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "تبدأ حكايتنا بعيدًا عن البحر، في جبال يونّان الخضراء جنوب غرب الصين. نحو عام 1371 وُلد هناك صبي اسمه ما خه، في أسرة مسلمة. كان أبوه وجدّه قد قطعا الرحلة الطويلة إلى مكة، على بعد آلاف الكيلومترات. وكان ما خه الصغير يحب حكايات سفرهما. لم يكن يعلم أنه سيسافر أبعد منهما بكثير.",
+        "fr": "Notre histoire commence loin de la mer, dans les montagnes vertes du Yunnan, au sud-ouest de la Chine. Vers 1371, un garçon nommé Ma He y naît dans une famille musulmane. Son père et son grand-père avaient fait le long voyage jusqu'à La Mecque, à des milliers de kilomètres. Le petit Ma He adorait leurs récits de voyage. Il ne savait pas qu'il irait encore plus loin.",
+        "es": "Nuestra historia empieza lejos del mar, en las verdes montañas de Yunnan, en el suroeste de China. Hacia 1371, allí nació un niño llamado Ma He, en una familia musulmana. Su padre y su abuelo habían hecho el largo viaje hasta La Meca, a miles de kilómetros. Al pequeño Ma He le encantaban sus historias de viaje. No sabía que él viajaría aún más lejos.",
+        "en": "Our story starts far from the sea, in the green mountains of Yunnan, in southwest China. Around 1371, a boy named Ma He was born there into a Muslim family. His father and grandfather had made the long journey to Mecca, thousands of kilometres away. Little Ma He loved their travel stories. He did not know that he would travel even farther."
+      },
+      "historicalNote": "Born c.1371 in Kunyang, Yunnan, as Ma He; father and grandfather were hajjis (Britannica).",
+      "images": [
+        "img-02"
+      ]
+    },
+    {
+      "page": 3,
+      "chapter": 1,
+      "beat": "rewind",
+      "year": "1381",
+      "settingId": "beiping",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "لكن في عام 1381 دخلت جيوش أسرة مينغ الجديدة إلى يونّان، فتغيّرت الحياة في موسم واحد. أُخذ ما خه، وهو في نحو العاشرة من عمره، بعيدًا عن بيته. أُرسل إلى الشمال ليخدم في بيت أمير شاب، في مدينة باردة يغطي الثلج سطوحها. فهل سيجد ابن الجبال مكانه هناك؟",
+        "fr": "Mais en 1381, les armées de la nouvelle dynastie Ming entrent dans le Yunnan. La vie change en une seule saison. Ma He, qui n'a qu'une dizaine d'années, est emmené loin de chez lui. On l'envoie au nord, au service de la maison d'un jeune prince, dans une ville froide où la neige couvre les toits. Le garçon des montagnes trouvera-t-il sa place ?",
+        "es": "Pero en 1381, los ejércitos de la nueva dinastía Ming entraron en Yunnan. La vida cambió en una sola estación. Ma He, de apenas unos diez años, fue llevado lejos de su hogar. Lo enviaron al norte, a servir en la casa de un joven príncipe, en una ciudad fría donde la nieve cubría los tejados. ¿Encontraría su lugar el niño de las montañas?",
+        "en": "But in 1381, the armies of the new Ming dynasty marched into Yunnan. Life changed in a single season. Ma He, only about ten years old, was taken far from home. He was sent north to serve in the household of a young prince, in a cold city where snow covered the rooftops. Would the boy from the mountains ever find his place?"
+      },
+      "historicalNote": "Ming conquest of Yunnan 1381; Ma He taken and sent to serve Zhu Di, Prince of Yan, at Beiping (Britannica).",
+      "images": [
+        "img-03"
+      ]
+    },
+    {
+      "page": 4,
+      "chapter": 1,
+      "beat": "world",
+      "year": "1390s",
+      "settingId": "beiping",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "كبر ما خه طويلًا ذكيًّا شجاعًا. تعلّم قيادة الرجال ووضع الخطط والحفاظ على هدوئه حين يرتبك الآخرون. فلاحظه الأمير جو دي، وسرعان ما صار ما خه من أكثر مساعديه ثقة، يركب إلى جانبه في حملات طويلة. وكان الناس يقولون إنه طويل كالباب، وصوته رنّان كالجرس.",
+        "fr": "Ma He devient grand, intelligent et courageux. Il apprend à diriger des hommes, à faire des plans et à garder son calme quand les autres paniquent. Le prince, Zhu Di, le remarque. Bientôt, Ma He devient l'un de ses aides les plus fidèles et chevauche à ses côtés pendant de longues campagnes. On disait qu'il était grand comme une porte et qu'il avait une voix de cloche.",
+        "es": "Ma He creció alto, listo y valiente. Aprendió a dirigir hombres, a hacer planes y a mantener la calma cuando los demás se asustaban. El príncipe, Zhu Di, se fijó en él. Pronto Ma He se convirtió en uno de sus ayudantes de más confianza, cabalgando a su lado en largas campañas. Decían que era alto como una puerta y que tenía voz de campana.",
+        "en": "Ma He grew up tall, clever and brave. He learned to lead men, to plan and to keep calm when others panicked. The prince, Zhu Di, noticed him. Soon Ma He became one of his most trusted helpers, riding beside him on long campaigns. People said he was as tall as a door and had a voice like a bell."
+      },
+      "historicalNote": "Served Zhu Di as a trusted officer; descriptions of his height and voice come from later accounts (treat as traditional).",
+      "images": [
+        "img-04"
+      ]
+    },
+    {
+      "page": 5,
+      "chapter": 1,
+      "beat": "world",
+      "year": "1402–1404",
+      "settingId": "palace",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "ثم في عام 1402 صار الأمير إمبراطورًا! يسمّيه التاريخ الإمبراطور يونغله. ولكي يشكر مساعده الوفيّ، منح ما خه اسم عائلة جديدًا: جنغ. ومنذ ذلك الحين صار ابن الجبال يُدعى جنغ خه. اسم جديد وحياة جديدة… وصدّقني، تنتظره مهمة كبيرة جدًّا!",
+        "fr": "Puis, en 1402, le prince devient empereur ! L'histoire l'appelle l'empereur Yongle. Pour remercier son fidèle aide, il donne à Ma He un nouveau nom de famille : Zheng. Désormais, le garçon des montagnes s'appelle Zheng He. Un nouveau nom, une nouvelle vie… et, crois-moi, un très grand travail l'attend !",
+        "es": "Entonces, en 1402, ¡el príncipe se convirtió en emperador! La historia lo llama el emperador Yongle. Para agradecer a su fiel ayudante, le dio a Ma He un nuevo apellido: Zheng. Desde ahora, el niño de las montañas se llama Zheng He. Un nombre nuevo, una vida nueva… y, créeme, ¡se acerca un trabajo enorme!",
+        "en": "Then, in 1402, the prince became emperor! History calls him the Yongle Emperor. To thank his loyal helper, he gave Ma He a new family name: Zheng. From now on, the boy from the mountains is called Zheng He. A new name, a new life… and, trust me, a very big new job is coming!"
+      },
+      "historicalNote": "Zhu Di took the throne in 1402 as the Yongle Emperor; granted the surname Zheng in 1404 (Britannica).",
+      "images": [
+        "img-05"
+      ]
+    },
+    {
+      "page": 6,
+      "chapter": 1,
+      "beat": "cliffhanger",
+      "year": "1404",
+      "settingId": "palace",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "كان للإمبراطور حلم ضخم: أراد أن تعرف الممالك وراء المحيط الصين، وأن ترسل إليها سفراءها وتتاجر معها. فأصدر أمره إلى جنغ خه: ابنِ أعظم أسطول رآه العالم وقُده. مئات السفن، وآلاف البحّارة. لكن هل تستطيع سفن بهذا الحجم أن تعبر المحيط حقًّا؟",
+        "fr": "L'empereur avait un rêve immense. Il voulait que les royaumes au-delà de l'océan connaissent la Chine, lui envoient des ambassadeurs et fassent du commerce. Alors il donna un ordre à Zheng He : construire et commander la plus grande flotte que le monde ait jamais vue. Des centaines de navires. Des milliers de marins. Mais des bateaux si grands pouvaient-ils vraiment traverser l'océan ?",
+        "es": "El emperador tenía un sueño enorme. Quería que los reinos al otro lado del océano conocieran China, enviaran embajadores y comerciaran. Así que dio una orden a Zheng He: construir y dirigir la flota más grande que el mundo hubiera visto. Cientos de barcos. Miles de marineros. Pero ¿podían barcos tan grandes cruzar de verdad el océano?",
+        "en": "The emperor had a huge dream. He wanted the kingdoms across the ocean to know about China, to send envoys and to trade. So he gave Zheng He an order: build and lead the greatest fleet the world had ever seen. Hundreds of ships. Thousands of sailors. But could ships that big really cross the ocean?"
+      },
+      "historicalNote": "Yongle sponsored the voyages to display Ming power and bring envoys and trade (Britannica).",
+      "images": [
+        "img-06"
+      ]
+    },
+    {
+      "page": 7,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1404–1405",
+      "settingId": "shipyard",
+      "tag": "disputed",
+      "speaker": "narrator",
+      "text": {
+        "ar": "قرب نانجينغ كانت أحواض بناء السفن تعمل ليلًا ونهارًا. آلاف النجّارين يقطعون قطع الخشب العملاقة ويحملونها ويطرقونها. وكانت أكبر السفن تُسمّى سفن الكنوز. تقول كتب قديمة إنها كانت أطول من ملعب كرة قدم، لكن المؤرخين اليوم يختلفون في ذلك، فبعضهم يرى أنها كانت أصغر. وفي كل الأحوال، كانت من أكبر السفن الخشبية التي بُنيت في التاريخ.",
+        "fr": "Près de Nankin, les chantiers navals travaillaient jour et nuit. Des milliers de charpentiers coupaient, portaient et clouaient d'énormes pièces de bois. Les plus grands navires s'appelaient les bateaux-trésors. De vieux livres disent qu'ils étaient plus longs qu'un terrain de football. Aujourd'hui, les historiens ne sont pas d'accord : certains pensent qu'ils étaient plus petits. Quoi qu'il en soit, ils comptaient parmi les plus grands navires en bois jamais construits.",
+        "es": "Cerca de Nankín, los astilleros trabajaban día y noche. Miles de carpinteros cortaban, cargaban y martillaban piezas de madera gigantes. Los barcos más grandes se llamaban barcos del tesoro. Libros antiguos dicen que eran más largos que un campo de fútbol. Hoy los historiadores no se ponen de acuerdo: algunos creen que eran más pequeños. En todo caso, estuvieron entre los barcos de madera más grandes jamás construidos.",
+        "en": "Near Nanjing, the shipyards worked day and night. Thousands of carpenters cut, carried and hammered giant pieces of wood. The biggest ones were called treasure ships. Old books say they were longer than a football field. Today historians disagree: some think they were smaller. Either way, they were among the largest wooden ships ever built."
+      },
+      "historicalNote": "Longjiang shipyard; treasure-ship sizes (often 120–135 m in Ming sources) are disputed by historians.",
+      "images": [
+        "img-07"
+      ]
+    },
+    {
+      "page": 8,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1405",
+      "settingId": "river",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "في عام 1405 أبحرت الرحلة الأولى: اثنتان وستون سفينة كبيرة وسفن أصغر كثيرة، وعلى متنها نحو سبعة وعشرين ألفًا وثمانمئة شخص. أي بقدر سكان مدينة كاملة! كان فيها بحّارة وجنود وأطباء وطبّاخون ونجّارون ومترجمون يتكلمون العربية والفارسية. وحملت السفن خزّانات للماء، بل وزُرعت الخضار في أصص على ظهورها.",
+        "fr": "En 1405, le premier voyage prend la mer : soixante-deux grands navires, beaucoup de plus petits et environ 27 800 personnes. Autant qu'une ville entière ! À bord, il y a des marins, des soldats, des médecins, des cuisiniers, des charpentiers et des traducteurs qui parlent arabe et persan. Les navires transportent même des réservoirs d'eau et des légumes cultivés en pots sur le pont.",
+        "es": "En 1405 zarpó el primer viaje: sesenta y dos barcos grandes, muchos más pequeños y unas 27 800 personas. ¡Tantas como un pueblo entero! A bordo iban marineros, soldados, médicos, cocineros, carpinteros y traductores que hablaban árabe y persa. Los barcos incluso llevaban tanques de agua y cultivaban verduras en macetas sobre la cubierta.",
+        "en": "In 1405, the first voyage set sail: sixty-two big ships, many smaller ones and about 27,800 people. That is as many as a whole town! On board were sailors, soldiers, doctors, cooks, carpenters and translators who spoke Arabic and Persian. The ships even carried water tanks and grew vegetables in pots on deck."
+      },
+      "historicalNote": "62 ships and about 27,800 men on the first voyage (Britannica); interpreters of Arabic and Persian accompanied the voyages (Ma Huan).",
+      "images": [
+        "img-08"
+      ]
+    },
+    {
+      "page": 9,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1405",
+      "settingId": "deck",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "كيف تجد طريقك في محيط بلا طرقات؟ استعمل بحّارة جنغ خه البوصلة المغناطيسية وخرائط السواحل ومواقع النجوم. ولقياس الوقت كانوا يحرقون أعواد البخور: عود واحد يساوي نوبة حراسة! تخيّل أن تقول لمعلّمك: «آسف على التأخير، لقد انطفأ عود البخور!»",
+        "fr": "Comment trouver son chemin sur un océan sans routes ? Les marins de Zheng He utilisaient une boussole magnétique, des cartes des côtes et la position des étoiles. Pour mesurer le temps, ils brûlaient des bâtons d'encens : un bâton, un quart de veille ! Imagine dire à ton professeur : « Désolé pour le retard, mon encens s'est éteint ! »",
+        "es": "¿Cómo encontrar el camino en un océano sin carreteras? Los marineros de Zheng He usaban una brújula magnética, mapas de las costas y la posición de las estrellas. Para medir el tiempo, quemaban varitas de incienso: ¡una varita, una guardia! Imagina decirle a tu profe: «Perdón por llegar tarde, ¡se me apagó el incienso!»",
+        "en": "How do you find your way on an ocean with no roads? Zheng He's sailors used a magnetic compass, maps of the coasts and the positions of the stars. To measure time, they burned sticks of incense: one stick, one watch! Imagine telling your teacher, \"Sorry I'm late, my incense went out!\""
+      },
+      "historicalNote": "Ming navigators used compasses, stellar observation and incense-stick timekeeping (Needham; Britannica on Chinese navigation).",
+      "images": [
+        "img-09",
+        "detail-09"
+      ]
+    },
+    {
+      "page": 10,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1405–1407",
+      "settingId": "calicut",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "أبحر الأسطول جنوبًا وغربًا: إلى تشامبا في فيتنام اليوم، ثم إلى جزيرتي جاوة وسومطرة، فسريلانكا، وأخيرًا إلى قاليقوط، ميناء التوابل الشهير في الهند. وفي كل مكان قدّم جنغ خه الحرير والخزف والهدايا، وفي المقابل امتلأت السفن بالفلفل والأحجار الكريمة والأخشاب الثمينة. وبأصدقاء جدد أيضًا.",
+        "fr": "La flotte navigue vers le sud et l'ouest : jusqu'au Champa, dans l'actuel Vietnam, aux îles de Java et de Sumatra, au Sri Lanka, puis à Calicut, célèbre port des épices en Inde. Partout, Zheng He offre de la soie, de la porcelaine et des cadeaux. En échange, les navires se remplissent de poivre, de pierres précieuses et de bois rares. Et de nouveaux amis.",
+        "es": "La flota navegó hacia el sur y el oeste: a Champa, en el actual Vietnam, a las islas de Java y Sumatra, a Sri Lanka y por fin a Calicut, un famoso puerto de especias en la India. En todas partes, Zheng He ofrecía seda, porcelana y regalos. A cambio, los barcos se llenaban de pimienta, piedras preciosas y maderas valiosas. Y de nuevos amigos.",
+        "en": "The fleet sailed south and west: to Champa, in today's Vietnam, to the islands of Java and Sumatra, to Sri Lanka, and finally to Calicut, a famous spice port in India. Everywhere, Zheng He offered silk, porcelain and gifts. In return, the ships filled with pepper, gems and precious woods. And with new friends."
+      },
+      "historicalNote": "First voyage route: Champa, Java, Sumatra, Ceylon, Calicut (Britannica).",
+      "images": [
+        "img-10"
+      ]
+    },
+    {
+      "page": 11,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1407",
+      "settingId": "strait-malacca",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "لكن البحر لم يكن ودودًا دائمًا. فقرب جزيرة سومطرة كان زعيم قراصنة شهير اسمه تشن زويي يهاجم السفن ويسرق حمولتها. وفي طريق العودة عام 1407 خطّط لمفاجأة أسطول الكنوز. لكن جنغ خه حُذِّر في الوقت المناسب، فكانت سفنه مستعدة، وهُزم القراصنة وأُسر تشن زويي.",
+        "fr": "Mais la mer n'était pas toujours amicale. Près de l'île de Sumatra, un célèbre chef pirate nommé Chen Zuyi attaquait les navires et volait leur cargaison. Sur le chemin du retour, en 1407, il voulut surprendre la flotte des trésors. Zheng He fut prévenu à temps. Ses navires étaient prêts, les pirates furent vaincus et Chen Zuyi fut capturé.",
+        "es": "Pero el mar no siempre era amable. Cerca de la isla de Sumatra, un famoso jefe pirata llamado Chen Zuyi atacaba barcos y robaba su carga. En el viaje de regreso, en 1407, planeó sorprender a la flota del tesoro. Zheng He fue avisado a tiempo. Sus barcos estaban listos, los piratas fueron derrotados y Chen Zuyi fue capturado.",
+        "en": "But the sea was not always friendly. Near the island of Sumatra, a famous pirate chief named Chen Zuyi attacked ships and stole their cargo. On the way home in 1407, he planned to surprise the treasure fleet. Zheng He was warned in time. His ships were ready, the pirates were defeated, and Chen Zuyi was captured."
+      },
+      "historicalNote": "Chen Zuyi defeated near Palembang and captured in 1407 (Britannica).",
+      "images": [
+        "img-11"
+      ]
+    },
+    {
+      "page": 12,
+      "chapter": 2,
+      "beat": "cliffhanger",
+      "year": "1409–1413",
+      "settingId": "storm",
+      "tag": "legend",
+      "speaker": "narrator",
+      "text": {
+        "ar": "رحلة بعد رحلة واجه الأسطول عواصف رهيبة. وتقول الحكاية إن البحّارة كانوا يرون في أحلك الليالي أضواء متوهجة ترقص في أعالي الصواري، فيعتقدون أن إلهة البحر تيانفي تحرسهم. وفي كل مرة عاد جنغ خه سالمًا. والآن أراد الإمبراطور المزيد: أن يبحر الأسطول إلى ما وراء الهند، حتى أفريقيا.",
+        "fr": "Voyage après voyage, la flotte affronte de terribles tempêtes. On raconte que, pendant les nuits les plus noires, les marins voyaient des lumières briller en haut des mâts et croyaient que la déesse de la mer, Tianfei, les protégeait. Zheng He rentre chaque fois sain et sauf. Et maintenant, l'empereur veut plus : naviguer au-delà de l'Inde, jusqu'en Afrique.",
+        "es": "Viaje tras viaje, la flota enfrentó tormentas terribles. Cuenta la historia que, en las noches más oscuras, los marineros veían luces brillando en lo alto de los mástiles y creían que la diosa del mar, Tianfei, los protegía. Zheng He volvió sano y salvo cada vez. Y ahora el emperador quería más: navegar más allá de la India, hasta África.",
+        "en": "Voyage after voyage, the fleet faced terrible storms. The story goes that, in the darkest nights, sailors saw glowing lights dancing at the top of the masts and believed the sea goddess Tianfei was protecting them. Zheng He came home safely each time. And now the emperor wanted more: to sail beyond India, all the way to Africa."
+      },
+      "historicalNote": "Inscriptions of 1431 credit Tianfei with protection during storms and describe lights on the masts (St Elmo's fire): legend/belief, told as such.",
+      "images": [
+        "img-12"
+      ]
+    },
+    {
+      "page": 13,
+      "chapter": 3,
+      "beat": "turning-point",
+      "year": "1413–1419",
+      "settingId": "hormuz",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "في الرحلة الرابعة وما بعدها ذهب الأسطول أبعد من أي وقت مضى: إلى هرمز في الخليج، وإلى سواحل جزيرة العرب، ثم عبر المحيط إلى شرق أفريقيا، فبلغت السفن مقديشو وماليندي. ورأى الناس هناك تلك الأشرعة العملاقة قادمة من بلاد على الضفة الأخرى من البحر.",
+        "fr": "Lors du quatrième voyage et des suivants, la flotte va plus loin que jamais : jusqu'à Ormuz, dans le golfe Persique, le long des côtes d'Arabie, puis à travers l'océan jusqu'en Afrique de l'Est. Les navires atteignent Mogadiscio et Malindi. Là-bas, les habitants voient arriver ces voiles géantes venues d'un pays de l'autre côté de la mer.",
+        "es": "En el cuarto viaje y los siguientes, la flota llegó más lejos que nunca: a Ormuz, en el golfo Pérsico, a las costas de Arabia y luego, cruzando el océano, a África oriental. Los barcos alcanzaron Mogadiscio y Malindi. Allí la gente vio llegar estas velas gigantes desde una tierra al otro lado del mar.",
+        "en": "On the fourth voyage and the ones after it, the fleet went farther than ever: to Hormuz in the Persian Gulf, to the coasts of Arabia, and then across the ocean to East Africa. The ships reached Mogadishu and Malindi. People there saw these giant sails arriving from a land on the other side of the sea."
+      },
+      "historicalNote": "Fourth to seventh voyages reached Hormuz, Aden and East Africa (Mogadishu, Malindi) (Britannica).",
+      "images": [
+        "img-13"
+      ]
+    },
+    {
+      "page": 14,
+      "chapter": 3,
+      "beat": "turning-point",
+      "year": "1414",
+      "settingId": "palace",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "ثم جاء أغرب الركّاب على الإطلاق: زرافة! ففي عام 1414 وصلت إلى بلاط الإمبراطور زرافة من شرق أفريقيا، ولم يكن أحد في الصين قد رأى زرافة من قبل. فظنّ بعضهم أنها كيلين، حيوان سحري يجلب الحظ السعيد. تخيّل البحّار الذي كان عليه أن ينظّف وراء زرافة أسابيع طويلة في البحر!",
+        "fr": "Et puis arrive le passager le plus surprenant : une girafe ! En 1414, une girafe venue d'Afrique de l'Est arrive à la cour de l'empereur. Personne en Chine n'en avait jamais vu. Certains pensent que c'est un qilin, un animal magique porte-bonheur. Imagine le marin qui a dû nettoyer derrière une girafe pendant des semaines en mer !",
+        "es": "Y entonces llegó el pasajero más sorprendente: ¡una jirafa! En 1414, una jirafa de África oriental llegó a la corte del emperador. Nadie en China había visto una. Algunos pensaron que era un qilin, un animal mágico de buena suerte. ¡Imagina ser el marinero que tuvo que limpiar detrás de una jirafa durante semanas en el mar!",
+        "en": "And then came the most surprising passenger of all: a giraffe! In 1414, a giraffe from East Africa arrived at the emperor's court. Nobody in China had ever seen one. Some people thought it was a qilin, a magical animal of good luck. Imagine being the sailor who had to clean up after a giraffe for weeks at sea!"
+      },
+      "historicalNote": "Giraffe presented at court in 1414 (via Bengal, originally from Malindi), hailed as a qilin; another came from Malindi in 1415.",
+      "images": [
+        "img-14"
+      ]
+    },
+    {
+      "page": 15,
+      "chapter": 3,
+      "beat": "outcome",
+      "year": "1409",
+      "settingId": "galle",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وترك جنغ خه رسالة للمستقبل أيضًا. ففي سريلانكا نصب بحّارته لوحًا حجريًّا كُتب بثلاث لغات: الصينية والتاميلية والفارسية. يشكر اللوح آلهة الجزيرة ويعدّد الهدايا التي حملها الأسطول. ظلّ الحجر ضائعًا قرونًا، ثم عُثر عليه من جديد عام 1911، وما زال بإمكانك أن تراه اليوم في متحف في كولومبو.",
+        "fr": "Zheng He a aussi laissé un message pour l'avenir. Au Sri Lanka, ses marins dressent une stèle de pierre écrite en trois langues : chinois, tamoul et persan. Elle remercie les dieux de l'île et énumère les cadeaux apportés par la flotte. Perdue pendant des siècles, la pierre est retrouvée en 1911. On peut encore la voir aujourd'hui dans un musée de Colombo.",
+        "es": "Zheng He también dejó un mensaje para el futuro. En Sri Lanka, sus marineros levantaron una lápida de piedra escrita en tres idiomas: chino, tamil y persa. Daba las gracias a los dioses de la isla y enumeraba los regalos que traía la flota. Perdida durante siglos, la piedra se encontró de nuevo en 1911. Hoy todavía se puede ver en un museo de Colombo.",
+        "en": "Zheng He also left a message for the future. In Sri Lanka, his sailors set up a stone tablet written in three languages: Chinese, Tamil and Persian. It thanked the gods of the island and listed the gifts brought by the fleet. Lost for centuries, the stone was found again in 1911. Today you can still see it in a museum in Colombo."
+      },
+      "historicalNote": "Galle trilingual inscription dated 1409 (Chinese, Tamil, Persian), found in 1911, now in the Colombo National Museum.",
+      "images": [
+        "img-15"
+      ]
+    },
+    {
+      "page": 16,
+      "chapter": 3,
+      "beat": "outcome",
+      "year": "1431–1433",
+      "settingId": "ocean",
+      "tag": "disputed",
+      "speaker": "narrator",
+      "text": {
+        "ar": "قام جنغ خه بسبع رحلات كبرى في ثمانية وعشرين عامًا. وفي عام 1431، وقد بلغ نحو الستين، انطلق للمرة الأخيرة. ووصل بعض رجاله إلى ميناء جدة قرب مكة، المدينة التي زارها جدّه ذات يوم. وتوفي جنغ خه نحو عام 1433، على الأرجح في طريق العودة، ولا يعرف المؤرخون مكان وفاته بالضبط.",
+        "fr": "Zheng He fait sept grands voyages en vingt-huit ans. En 1431, à environ soixante ans, il repart une dernière fois. Certains de ses hommes atteignent même le port de Djeddah, près de La Mecque, la ville que son grand-père avait visitée autrefois. Zheng He meurt vers 1433, sans doute pendant le voyage du retour. Les historiens ne savent pas exactement où.",
+        "es": "Zheng He hizo siete grandes viajes en veintiocho años. En 1431, con unos sesenta años, partió por última vez. Algunos de sus hombres llegaron incluso al puerto de Yeda, cerca de La Meca, la ciudad que su abuelo había visitado. Zheng He murió hacia 1433, probablemente durante el viaje de regreso. Los historiadores no saben con certeza dónde.",
+        "en": "Zheng He made seven great voyages in twenty-eight years. In 1431, already about sixty years old, he set out one last time. Some of his men even reached the port of Jeddah, near Mecca, the city his grandfather had once visited. Zheng He died around 1433, probably during the journey home. Historians are not sure exactly where."
+      },
+      "historicalNote": "Seven voyages 1405–1433; members of the seventh voyage reached Jeddah/Mecca; died c.1433, probably at sea (place disputed) (Britannica).",
+      "images": [
+        "img-16"
+      ]
+    },
+    {
+      "page": 17,
+      "chapter": 3,
+      "beat": "what-next",
+      "year": "after 1433",
+      "settingId": "nanjing",
+      "tag": "disputed",
+      "speaker": "narrator",
+      "text": {
+        "ar": "بعد جنغ خه توقفت الرحلات الكبرى. فقد رأى الحكّام الجدد أن الأسطول مكلف جدًّا، وأن على الصين أن تهتم بحدودها. وأخذت السفن العملاقة تتآكل ببطء في الموانئ، بل يُروى أن بعض سجلات الرحلات أُحرقت، وما زال المؤرخون يتجادلون في ذلك. لكن الطرق التي أبحر فيها جنغ خه لم تُنسَ أبدًا.",
+        "fr": "Après Zheng He, les grands voyages s'arrêtent. Les nouveaux dirigeants trouvent la flotte trop coûteuse et veulent que la Chine s'occupe de ses propres frontières. Les navires géants pourrissent lentement dans les ports. On raconte même que certains récits des voyages furent brûlés. Les historiens en débattent encore. Mais les routes de Zheng He ne furent jamais oubliées.",
+        "es": "Después de Zheng He, los grandes viajes se detuvieron. Los nuevos gobernantes decidieron que la flota costaba demasiado y que China debía cuidar sus propias fronteras. Los barcos gigantes se pudrieron poco a poco en los puertos. Se cuenta incluso que algunos registros de los viajes fueron quemados. Los historiadores todavía lo debaten. Pero las rutas de Zheng He nunca se olvidaron.",
+        "en": "After Zheng He, the great voyages stopped. New rulers decided the fleet cost too much and that China should look after its own borders. The giant ships slowly rotted in the harbours. A story says that some records of the voyages were even burned. Historians still debate it. But the routes Zheng He sailed were never forgotten."
+      },
+      "historicalNote": "Voyages ended after 1433; the claim that records were destroyed (Liu Daxia) is debated.",
+      "images": [
+        "img-17",
+        "map-17"
+      ]
+    },
+    {
+      "page": 18,
+      "chapter": 3,
+      "beat": "closing-echo",
+      "year": "1405 / today",
+      "settingId": "nanjing",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "هل تتذكّر غابة الصواري على النهر؟ لقد اختفت السفن، لكن الحكاية ما زالت تبحر. واليوم يتذكّر الناس جنغ خه في الصين وجنوب شرق آسيا وأفريقيا بوصفه الأميرال العظيم الذي سافر ليكسب الأصدقاء. وابن الجبال؟ لقد رأى من العالم أكثر مما حلم به جدّه يومًا. إلى اللقاء في الرحلة القادمة أيها المستكشف!",
+        "fr": "Tu te souviens de la forêt de mâts sur le fleuve ? Les navires ont disparu, mais l'histoire continue de naviguer. Aujourd'hui, on se souvient de Zheng He en Chine, en Asie du Sud-Est et en Afrique comme du grand amiral qui voyageait pour se faire des amis. Et le garçon des montagnes ? Il a vu plus du monde que son grand-père n'en avait jamais rêvé. À bientôt pour le prochain voyage, explorateur !",
+        "es": "¿Recuerdas el bosque de mástiles sobre el río? Los barcos ya no están, pero la historia sigue navegando. Hoy se recuerda a Zheng He en China, en el sudeste asiático y en África como el gran almirante que viajaba para hacer amigos. ¿Y el niño de las montañas? Vio más mundo del que su abuelo jamás soñó. ¡Nos vemos en el próximo viaje, explorador!",
+        "en": "Remember the forest of masts on the river? The ships are gone now, but the story sails on. Today Zheng He is remembered in China, in Southeast Asia and in Africa as the great admiral who travelled to make friends, not maps of conquest. And the boy from the mountains? He saw more of the world than his grandfather ever dreamed. See you on the next voyage, explorer!"
+      },
+      "historicalNote": "Zheng He commemorated in China, Malaysia, Indonesia and Kenya (Britannica; museums).",
+      "images": [
+        "img-18"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "img-01",
+      "page": 1,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.9,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): Dawn on a wide misty river near Nanjing: a vast fleet of huge wooden junk ships with many masts and red-brown battened sails, small boats around them, crowds of tiny paper figures waving on the riverbank, golden morning light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-02",
+      "page": 2,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 23.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (medium shot): Terraced green mountains of Yunnan with a small village of earthen houses; YOUNG MA HE sitting on a low wall at sunset, listening with wide eyes to his father, a kind man in a simple robe pointing toward the far horizon.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-03",
+      "page": 3,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 24.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (close shot): A snowy northern Ming city at dusk: curved tiled rooftops covered in snow, red lanterns glowing, YOUNG MA HE in a simple blue tunic standing small and thoughtful at a great red palace gate, snowflakes falling.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-04",
+      "page": 4,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 23.1,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): Open northern plain under a big sky: ZHENG HE as a tall young officer in a dark red riding robe on a horse beside a prince on a horse, banners without any writing, distant hills, autumn grass.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-05",
+      "page": 5,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 21.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (medium shot): Inside a grand Ming palace hall with red columns and golden light: THE YONGLE EMPEROR seated on a raised throne, ZHENG HE in his deep red official robe bowing respectfully before him, attendants on both sides.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-06",
+      "page": 6,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 21.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (close shot): Close view at a lacquered table in the palace: ZHENG HE unrolling a large painted sea chart with coastlines and islands (no writing), THE YONGLE EMPEROR pointing across it, candlelight, a tiny model ship on the table.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-07",
+      "page": 7,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): A busy riverside shipyard: the enormous wooden hull of a treasure ship under construction in a dry dock, scaffolding, hundreds of small paper-cut carpenters carrying beams, sawdust in warm sunlight.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-08",
+      "page": 8,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20.4,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (medium shot): On the deck of a treasure ship at sea: busy paper-cut crew — sailors pulling ropes, a cook stirring a pot, a doctor with a medicine box, small vegetable pots along the rail; ZHENG HE watching calmly near the mast, bright blue sky.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-09",
+      "page": 9,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 10,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): Night on the open ocean: a treasure ship sailing under a sky full of bright stars and the Milky Way, a navigator on the high stern deck pointing up at the stars, moonlight on calm waves.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "detail-09",
+      "page": 9,
+      "order": 2,
+      "type": "detail",
+      "shot": "detail",
+      "durationSec": 10,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (detail shot): Close-up still life on a wooden ship table: a Chinese floating-needle magnetic compass in a round wooden bowl, a burning incense stick with a curl of smoke, a rolled sea chart, warm lantern light. No writing or markings on any object.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-10",
+      "page": 10,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (medium shot): A lively tropical harbour of Calicut: palm trees, merchants with baskets of black pepper and colourful spices, bolts of silk and blue-and-white porcelain jars being exchanged on the quay, treasure ships anchored behind; ZHENG HE greeting a local merchant warmly.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-11",
+      "page": 11,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.9,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): Tense moment at dusk in a narrow tropical strait: small dark pirate boats hiding behind a jungle island, the huge treasure fleet calmly turning toward them in formation, lanterns lit on the big ships; dramatic orange sky, no fighting shown.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-12",
+      "page": 12,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 22.3,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): A treasure ship in a great storm at night: huge dark waves, rain, lightning far away, soft glowing lights flickering at the tops of the masts, tiny sailors holding ropes on deck; dramatic but not frightening.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-13",
+      "page": 13,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.9,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): A sunny East African coast: white coral-stone town with flat roofs and palm trees, local people on the beach in colourful cloth wraps watching, small dhows with triangular sails, and the giant treasure fleet with red sails approaching on a turquoise sea.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-14",
+      "page": 14,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 22.7,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (medium shot): A Ming palace courtyard with red walls and golden roofs: a tall friendly giraffe led on a silk rope by a smiling handler, courtiers in robes staring up in amazement, ZHENG HE standing proudly nearby, soft morning light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-15",
+      "page": 15,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 24.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (close shot): A quiet tropical hillside in Sri Lanka: a tall carved stone tablet with a decorative border and blank weathered surface (no readable writing), ZHENG HE and two sailors placing offerings of silk and flowers before it, palm trees and sea in the background.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-16",
+      "page": 16,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.9,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): Golden sunset over a calm wide ocean: the treasure fleet sailing in a long line toward the horizon, ZHENG HE as an older admiral with a grey-streaked beard standing alone at the stern, looking out peacefully.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-17",
+      "page": 17,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 11,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (medium shot): A quiet misty harbour years later: old abandoned treasure ships with faded torn sails resting at their moorings, reeds growing around them, a lone heron, soft grey-blue light, a melancholy but gentle mood.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "map-17",
+      "page": 17,
+      "order": 2,
+      "type": "map",
+      "shot": "detail",
+      "durationSec": 11,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (detail shot): An antique-style illustrated sea map with no modern borders and no writing: the coasts of China, Southeast Asia, India, Arabia and East Africa around the Indian Ocean, a dotted red route line linking them, tiny paper-cut ships along the route, a compass rose, parchment colours.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    },
+    {
+      "id": "img-18",
+      "page": 18,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 26.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of deep sea blue, jade green, vermilion red, warm gold, sand, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 15th century, Ming dynasty China and the Indian Ocean world (Southeast Asia, India, Sri Lanka, Arabia, East Africa); period clothing, large wooden junk ships with red-brown battened sails, Ming architecture with curved tiled roofs; no anachronisms.\nCHARACTERS when present: ZHENG HE — tall Ming admiral in his thirties to fifties, calm round face, short black beard, deep red official robe with a gold embroidered square on the chest, black official hat with two side wings, holding a rolled sea chart. YOUNG MA HE — the same person as a boy of ten, simple blue cotton tunic, black hair tied in a small topknot, curious bright eyes. THE YONGLE EMPEROR — Ming emperor with a black beard, yellow robe with a gold dragon pattern, black imperial cap.\nSCENE (wide shot): Mirror of the opening: the same wide river at dawn, but now a single small wooden boat and a stone riverside memorial with a gentle statue-like paper-cut figure of ZHENG HE holding a sea chart, children in simple clothes pointing at the horizon where a faint ghostly fleet of red sails glows in the mist.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, keep the bottom third calm (a text card covers it), no text, no letters, no characters or writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence."
+    }
+  ],
+  "didYouKnow": {
+    "ar": "انطلقت رحلة جنغ خه الأولى عام 1405، أي قبل عبور كولومبوس المحيط الأطلسي بسبعة وثمانين عامًا، وعلى متنها نحو سبعة وعشرين ألفًا وثمانمئة شخص، أي أكثر من ثلاثمئة ضعف بحّارة سفن كولومبوس الثلاث.",
+    "fr": "Le premier voyage de Zheng He partit en 1405, 87 ans avant que Colomb ne traverse l’Atlantique, avec environ 27 800 personnes à bord : plus de 300 fois l’équipage des trois navires de Colomb.",
+    "es": "El primer viaje de Zheng He zarpó en 1405, 87 años antes de que Colón cruzara el Atlántico, con unas 27 800 personas a bordo: más de 300 veces la tripulación de los tres barcos de Colón.",
+    "en": "Zheng He’s first voyage set off in 1405, 87 years before Columbus crossed the Atlantic, with about 27,800 people on board, more than 300 times the crew of Columbus’s three ships."
+  },
+  "quiz": [
+    {
+      "question": {
+        "ar": "ما كان اسم جنغ خه وهو صبي؟",
+        "fr": "Comment s’appelait Zheng He quand il était enfant ?",
+        "es": "¿Cómo se llamaba Zheng He de niño?",
+        "en": "What was Zheng He’s name as a boy?"
+      },
+      "options": [
+        {
+          "ar": "ما خه",
+          "fr": "Ma He",
+          "es": "Ma He",
+          "en": "Ma He"
+        },
+        {
+          "ar": "جو دي",
+          "fr": "Zhu Di",
+          "es": "Zhu Di",
+          "en": "Zhu Di"
+        },
+        {
+          "ar": "تشن زويي",
+          "fr": "Chen Zuyi",
+          "es": "Chen Zuyi",
+          "en": "Chen Zuyi"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": {
+        "ar": "أيّ حيوان أدهش بلاط الإمبراطور عام 1414؟",
+        "fr": "Quel animal a surpris la cour de l’empereur en 1414 ?",
+        "es": "¿Qué animal sorprendió a la corte del emperador en 1414?",
+        "en": "Which animal surprised the emperor’s court in 1414?"
+      },
+      "options": [
+        {
+          "ar": "فيل",
+          "fr": "Un éléphant",
+          "es": "Un elefante",
+          "en": "An elephant"
+        },
+        {
+          "ar": "زرافة",
+          "fr": "Une girafe",
+          "es": "Una jirafa",
+          "en": "A giraffe"
+        },
+        {
+          "ar": "بطريق",
+          "fr": "Un manchot",
+          "es": "Un pingüino",
+          "en": "A penguin"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": {
+        "ar": "كيف كان البحّارة يقيسون الوقت في البحر؟",
+        "fr": "Comment les marins mesuraient-ils le temps en mer ?",
+        "es": "¿Cómo medían el tiempo los marineros en el mar?",
+        "en": "How did the sailors measure time at sea?"
+      },
+      "options": [
+        {
+          "ar": "بساعة يد",
+          "fr": "Avec une montre",
+          "es": "Con un reloj de pulsera",
+          "en": "With a wristwatch"
+        },
+        {
+          "ar": "بعدّ الأمواج",
+          "fr": "En comptant les vagues",
+          "es": "Contando las olas",
+          "en": "By counting waves"
+        },
+        {
+          "ar": "بحرق أعواد البخور",
+          "fr": "En brûlant des bâtons d’encens",
+          "es": "Quemando varitas de incienso",
+          "en": "By burning incense sticks"
+        }
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "sources": [
+    {
+      "title": "Encyclopaedia Britannica — Zheng He",
+      "url": "https://www.britannica.com/biography/Zheng-He"
+    },
+    {
+      "title": "World History Encyclopedia — Zheng He",
+      "url": "https://www.worldhistory.org/Zheng_He/"
+    },
+    {
+      "title": "Encyclopaedia Britannica — Yongle",
+      "url": "https://www.britannica.com/biography/Yongle"
+    }
+  ]
+}
