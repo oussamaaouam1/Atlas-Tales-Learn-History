@@ -91,3 +91,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 83 | 2026-11-30 | Stories must be interesting and nice (gripping, not textbook) | doing | Applied to every new script: cold-open drama, a hero with a goal, cliffhangers, kid-level humour, wonder. |
 | 84 | 2026-11-30 | Upload Mansa Musa now with release 2026-12-01 (silent placeholders until owner audio) to close the Phase 6 release check | doing | Uploaded; hidden on 30 Nov (verified). Owner to confirm it appears on 1 Dec with the New badge. |
 | 85 | 2026-11-30 | Image-generation limit probably reached: save a checkpoint | done | Status of every story recorded in HANDOFF; no new image threads started. |
+| 86 | 2026-11-30 | Stories must be real (true history) and fun for all age categories | done | Standing rule for every script: facts from reputable sources, legends/disputed points labelled; a hook and humour for kids, surprising details and real sources for adults. Saved in memory. |
