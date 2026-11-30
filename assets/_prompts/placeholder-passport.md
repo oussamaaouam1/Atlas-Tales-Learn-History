@@ -19,3 +19,6 @@ Constraints: opaque, square 1024x1024.
 ## 4. placeholder-passport-leather.png — passport cover material
 A close-up flat texture of a deep navy blue (#1D2F5C) pebbled leather passport cover, fine natural leather grain, very subtle soft lighting, slight worn sheen, evenly lit with no vignette, seamless-looking.
 Constraints: opaque, landscape 1536x1024, no emblem, no stitching, no text.
+
+## 5. placeholder-stamp-zheng-he-1405.png — stamp emblem for "The Treasure Fleet of Zheng He"
+Same rules as image 1: a Chinese treasure junk with three battened sails on stylised waves, a giraffe standing on the shore at one side, a small sun; pure solid black on transparent, fits a circle, no ring, no text.
