@@ -28,7 +28,6 @@ async function snapshot(ref: PageViewRef): Promise<SkImage | null> {
     console.warn('[pageTurn] no view to photograph');
     return null;
   }
-  const started = Date.now();
   try {
     const image = await Promise.race([
       makeImageFromView(ref as unknown as RefObject<number>),
@@ -39,7 +38,6 @@ async function snapshot(ref: PageViewRef): Promise<SkImage | null> {
       return null;
     }
     if (!image) console.warn('[pageTurn] view photograph returned nothing');
-    else if (__DEV__) console.log(`[pageTurn] photographed ${image.width()}x${image.height()} in ${Date.now() - started} ms`);
     return image;
   } catch (e) {
     console.warn('[pageTurn] view photograph failed:', e instanceof Error ? e.message : String(e));
