@@ -8,6 +8,7 @@ const EMBLEMS: Record<string, number> = {
   'test-tariq-711': require('../../../assets/passport/placeholder-stamp-test-tariq-711.webp'),
   'zheng-he-1405': require('../../../assets/passport/placeholder-stamp-zheng-he-1405.webp'),
   'mansa-musa-1324': require('../../../assets/passport/placeholder-stamp-mansa-musa-1324.webp'),
+  'tenochtitlan-1325': require('../../../assets/passport/placeholder-stamp-tenochtitlan-1325.webp'),
 };
 
 /** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
