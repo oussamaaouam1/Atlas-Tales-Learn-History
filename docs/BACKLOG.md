@@ -72,3 +72,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 64 | 2026-11-30 | Owner tested Zheng He (en/ar): fine | done | |
 | 65 | 2026-11-30 | Which phase are we in? Make another story in parallel: images only, owner records the audio | doing | Mansa Musa (Africa, 1324): first story on the Africa page of the passport. |
 | 66 | 2026-11-30 | (Phase 6 check) future-dated story stays hidden until its date | doing | placeholder-release-check uploaded with release 2026-12-01: hidden on 30 Nov (verified on the server); should appear by itself at 00:00 UTC with the New badge. Owner to check the map tomorrow, then Phase 6 can close. |
+| 67 | 2026-11-30 | Can page turns in stories and the passport look like a real physical paper flip? | question | Answered in chat: yes, options proposed; waiting for owner choice. |
