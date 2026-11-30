@@ -85,13 +85,16 @@ export const PAGE_SLOTS = [
   { x: 0.34, y: 0.77 },
 ] as const;
 
-/** Splits a continent's entries into two-page spreads. Always at least one (empty) spread. */
+/** Splits a continent's entries into two-page spreads. Like a real passport there are always blank
+ * visa pages to turn to: at least MIN_SPREADS spreads. */
+export const MIN_SPREADS = 2;
 export function spreads<T>(entries: readonly T[]): [T[], T[]][] {
   const per = SLOTS_PER_PAGE * 2;
   const out: [T[], T[]][] = [];
   for (let i = 0; i < Math.max(1, entries.length); i += per) {
     out.push([entries.slice(i, i + SLOTS_PER_PAGE), entries.slice(i + SLOTS_PER_PAGE, i + per)]);
   }
+  while (out.length < MIN_SPREADS) out.push([[], []]);
   return out;
 }
 

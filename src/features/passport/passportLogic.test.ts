@@ -50,10 +50,10 @@ test('each story always gets the same stamp look; looks vary between stories', (
   }
 });
 
-test('entries fill spreads of two pages, three stamps a page', () => {
+test('entries fill spreads of two pages, three stamps a page, with blank pages after', () => {
   expect(PAGE_SLOTS).toHaveLength(SLOTS_PER_PAGE);
-  expect(spreads([])).toEqual([[[], []]]);
-  expect(spreads([1, 2, 3, 4])).toEqual([[[1, 2, 3], [4]]]);
+  expect(spreads([])).toEqual([[[], []], [[], []]]);
+  expect(spreads([1, 2, 3, 4])).toEqual([[[1, 2, 3], [4]], [[], []]]);
   expect(spreads([1, 2, 3, 4, 5, 6, 7])).toEqual([[[1, 2, 3], [4, 5, 6]], [[7], []]]);
 });
 
