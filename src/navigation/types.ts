@@ -11,7 +11,8 @@ export type RootStackParamList = {
   StoryCard: { slug: string };
   Reader: { slug: string };
   End: { slug: string };
-  Passport: undefined;
+  /** justEarned: slug of a stamp to print with the stamping animation (from the end screen). */
+  Passport: { justEarned?: string } | undefined;
   Settings: undefined;
   Paywall: undefined;
 };

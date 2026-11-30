@@ -56,7 +56,11 @@
     "openContinent": "Ouvrir l'Afrique",
     "openStory": "Ouvrir une histoire",
     "openPassport": "Passeport",
-    "openSettings": "Réglages"
+    "openSettings": "Réglages",
+    "streak": "{{count}} jours d'affilée",
+    "streakNone": "Commence une série aujourd'hui",
+    "completed": "Terminée",
+    "early": "Accès anticipé"
   },
   "story": {
     "start": "Commencer l'histoire",
@@ -129,5 +133,29 @@
     "notNow": "Plus tard",
     "seePro": "Voir Pro",
     "needInternet": "Cette langue n’est pas téléchargée. Connecte-toi à internet pour la télécharger ou l’écouter en ligne."
+  },
+  "passport": {
+    "title": "Mon passeport",
+    "collected": "{{collected}} tampons sur {{total}}",
+    "tabCount": "{{collected}}/{{total}}",
+    "americas": "Amériques",
+    "visas": "Visas",
+    "inProgress": "en cours",
+    "locked": "Pas encore gagné",
+    "emptyTitle": "Pas encore de tampon",
+    "emptyBody": "Termine une histoire pour gagner ton premier tampon.",
+    "explore": "Explorer la carte",
+    "newStamp": "Nouveau tampon !",
+    "continueQuiz": "Quiz et anecdote",
+    "prevPages": "Pages précédentes",
+    "nextPages": "Pages suivantes",
+    "stampLabel": "{{title}}, tampon gagné le {{date}}",
+    "bc": "{{year}} av. J.-C."
+  },
+  "award": {
+    "badge": "Nouveau tampon",
+    "title": "Tu as gagné un tampon !",
+    "add": "Ajouter à mon passeport",
+    "quiz": "Quiz et anecdote"
   }
 }

@@ -56,7 +56,11 @@
     "openContinent": "Open Africa",
     "openStory": "Open a story",
     "openPassport": "Passport",
-    "openSettings": "Settings"
+    "openSettings": "Settings",
+    "streak": "{{count}}-day streak",
+    "streakNone": "Start a streak today",
+    "completed": "Completed",
+    "early": "Early access"
   },
   "story": {
     "start": "Start the story",
@@ -129,5 +133,29 @@
     "notNow": "Not now",
     "seePro": "See Pro",
     "needInternet": "This language is not downloaded. Connect to the internet to download it or to listen online."
+  },
+  "passport": {
+    "title": "My passport",
+    "collected": "{{collected}} of {{total}} stamps collected",
+    "tabCount": "{{collected}}/{{total}}",
+    "americas": "Americas",
+    "visas": "Visas",
+    "inProgress": "in progress",
+    "locked": "Not yet earned",
+    "emptyTitle": "No stamps yet",
+    "emptyBody": "Finish a story to earn your first passport stamp.",
+    "explore": "Explore the map",
+    "newStamp": "New stamp!",
+    "continueQuiz": "Quiz and fun fact",
+    "prevPages": "Previous pages",
+    "nextPages": "Next pages",
+    "stampLabel": "{{title}}, stamp earned on {{date}}",
+    "bc": "{{year}} BC"
+  },
+  "award": {
+    "badge": "New stamp",
+    "title": "You earned a stamp!",
+    "add": "Add to my passport",
+    "quiz": "Quiz and fun fact"
   }
 }

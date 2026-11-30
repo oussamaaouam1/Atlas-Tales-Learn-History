@@ -62,7 +62,7 @@ export function RootNavigator({ onboardingComplete, splashIcon }: { onboardingCo
         />
         <Stack.Screen name="Reader" component={ReaderScreen} options={{ title: t('screens.reader'), headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="End" component={EndScreen} options={{ title: t('screens.end'), headerShown: false, animation: 'fade' }} />
-        <Stack.Screen name="Passport" component={PassportScreen} options={{ title: t('screens.passport') }} />
+        <Stack.Screen name="Passport" component={PassportScreen} options={{ title: t('screens.passport'), headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: t('screens.settings') }} />
         <Stack.Screen
           name="Paywall"

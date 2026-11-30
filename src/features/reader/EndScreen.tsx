@@ -1,6 +1,6 @@
 import { useMutation, usePaginatedQuery, useQuery } from 'convex/react';
 import { Image } from 'expo-image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -15,13 +15,14 @@ import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
 import { tokens } from '../../theme/tokens';
+import { StampAward } from '../passport/StampAward';
 import { quizMessageKey } from './quizLogic';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 /**
  * End of story (design 9B): fun fact, a 3-question quiz (no penalty, just a score and a friendly
- * message), sources and the next story. The stamp award (9A) arrives with the passport in Phase 6.
+ * message), sources and the next story. A newly earned stamp is awarded first (9A).
  */
 export function EndScreen({ navigation, route }: RootScreenProps<'End'>) {
   const { slug } = route.params;
@@ -30,6 +31,23 @@ export function EndScreen({ navigation, route }: RootScreenProps<'End'>) {
   const data = useQuery(api.stories.getStory, { slug });
   const { results } = usePaginatedQuery(api.stories.listForMap, {}, { initialNumItems: 20 });
   const saveResult = useMutation(api.quiz.saveResult);
+  const completeStory = useMutation(api.progress.complete);
+  // Stamp award (9A) first when this completion earned a new stamp. Offline, the completion waits
+  // in the Convex client and is sent later; after a short wait the reader goes on to the quiz.
+  const [award, setAward] = useState<'checking' | 'show' | 'done'>(installToken ? 'checking' : 'done');
+  const [earnedAtMs] = useState(() => Date.now());
+  useEffect(() => {
+    if (!installToken) return;
+    let live = true;
+    const timer = setTimeout(() => live && setAward((a) => (a === 'checking' ? 'done' : a)), 2500);
+    completeStory({ installToken, slug })
+      .then((r) => live && setAward((a) => (a === 'checking' ? (r.newStamp ? 'show' : 'done') : a)))
+      .catch(() => live && setAward('done'));
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [installToken, slug, completeStory]);
 
   const [question, setQuestion] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -37,11 +55,27 @@ export function EndScreen({ navigation, route }: RootScreenProps<'End'>) {
   const [sourcesOpen, setSourcesOpen] = useState(false);
 
   const story = data?.story;
-  if (!story) {
+  if (!story || award === 'checking') {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={tokens.color.primary} accessibilityLabel={t('common.loading')} />
       </View>
+    );
+  }
+
+  if (award === 'show') {
+    return (
+      <SafeAreaView style={styles.root} edges={['top', 'bottom', 'left', 'right']}>
+        <StampAward
+          story={story}
+          earnedAtMs={earnedAtMs}
+          onSkip={() => setAward('done')}
+          onAdd={() => {
+            setAward('done'); // coming back from the passport shows the quiz
+            navigation.navigate('Passport', { justEarned: slug });
+          }}
+        />
+      </SafeAreaView>
     );
   }
 

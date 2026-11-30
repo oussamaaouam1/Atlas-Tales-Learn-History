@@ -6,7 +6,14 @@ Repo: `main` on github.com/oussamaaouam1/Atlas-Tales-Learn-History (clean, every
 
 ## Where we are
 - Phases 0–5 **accepted** by the owner (Phase 5 offline accepted 2026-11-29).
-- **Now: Phase 6 (stamps, passport, streaks, weekly releases, "new" badges)** — plan sent, awaiting owner approval. RevenueCat/AdMob (Phase 7) last.
+- **Now: Phase 6 (engagement), approved.** Steps 1 (server: stamps, streaks) and 2 (passport/badge logic) done; step 3 (screens) in progress. RevenueCat/AdMob (Phase 7) last.
+
+## Phase 6 next steps (resume here)
+- Step 3 remaining: in `src/features/map/AtlasMap.tsx` add the streak chip (`api.engagement.streak` with `localDate()` from `src/services/localDate.ts`, strings `map.streak`/`map.streakNone`) and pass `completed` (slugs from `api.engagement.passport`) + `isPro` to `WorldMap`; continent-view pins use `storyBadge` too.
+- Then owner device test (en + ar): finish Tariq -> stamp award -> "Add to my passport" -> stamping animation; passport tabs/pages/swipe; story card badges; streak 1 today.
+- Then step 4: future-dated test story (hidden until its time, then New), close Phase 6.
+- Design decisions: passport = real booklet (mockup approved #56); stamp text and dates drawn in code, never in images; stamp date = date earned; passport share moves to Phase 7 (parent gate).
+- Completion now happens on the End screen (`progress.complete` returns `{ newStamp }`), not in the reader.
 
 ## Phase 5 summary (accepted)
 - Streaming: reader opens after first page narration + next art are cached (2 s cap); 3 pages ahead cached.

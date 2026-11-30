@@ -37,3 +37,27 @@ test('empty passport: all tabs at zero, stamps for unlisted stories ignored', ()
   expect(p).toMatchObject({ collected: 0, total: 0, openTab: 'africa' });
   expect(p.pages.map((x) => x.tab)).toEqual(['africa', 'europe', 'asia', 'americas', 'oceania']);
 });
+
+import { PAGE_SLOTS, SLOTS_PER_PAGE, STAMP_INKS, spreads, stampLook, stampYear } from './passportLogic';
+
+test('each story always gets the same stamp look; looks vary between stories', () => {
+  expect(stampLook('test-tariq-711')).toEqual(stampLook('test-tariq-711'));
+  const looks = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map(stampLook);
+  expect(new Set(looks.map((l) => l.shape)).size).toBeGreaterThan(1);
+  for (const l of looks) {
+    expect(STAMP_INKS).toContain(l.ink);
+    expect(Math.abs(l.rotate)).toBeLessThanOrEqual(10);
+  }
+});
+
+test('entries fill spreads of two pages, three stamps a page', () => {
+  expect(PAGE_SLOTS).toHaveLength(SLOTS_PER_PAGE);
+  expect(spreads([])).toEqual([[[], []]]);
+  expect(spreads([1, 2, 3, 4])).toEqual([[[1, 2, 3], [4]]]);
+  expect(spreads([1, 2, 3, 4, 5, 6, 7])).toEqual([[[1, 2, 3], [4, 5, 6]], [[7], []]]);
+});
+
+test('BC years', () => {
+  expect(stampYear(711)).toEqual({ year: 711, bc: false });
+  expect(stampYear(-2560)).toEqual({ year: 2560, bc: true });
+});

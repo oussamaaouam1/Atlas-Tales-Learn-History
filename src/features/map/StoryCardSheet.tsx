@@ -15,6 +15,8 @@ import { tokens } from '../../theme/tokens';
 import { startDownload, useDownloadState } from '../../services/downloadManager';
 import { useIsPro } from '../../services/pro';
 import { chapterMinutes, sortedChapters } from '../reader/readerLogic';
+import { storyBadge } from './storyBadge';
+import { StoryBadgePill } from './StoryBadgePill';
 
 /**
  * Story card (design 6, owner BACKLOG #36): a floating card with four rounded corners that fits the
@@ -77,6 +79,7 @@ export function StoryCardSheet({ navigation, route }: RootScreenProps<'StoryCard
                     {story.era.period} · {formatter.format(story.era.yearStart)}
                   </AppText>
                 </View>
+                <StoryBadgePill badge={storyBadge(story, Date.now(), { completed: progress?.completed ?? false, isPro })} />
                 <Pressable style={styles.close} accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={() => navigation.goBack()} hitSlop={8}>
                   <Icon name="close" size={18} color={tokens.color.text} />
                 </Pressable>
@@ -167,9 +170,9 @@ const styles = StyleSheet.create({
   side: { width: '32%', gap: tokens.spacing.sm },
   cover: { width: '100%', aspectRatio: 8 / 5, borderRadius: tokens.radius.md, backgroundColor: tokens.color.background },
   details: { flex: 1, gap: 4 },
-  headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  headRow: { flexDirection: 'row', alignItems: 'center', gap: tokens.spacing.sm },
   eraPill: { paddingHorizontal: 10, paddingVertical: 2, borderRadius: tokens.radius.pill, backgroundColor: '#E8F0FF' },
-  close: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.surfaceMuted },
+  close: { marginStart: 'auto', width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.surfaceMuted },
   chapters: { gap: 2, marginVertical: 4 },
   chapter: {
     flexDirection: 'row',

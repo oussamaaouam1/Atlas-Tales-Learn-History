@@ -56,7 +56,11 @@
     "openContinent": "Abrir África",
     "openStory": "Abrir una historia",
     "openPassport": "Pasaporte",
-    "openSettings": "Ajustes"
+    "openSettings": "Ajustes",
+    "streak": "{{count}} días seguidos",
+    "streakNone": "Empieza una racha hoy",
+    "completed": "Completada",
+    "early": "Acceso anticipado"
   },
   "story": {
     "start": "Empezar la historia",
@@ -129,5 +133,29 @@
     "notNow": "Ahora no",
     "seePro": "Ver Pro",
     "needInternet": "Este idioma no está descargado. Conéctate a internet para descargarlo o escucharlo en línea."
+  },
+  "passport": {
+    "title": "Mi pasaporte",
+    "collected": "{{collected}} de {{total}} sellos",
+    "tabCount": "{{collected}}/{{total}}",
+    "americas": "Américas",
+    "visas": "Visados",
+    "inProgress": "en curso",
+    "locked": "Aún no conseguido",
+    "emptyTitle": "Aún no hay sellos",
+    "emptyBody": "Termina una historia para ganar tu primer sello.",
+    "explore": "Explorar el mapa",
+    "newStamp": "¡Nuevo sello!",
+    "continueQuiz": "Quiz y dato curioso",
+    "prevPages": "Páginas anteriores",
+    "nextPages": "Páginas siguientes",
+    "stampLabel": "{{title}}, sello ganado el {{date}}",
+    "bc": "{{year}} a. C."
+  },
+  "award": {
+    "badge": "Nuevo sello",
+    "title": "¡Ganaste un sello!",
+    "add": "Añadir a mi pasaporte",
+    "quiz": "Quiz y dato curioso"
   }
 }

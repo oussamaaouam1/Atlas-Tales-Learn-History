@@ -56,7 +56,11 @@
     "openContinent": "افتح أفريقيا",
     "openStory": "افتح قصة",
     "openPassport": "جواز السفر",
-    "openSettings": "الإعدادات"
+    "openSettings": "الإعدادات",
+    "streak": "{{count}} أيام متتالية",
+    "streakNone": "ابدأ سلسلة اليوم",
+    "completed": "مكتملة",
+    "early": "وصول مبكر"
   },
   "story": {
     "start": "ابدأ القصة",
@@ -129,5 +133,29 @@
     "notNow": "ليس الآن",
     "seePro": "اكتشف Pro",
     "needInternet": "هذه اللغة غير منزّلة. اتصل بالإنترنت لتنزيلها أو للاستماع إليها مباشرة."
+  },
+  "passport": {
+    "title": "جواز سفري",
+    "collected": "جمعت {{collected}} من {{total}} ختمًا",
+    "tabCount": "{{collected}}/{{total}}",
+    "americas": "الأمريكتان",
+    "visas": "تأشيرات",
+    "inProgress": "قيد الاستماع",
+    "locked": "لم يُكسب بعد",
+    "emptyTitle": "لا توجد أختام بعد",
+    "emptyBody": "أكمل قصة لتحصل على أول ختم في جوازك.",
+    "explore": "استكشف الخريطة",
+    "newStamp": "ختم جديد!",
+    "continueQuiz": "اختبار ومعلومة ممتعة",
+    "prevPages": "الصفحات السابقة",
+    "nextPages": "الصفحات التالية",
+    "stampLabel": "{{title}}، ختم بتاريخ {{date}}",
+    "bc": "{{year}} ق.م"
+  },
+  "award": {
+    "badge": "ختم جديد",
+    "title": "حصلت على ختم!",
+    "add": "أضفه إلى جوازي",
+    "quiz": "اختبار ومعلومة ممتعة"
   }
 }

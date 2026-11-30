@@ -71,7 +71,6 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   useEffect(refreshDownloads, [refreshDownloads]);
   const saved = useQuery(api.progress.get, installToken ? { installToken, slug } : 'skip');
   const saveProgress = useMutation(api.progress.save);
-  const completeStory = useMutation(api.progress.complete);
 
   const [page, setPage] = useState<number | null>(null);
   const [storyLanguage, setStoryLanguage] = useState<Language>(uiLanguage);
@@ -241,11 +240,10 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     if (action.type === 'page') setPage(action.page);
     else if (action.type === 'chapterBreak') setChapterBreak(action);
     else {
-      if (installToken) completeStory({ installToken, slug }).catch(() => undefined);
       void saveLocalPage(slug, null); // finished: start from page 1 next time
       navigation.replace('End', { slug });
     }
-  }, [page, story, pageCount, chapters, installToken, completeStory, slug, navigation]);
+  }, [page, story, pageCount, chapters, slug, navigation]);
 
   const goPrev = () => {
     if (page !== null && page > 1) setPage(page - 1);

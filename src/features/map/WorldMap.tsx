@@ -19,6 +19,7 @@ import type { Doc } from '../../../convex/_generated/dataModel';
 import { AppText } from '../../components/AppText';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { tokens } from '../../theme/tokens';
+import { storyBadge, type StoryBadge } from './storyBadge';
 import { continentArt } from './continentArt';
 import { continentAt, continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
 import { continentPinColor, fanOffsets, worldLayout, type WorldLayout } from './worldLayout';
@@ -28,7 +29,6 @@ type Point = { x: number; y: number };
 
 export const OCEAN = '#79C9E8';
 const NAVY = tokens.color.text;
-const NEW_FOR_MS = 7 * 24 * 60 * 60 * 1000;
 
 interface WorldMapProps {
   /** Screen (stage) size in px; the world is laid out to fill it exactly. */
@@ -37,10 +37,13 @@ interface WorldMapProps {
   stories: readonly Story[];
   onContinent: (continent: Continent) => void;
   onStories: (stories: Story[]) => void;
+  /** Slugs with a passport stamp (pin shows a check). */
+  completed?: ReadonlySet<string>;
+  isPro?: boolean;
 }
 
 /** Illustrated world (owner choice): painted continents, living ocean, story pins. Never mirrored. */
-export function WorldMap({ width, height, stories, onContinent, onStories }: WorldMapProps) {
+export function WorldMap({ width, height, stories, onContinent, onStories, completed, isPro = false }: WorldMapProps) {
   const { t, language } = useLanguage();
   const layout = useMemo(() => worldLayout(width, height), [width, height]);
 
@@ -94,7 +97,7 @@ export function WorldMap({ width, height, stories, onContinent, onStories }: Wor
         const offsets = fanOffsets(group.items.length);
         return group.items.map((story, i) => {
           const color = continentPinColor[continentAt(story.location.lat, story.location.lng)];
-          const isNew = now >= story.releaseAt && now - story.releaseAt < NEW_FOR_MS;
+          const badge = storyBadge(story, now, { completed: completed?.has(story.slug) ?? false, isPro });
           const offset = offsets[i]!;
           return (
             <LocationPin
@@ -102,7 +105,7 @@ export function WorldMap({ width, height, stories, onContinent, onStories }: Wor
               x={group.x + offset.x}
               y={group.y + offset.y}
               color={color}
-              isNew={isNew}
+              badge={badge}
               delay={i * 90}
               label={story.title[language]}
               onPress={() => onStories([story])}
@@ -156,9 +159,9 @@ function BouncyTile({ index, rect, children }: { index: number; rect: { x: numbe
 const PIN_W = 26;
 const PIN_H = 34;
 
-/** Classic map pin (teardrop) anchored at its tip, in the continent's colour; new stories show a star. */
-function LocationPin(props: { x: number; y: number; color: string; isNew: boolean; delay: number; label: string; onPress: () => void }) {
-  const { x, y, color, isNew, delay, label, onPress } = props;
+/** Classic map pin (teardrop) anchored at its tip, in the continent's colour: star = new, check = completed, diamond = early access. */
+function LocationPin(props: { x: number; y: number; color: string; badge: StoryBadge; delay: number; label: string; onPress: () => void }) {
+  const { x, y, color, badge, delay, label, onPress } = props;
   const still = useReducedMotion();
   return (
     <Animated.View
@@ -180,8 +183,12 @@ function LocationPin(props: { x: number; y: number; color: string; isNew: boolea
             strokeWidth={2}
             strokeLinejoin="round"
           />
-          {isNew ? (
+          {badge === 'new' ? (
             <Path d="M13 6.2l1.9 3.9 4.3.6-3.1 3 .7 4.2-3.8-2-3.8 2 .7-4.2-3.1-3 4.3-.6z" fill="#FFFFFF" />
+          ) : badge === 'completed' ? (
+            <Path d="M8.4 12.8l3.2 3.2 6-6.4" stroke="#FFFFFF" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          ) : badge === 'early' ? (
+            <Path d="M13 7.6l4.6 5-4.6 5-4.6-5z" fill="#FFFFFF" />
           ) : (
             <Circle cx={13} cy={12.6} r={4.4} fill="#FFFFFF" />
           )}

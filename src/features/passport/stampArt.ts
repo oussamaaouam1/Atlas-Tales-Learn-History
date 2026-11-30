@@ -1,0 +1,18 @@
+/**
+ * Passport artwork (BUILD_GUIDE §19: art only, never text). Drafts made with GPT image generation;
+ * prompts in assets/_prompts/placeholder-passport.md, masters in assets/_masters.
+ * Stamp emblems are white on transparent so the code can print them in any ink colour.
+ * Bundled images are numbers (Metro asset ids), accepted by expo-image and react-native-svg.
+ */
+const EMBLEMS: Record<string, number> = {
+  'test-tariq-711': require('../../../assets/passport/placeholder-stamp-test-tariq-711.webp'),
+};
+
+/** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
+export function stampArt(slug: string): number | undefined {
+  return EMBLEMS[slug];
+}
+
+export const inkTexture: number = require('../../../assets/passport/placeholder-ink-grunge.webp');
+export const rubberStamp: number = require('../../../assets/passport/placeholder-rubber-stamp.webp');
+export const passportLeather: number = require('../../../assets/passport/placeholder-passport-leather.webp');

@@ -53,3 +53,49 @@ export function buildPassport(stories: readonly PassportStory[], data: PassportD
     total: pages.reduce((n, p) => n + p.total, 0),
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// How each stamp is printed (BACKLOG #56): a stable look per story, like real border stamps that
+// differ in shape, ink and angle. Derived from the slug so it never changes between visits.
+
+export type StampShape = 'round' | 'rect' | 'oval';
+export const STAMP_INKS = ['#B8322F', '#1F5FA8', '#17845A', '#6B3FA0', '#9A4E1C'] as const;
+
+function hash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+export function stampLook(slug: string): { shape: StampShape; ink: string; rotate: number } {
+  const h = hash(slug);
+  const shapes: StampShape[] = ['round', 'rect', 'oval'];
+  return {
+    shape: shapes[h % 3]!,
+    ink: STAMP_INKS[(h >>> 3) % STAMP_INKS.length]!,
+    rotate: ((h >>> 7) % 21) - 10, // -10..10 degrees
+  };
+}
+
+/** Stamps per booklet page, and where they sit on it (centre, as fractions of the page; x from the page start). */
+export const SLOTS_PER_PAGE = 3;
+export const PAGE_SLOTS = [
+  { x: 0.3, y: 0.34 },
+  { x: 0.7, y: 0.5 },
+  { x: 0.34, y: 0.77 },
+] as const;
+
+/** Splits a continent's entries into two-page spreads. Always at least one (empty) spread. */
+export function spreads<T>(entries: readonly T[]): [T[], T[]][] {
+  const per = SLOTS_PER_PAGE * 2;
+  const out: [T[], T[]][] = [];
+  for (let i = 0; i < Math.max(1, entries.length); i += per) {
+    out.push([entries.slice(i, i + SLOTS_PER_PAGE), entries.slice(i + SLOTS_PER_PAGE, i + per)]);
+  }
+  return out;
+}
+
+/** Story year for the stamp ring: negative years are BC. */
+export function stampYear(year: number): { year: number; bc: boolean } {
+  return { year: Math.abs(year), bc: year < 0 };
+}
