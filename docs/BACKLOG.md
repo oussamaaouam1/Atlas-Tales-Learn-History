@@ -86,3 +86,7 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 78 | 2026-11-30 | Android: story page curl sometimes falls back ("art not ready in time") | done (owner test pending) | Next and previous pages' art decoded in advance; loaded from the phone's image cache before the network. |
 | 79 | 2026-11-30 | Story curl works on Android now; remove the page-turn terminal logs | done | Success logs removed; a warning still appears only if a turn has to fall back. |
 | 80 | 2026-11-30 | What is the next step? | done | Answered: close Phase 6 (release-date check), then Phase 7 plan; stories continue in parallel. |
+| 81 | 2026-11-30 | Focus on stories now (two per continent, images + script; owner records audio); Phase 7 later as planned | doing | |
+| 82 | 2026-11-30 | Approved 7-story slate: Al-Idrisi (Palermo 1154), House of Wisdom (Baghdad c.830), Ibn Battuta (Tangier 1325), Tenochtitlan (1325), Inca chasquis & Machu Picchu (c.1450), Polynesian wayfinders (c.1000), first canoes to Aotearoa (c.1300) | doing | Americas and Oceania first. |
+| 83 | 2026-11-30 | Stories must be interesting and nice (gripping, not textbook) | doing | Applied to every new script: cold-open drama, a hero with a goal, cliffhangers, kid-level humour, wonder. |
+| 84 | 2026-11-30 | Upload Mansa Musa now with release 2026-12-01 (silent placeholders until owner audio) to close the Phase 6 release check | doing | Uploaded; hidden on 30 Nov (verified). Owner to confirm it appears on 1 Dec with the New badge. |
