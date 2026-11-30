@@ -24,10 +24,20 @@ uniform float sheet;
 uniform float dir;
 uniform float fold;
 uniform float radius;
+uniform float single;
 
 const float PI = 3.14159265;
 
 half4 shade(half4 c, float f) { return half4(c.rgb * f, c.a); }
+
+// Back of the sheet: the next page (book spread), or plain paper with the picture faintly showing through.
+half4 backSide(float u, float y) {
+  if (single > 0.5) {
+    half4 through = cur.eval(float2(spine + u * dir, y));
+    return half4(mix(half3(0.95, 0.93, 0.88), through.rgb, 0.16), 1.0);
+  }
+  return nxt.eval(float2(spine - u * dir, y));
+}
 
 half4 main(float2 p) {
   float x = (p.x - spine) * dir;
@@ -36,14 +46,14 @@ half4 main(float2 p) {
   float ub = 2.0 * fold + PI * r - x;
   if (ub >= fold + PI * r && ub <= sheet && ub >= 0.0) {
     float edge = clamp((fold + r - x) / (3.0 * r + 1.0), 0.0, 1.0);
-    return shade(nxt.eval(float2(spine - ub * dir, p.y)), 0.82 + 0.18 * edge);
+    return shade(backSide(ub, p.y), 0.82 + 0.18 * edge);
   }
   // 2. Over the cylinder: back side (upper half of the roll) above front side (lower half).
   if (x >= fold && x <= fold + r) {
     float t = asin(clamp((x - fold) / r, 0.0, 1.0));
     float u2 = fold + r * (PI - t);
     if (u2 >= 0.0 && u2 <= sheet) {
-      return shade(nxt.eval(float2(spine - u2 * dir, p.y)), 0.70 + 0.25 * cos(t));
+      return shade(backSide(u2, p.y), 0.70 + 0.25 * cos(t));
     }
     float u1 = fold + r * t;
     if (u1 >= 0.0 && u1 <= sheet) {
@@ -77,24 +87,31 @@ type Props = {
   dir: 1 | -1;
   /** Fold position, from `sheet` (flat, not turned) down to `foldEnd(sheet)` (turned over). */
   fold: SharedValue<number>;
+  /** How the pictures fill the area: "fill" for view photographs, "cover" for story art. */
+  fit?: "fill" | "cover";
+  /** A single page (story art) rather than a book spread: its back is plain paper. */
+  single?: boolean;
+  /** Slight zoom to match art that is shown zoomed in (the reader's slow pan-and-zoom). */
+  zoom?: number;
 };
 
-export function PageCurl({ from, to, width, height, spine, sheet, dir, fold }: Props) {
+export function PageCurl({ from, to, width, height, spine, sheet, dir, fold, fit = "fill", zoom = 1, single = false }: Props) {
   const uniforms = useDerivedValue(() => ({
     spine,
     sheet,
     dir,
     fold: fold.value,
     radius: curlRadius(fold.value, sheet),
+    single: single ? 1 : 0,
   }));
   if (!effect) return null;
-  const rect = { x: 0, y: 0, width, height };
+  const rect = { x: (width * (1 - zoom)) / 2, y: (height * (1 - zoom)) / 2, width: width * zoom, height: height * zoom };
   return (
     <Canvas style={[StyleSheet.absoluteFill, { width, height }]} pointerEvents="none">
       <Fill>
         <Shader source={effect} uniforms={uniforms}>
-          <ImageShader image={from} fit="fill" rect={rect} />
-          <ImageShader image={to ?? from} fit="fill" rect={rect} />
+          <ImageShader image={from} fit={fit} rect={rect} />
+          <ImageShader image={to ?? from} fit={fit} rect={rect} />
         </Shader>
       </Fill>
     </Canvas>

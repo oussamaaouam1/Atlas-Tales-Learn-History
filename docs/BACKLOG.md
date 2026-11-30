@@ -80,3 +80,5 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 72 | 2026-11-30 | Never push story content to GitHub; content/ stays local (owner will move it to another project later); story assets live in Cloudflare R2 | done | content/ git-ignored and untracked (files kept locally). Older commits still contain earlier story.json files. |
 | 73 | 2026-11-30 | Stop and restart the dev server | done | |
 | 74 | 2026-11-30 | Page curl works on iPad but not on Android | doing | |
+| 75 | 2026-11-30 | Passport page curl now works (Android after full restart); apply the page curl to story page turns | doing | |
+| 76 | 2026-11-30 | Quizzes show only in English; they must follow the language the reader uses | doing | |

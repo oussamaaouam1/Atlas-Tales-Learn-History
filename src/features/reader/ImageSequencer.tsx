@@ -1,6 +1,7 @@
+import type { SkImage } from '@shopify/react-native-skia';
 import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   Easing,
   runOnJS,
@@ -10,9 +11,17 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { PageCurl } from '../../components/PageCurl';
+import { foldEnd } from '../../components/pageTurnLogic';
+import { loadSkImage } from '../../components/skiaImages';
+
 const CROSSFADE_MS = 700; // design token: image-crossfade 700 ms, ease-in-out
 const PAN_MS = 10_000; // design: slow pan runs 8–12 s
 const FLIP_MS = 650; // page turn (owner, BACKLOG #37)
+const CURL_MS = 900; // paper page curl (owner, BACKLOG #75)
+const CURL_LOAD_TIMEOUT_MS = 1500;
+/** Average zoom of the slow pan-and-zoom, so the curling picture lines up with the art. */
+const ART_ZOOM = 1.06;
 
 export type TurnDirection = 'forward' | 'back';
 
@@ -36,12 +45,20 @@ interface ImageSequencerProps {
 }
 
 /**
- * Full-bleed story art (§7.2): crossfade between images of a page, a page-turn flip between pages,
- * and a slow pan-and-zoom. The art itself never mirrors. Reduce motion: plain crossfade, no pan or flip.
+ * Full-bleed story art (§7.2): crossfade between images of a page, a paper page curl between pages
+ * (BACKLOG #75; falls back to the earlier hinged flip if the art cannot be loaded for the curl), and a
+ * slow pan-and-zoom. The art itself never mirrors. Reduce motion: plain crossfade, no pan or turn.
  */
 export function ImageSequencer({ url, imageKey, page, rtl, dimmed = false }: ImageSequencerProps) {
   const still = useReducedMotion();
   const [layers, setLayers] = useState<Layer[]>([]);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const onLayout = (e: LayoutChangeEvent) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height });
+
+  // Keep the picture on screen decoded for the curl, so a turn can start at once.
+  useEffect(() => {
+    if (url && !still) void loadSkImage(url);
+  }, [url, still]);
 
   useEffect(() => {
     if (!url) return;
@@ -63,10 +80,18 @@ export function ImageSequencer({ url, imageKey, page, rtl, dimmed = false }: Ima
   const remove = (key: string) => setLayers((current) => current.filter((l) => l.key !== key));
 
   return (
-    <View style={[StyleSheet.absoluteFill, styles.root]} pointerEvents="none">
+    <View style={[StyleSheet.absoluteFill, styles.root]} pointerEvents="none" onLayout={onLayout}>
       {layers.map((layer) =>
         layer.leaving ? (
-          <FlippingLayer key={`${layer.key}-leaving`} layer={layer} rtl={rtl} onDone={() => remove(layer.key)} />
+          <CurlingLayer
+            key={`${layer.key}-leaving`}
+            layer={layer}
+            nextUrl={layers[0]?.url ?? layer.url}
+            rtl={rtl}
+            width={size.width}
+            height={size.height}
+            onDone={() => remove(layer.key)}
+          />
         ) : (
           <ArtLayer key={layer.key} layer={layer} fadeIn={layers.length > 1 && !layers.some((l) => l.leaving)} still={still} />
         ),
@@ -98,6 +123,71 @@ function ArtLayer({ layer, fadeIn, still }: { layer: Layer; fadeIn: boolean; sti
     <Animated.View style={[StyleSheet.absoluteFill, style]}>
       <Image source={{ uri: layer.url }} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} accessibilityIgnoresInvertColors />
     </Animated.View>
+  );
+}
+
+/**
+ * The previous page curling away like paper (BACKLOG #75). Both pictures are decoded for Skia first;
+ * meanwhile the old picture stays in place. Going back, the previous page uncurls over the current
+ * one. If the pictures cannot be loaded in time, the hinged flip below is used instead.
+ */
+function CurlingLayer(props: { layer: Layer; nextUrl: string; rtl: boolean; width: number; height: number; onDone: () => void }) {
+  const { layer, nextUrl, rtl, width, height, onDone } = props;
+  const back = layer.leaving === 'back';
+  const [images, setImages] = useState<{ from: SkImage; to: SkImage } | 'flip' | null>(null);
+  const fold = useSharedValue(back ? foldEnd(width) : width);
+  const done = useRef(onDone);
+  done.current = onDone;
+
+  useEffect(() => {
+    let live = true;
+    const timeout = new Promise<'timeout'>((r) => setTimeout(() => r('timeout'), CURL_LOAD_TIMEOUT_MS));
+    void Promise.race([Promise.all([loadSkImage(layer.url), loadSkImage(nextUrl)]), timeout]).then((result) => {
+      if (!live) return;
+      if (result === 'timeout' || !result[0] || !result[1] || width <= 0) {
+        if (result === 'timeout') console.warn('[pageTurn] art not ready in time; using the simple flip');
+        setImages('flip');
+        return;
+      }
+      setImages({ from: result[0], to: result[1] });
+    });
+    return () => {
+      live = false;
+    };
+  }, [layer.url, nextUrl, width]);
+
+  useEffect(() => {
+    if (!images || images === 'flip') return;
+    const finish = () => done.current();
+    fold.value = withTiming(back ? width : foldEnd(width), { duration: CURL_MS, easing: Easing.inOut(Easing.cubic) }, (finished) => {
+      if (finished) runOnJS(finish)();
+    });
+  }, [images, back, fold, width]);
+
+  if (images === 'flip') return <FlippingLayer layer={layer} rtl={rtl} onDone={onDone} />;
+  if (!images) {
+    return (
+      <View style={[StyleSheet.absoluteFill, { transform: [{ scale: ART_ZOOM }] }]}>
+        <Image source={{ uri: layer.url }} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} accessibilityIgnoresInvertColors />
+      </View>
+    );
+  }
+  // The spine is the left edge in left-to-right stories and the right edge in Arabic ones.
+  // Going back, the previous page is the sheet: it lies turned over and comes back flat.
+  return (
+    <PageCurl
+      from={back ? images.to : images.from}
+      to={back ? images.from : images.to}
+      width={width}
+      height={height}
+      spine={rtl ? width : 0}
+      sheet={width}
+      dir={rtl ? -1 : 1}
+      fold={fold}
+      fit="cover"
+      zoom={ART_ZOOM}
+      single
+    />
   );
 }
 
