@@ -47,3 +47,24 @@ export const upsertStory = mutation({
     return storyId;
   },
 });
+
+/**
+ * Removes a story and its pages, images and release rows (owner, BACKLOG #70). Readers' progress,
+ * stamps and quiz rows that point at it are left in place: every query skips stories that no longer
+ * exist. A pending release job finds nothing and does nothing.
+ */
+export const removeStory = mutation({
+  args: { adminKey: v.string(), slug: v.string() },
+  returns: v.boolean(),
+  handler: async (ctx, { adminKey, slug }) => {
+    if (!env.CONVEX_ADMIN_KEY || adminKey !== env.CONVEX_ADMIN_KEY) throw new ConvexError('Unauthorized admin');
+    const story = await ctx.db.query('stories').withIndex('by_slug', q => q.eq('slug', slug)).unique();
+    if (!story) return false;
+    const storyId = story._id;
+    for (const row of await ctx.db.query('storyPages').withIndex('by_storyId_and_page', q => q.eq('storyId', storyId)).take(41)) await ctx.db.delete(row._id);
+    for (const row of await ctx.db.query('storyImages').withIndex('by_storyId_and_page_and_order', q => q.eq('storyId', storyId)).take(61)) await ctx.db.delete(row._id);
+    for (const row of await ctx.db.query('releases').withIndex('by_storyId', q => q.eq('storyId', storyId)).take(10)) await ctx.db.delete(row._id);
+    await ctx.db.delete(storyId);
+    return true;
+  },
+});

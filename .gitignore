@@ -49,6 +49,8 @@ yarn-error.*
 .convex/
 
 # local story production folders: keep JSON, ignore media
+# Story content stays on the owner's PC (BACKLOG #72): media lives in Cloudflare R2, nothing in content/ goes to GitHub.
+content/
 content/**/*.webp
 content/**/*.png
 content/**/*.jpg

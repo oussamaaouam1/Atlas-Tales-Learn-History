@@ -36,6 +36,18 @@ describe('content access and uploads', () => {
     await expect(t.mutation(api.admin.upsertStory, invalid)).rejects.toThrow();
     expect((await t.query(api.stories.getStory, { slug: 'placeholder-test' }))?.pages).toHaveLength(32);
   });
+  test('removing a story deletes it and its pages, images and releases; admin key required', async () => {
+    vi.stubEnv('CONVEX_ADMIN_KEY', 'test-admin');
+    const t = convexTest(schema, modules);
+    await t.mutation(api.admin.upsertStory, payload());
+    await expect(t.mutation(api.admin.removeStory, { adminKey: 'wrong', slug: 'placeholder-test' })).rejects.toThrow('Unauthorized');
+    expect(await t.mutation(api.admin.removeStory, { adminKey: 'test-admin', slug: 'placeholder-test' })).toBe(true);
+    expect(await t.query(api.stories.getStory, { slug: 'placeholder-test' })).toBeNull();
+    for (const table of ['stories', 'storyPages', 'storyImages', 'releases'] as const) {
+      expect(await t.run(ctx => ctx.db.query(table).take(5))).toHaveLength(0);
+    }
+    expect(await t.mutation(api.admin.removeStory, { adminKey: 'test-admin', slug: 'placeholder-test' })).toBe(false);
+  });
   test('future and draft stories are hidden; stale release jobs cannot unlock rescheduled stories', async () => {
     vi.stubEnv('CONVEX_ADMIN_KEY', 'test-admin');
     const t = convexTest(schema, modules);

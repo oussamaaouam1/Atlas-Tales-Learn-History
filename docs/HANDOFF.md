@@ -26,6 +26,10 @@ Repo: `main` on github.com/oussamaaouam1/Atlas-Tales-Learn-History (clean, every
 - Fixed: half-downloaded cache files (.part then rename, #50); offline silence from language mismatch (#51).
 - Acceptance: story opens < 2 s on 4G; downloaded story plays in airplane mode (owner confirmed, two languages).
 
+## Content (local only, never in git — BACKLOG #72)
+- `content/` is git-ignored; story files stay on the owner's PC, media in R2. Live stories: test-tariq-711 (Europe), zheng-he-1405 (Asia, fr/es audio pending). Ready except audio: mansa-musa-1324 (Africa). Placeholders removed (`pnpm story:remove`).
+- Plan: two stories per continent.
+
 ## Test story & content pipeline
 - `test-tariq-711` ("The Mountain of Tariq"), 18 pages, paper-cut art (GPT image gen via Codex threads on the bb
   account pool). Narration: en/fr/es 18/18, **ar 16/18 (pages 17–18 missing)** — run at next free quota reset:

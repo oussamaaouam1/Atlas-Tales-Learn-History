@@ -49,3 +49,9 @@ after uploading both fixtures to check the live story counts and sample CDN file
 When configuring the admin key on Windows, prefer a dotenv file with
 `convex env set --from-file <file>`: piping with PowerShell can append a newline
 to the secret. Keep that temporary file outside Git and remove it afterward.
+
+## Where story content lives (owner, 2026-11-30, BACKLOG #72)
+- `content/<slug>/` (story.json, scripts, images, audio, masters) stays **only on the owner's PC**. It is git-ignored and never pushed; the owner will move it to another project later.
+- Published media lives in **Cloudflare R2** (`stories/<slug>/…`); Convex holds the story data and the R2 URLs.
+- Remove a story from the app and R2: `pnpm story:remove <slug>` (local `content/` is not touched).
+- Plan (BACKLOG #71): two stories per continent.

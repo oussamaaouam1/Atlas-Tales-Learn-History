@@ -16,7 +16,8 @@
     "story:validate": "tsx scripts/validateStory.ts",
     "story:upload": "node --env-file=.env.local --import tsx scripts/uploadStory.ts",
     "start:dev": "expo start --dev-client",
-    "story:narrate": "node --env-file=.env.local --import tsx scripts/narrateStory.ts"
+    "story:narrate": "node --env-file=.env.local --import tsx scripts/narrateStory.ts",
+    "story:remove": "node --env-file=.env.local --import tsx scripts/removeStory.ts"
   },
   "dependencies": {
     "@expo-google-fonts/baloo-2": "^0.4.2",

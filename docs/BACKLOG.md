@@ -75,3 +75,6 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 67 | 2026-11-30 | Can page turns in stories and the passport look like a real physical paper flip? | question | Answered in chat: yes, options proposed; waiting for owner choice. |
 | 68 | 2026-11-30 | Will Skia page curl slow the app in production? | question | Answered: only active during a turn; main cost is app size (a few MB); plan to measure on the mid-range Android before adopting. |
 | 69 | 2026-11-30 | Approved: realistic page curl with React Native Skia; start with the passport, measure on the mid-range Android, then stories | doing | Passport done (arrows + drag, RTL, reduce motion = instant). Owner device test + FPS check pending; then stories. |
+| 70 | 2026-11-30 | Remove the placeholder stories | done | New `pnpm story:remove <slug>` (Convex + R2). placeholder-one, placeholder-two, placeholder-release-check removed; local folders deleted. |
+| 71 | 2026-11-30 | Plan: two stories per continent once this step is finished | todo | |
+| 72 | 2026-11-30 | Never push story content to GitHub; content/ stays local (owner will move it to another project later); story assets live in Cloudflare R2 | done | content/ git-ignored and untracked (files kept locally). Older commits still contain earlier story.json files. |
