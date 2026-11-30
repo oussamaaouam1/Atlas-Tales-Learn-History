@@ -64,7 +64,7 @@ export function PassportScreen({ navigation, route }: RootScreenProps<'Passport'
   const lastSpread = pageSpreads.length - 1;
   const canTurn = useCallback((by: 1 | -1) => (by > 0 ? spreadRef.current < lastSpread : spreadRef.current > 0), [lastSpread]);
   const change = useCallback((by: 1 | -1) => setChosenSpread(Math.max(0, Math.min(lastSpread, spreadRef.current + by))), [lastSpread]);
-  const pager = usePageTurn({ viewRef: pagesRef, sheet: book.width / 2, rtl: isRTL, canTurn, change });
+  const pager = usePageTurn({ viewRef: pagesRef, sheet: book.width / 2, height: book.height, rtl: isRTL, canTurn, change });
 
   const continentName = (p: PassportTab) => (p === 'americas' ? t('passport.americas') : t(`map.${p}`));
   const empty = data !== undefined && passport.collected === 0;
@@ -163,7 +163,8 @@ export function PassportScreen({ navigation, route }: RootScreenProps<'Passport'
                   spine={book.width / 2}
                   sheet={book.width / 2}
                   dir={pager.curl.dir}
-                  fold={pager.fold}
+                  progress={pager.progress}
+                  tilt={pager.curl.tilt}
                 />
               )}
             </View>

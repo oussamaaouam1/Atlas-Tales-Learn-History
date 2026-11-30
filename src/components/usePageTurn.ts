@@ -4,11 +4,11 @@ import type { View } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
 import { Easing, runOnJS, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { dragFold, foldEnd, shouldComplete, swipeDirection, turnSide } from './pageTurnLogic';
+import { dragProgress, randomTilt, shouldComplete, swipeDirection, tiltForTouch, turnSide } from './pageTurnLogic';
 
-export type Curl = { from: SkImage; to: SkImage | null; dir: 1 | -1 };
+export type Curl = { from: SkImage; to: SkImage | null; dir: 1 | -1; tilt: number };
 
-const TURN_MS = 760;
+const TURN_MS = 1100; // slower, closer to a real page (owner, BACKLOG #77)
 /** Wait for the next pages to be drawn before photographing them. */
 const SETTLE_MS = 120;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -51,6 +51,8 @@ type Options = {
   viewRef: PageViewRef;
   /** Width of one turning sheet (half a book spread, or a whole single page). */
   sheet: number;
+  /** Height of the pages, for the corner a finger grabs. */
+  height: number;
   rtl: boolean;
   canTurn: (by: 1 | -1) => boolean;
   /** Show the next (or previous) pages underneath; called once the current ones are photographed. */
@@ -63,9 +65,9 @@ type Options = {
  * gesture lets the page follow the finger and either completes or falls back. With the OS
  * reduce-motion setting the pages simply change.
  */
-export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
+export function usePageTurn({ viewRef, sheet, height, rtl, canTurn, change }: Options) {
   const still = useReducedMotion();
-  const fold = useSharedValue(sheet);
+  const progress = useSharedValue(0);
   const [curl, setCurl] = useState<Curl | null>(null);
   const active = useRef<{ by: 1 | -1; ready: Promise<void> } | null>(null);
 
@@ -75,13 +77,13 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
   }, []);
 
   const begin = useCallback(
-    (by: 1 | -1): Promise<void> | null => {
+    (by: 1 | -1, tilt: number = randomTilt()): Promise<void> | null => {
       if (active.current || !canTurn(by)) return null;
       if (still || sheet <= 0) {
         change(by);
         return null;
       }
-      fold.value = sheet;
+      progress.value = 0;
       const ready = (async () => {
         const from = await snapshot(viewRef);
         if (!from) {
@@ -89,7 +91,7 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
           active.current = null;
           return;
         }
-        setCurl({ from, to: null, dir: turnSide(by, rtl) });
+        setCurl({ from, to: null, dir: turnSide(by, rtl), tilt });
         change(by);
         await wait(SETTLE_MS);
         const to = await snapshot(viewRef);
@@ -101,16 +103,16 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
       active.current = { by, ready };
       return ready;
     },
-    [canTurn, change, finish, fold, rtl, sheet, still, viewRef],
+    [canTurn, change, finish, progress, rtl, sheet, still, viewRef],
   );
 
   const animateTo = useCallback(
     (target: number, then: () => void) => {
-      fold.value = withTiming(target, { duration: TURN_MS, easing: Easing.inOut(Easing.cubic) }, (done) => {
+      progress.value = withTiming(target, { duration: TURN_MS, easing: Easing.inOut(Easing.cubic) }, (done) => {
         if (done) runOnJS(then)();
       });
     },
-    [fold],
+    [progress],
   );
 
   /** Turn by a button press. */
@@ -120,7 +122,7 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
       if (!ready) return;
       await ready;
       if (!active.current) return;
-      animateTo(foldEnd(sheet), finish);
+      animateTo(1, finish);
     },
     [animateTo, begin, finish, sheet],
   );
@@ -129,7 +131,7 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
     const turning = active.current;
     if (!turning) return;
     await turning.ready;
-    animateTo(sheet, () => {
+    animateTo(0, () => {
       change(turning.by === 1 ? -1 : 1);
       finish();
     });
@@ -141,7 +143,7 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
       if (!turning) return;
       if (shouldComplete(sheet, translationX, velocityX, turning.by, rtl)) {
         await turning.ready;
-        animateTo(foldEnd(sheet), finish);
+        animateTo(1, finish);
       } else {
         await cancel();
       }
@@ -153,14 +155,14 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
     .activeOffsetX([-16, 16])
     .runOnJS(true)
     .onStart((e) => {
-      void begin(swipeDirection(e.translationX, rtl));
+      void begin(swipeDirection(e.translationX, rtl), tiltForTouch(e.y, height));
     })
     .onUpdate((e) => {
-      if (active.current) fold.value = dragFold(sheet, e.translationX);
+      if (active.current) progress.value = dragProgress(sheet, e.translationX);
     })
     .onEnd((e) => {
       void release(e.translationX, e.velocityX);
     });
 
-  return { curl, fold, turn, gesture, turning: curl !== null };
+  return { curl, progress, turn, gesture, turning: curl !== null };
 }

@@ -82,3 +82,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 74 | 2026-11-30 | Page curl works on iPad but not on Android | doing | |
 | 75 | 2026-11-30 | Passport page curl now works (Android after full restart); apply the page curl to story page turns | done (owner test pending) | Story art curls like paper (art loaded into Skia, paper back); falls back to the hinged flip if the art is not ready in 1.5 s. |
 | 76 | 2026-11-30 | Quizzes show only in English; they must follow the language the reader uses | done | End screen (stamp award, fun fact, quiz, score, up next) now uses the story language the reader listened in, not the app language. |
+| 77 | 2026-11-30 | Slow down the page flip; make it sometimes diagonal like a real flip | done (owner test pending) | Passport 1.1 s, stories 1.3 s. Fold can be diagonal (page lifted by a corner) and straightens as it lands; a third of turns straight; in the passport the corner follows where the finger grabs. |

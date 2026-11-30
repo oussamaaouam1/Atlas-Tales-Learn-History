@@ -12,13 +12,13 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { PageCurl } from '../../components/PageCurl';
-import { foldEnd } from '../../components/pageTurnLogic';
+import { randomTilt } from '../../components/pageTurnLogic';
 import { loadSkImage } from '../../components/skiaImages';
 
 const CROSSFADE_MS = 700; // design token: image-crossfade 700 ms, ease-in-out
 const PAN_MS = 10_000; // design: slow pan runs 8–12 s
 const FLIP_MS = 650; // page turn (owner, BACKLOG #37)
-const CURL_MS = 900; // paper page curl (owner, BACKLOG #75)
+const CURL_MS = 1300; // paper page curl, slowed down (owner, BACKLOG #75, #77)
 const CURL_LOAD_TIMEOUT_MS = 1500;
 /** Average zoom of the slow pan-and-zoom, so the curling picture lines up with the art. */
 const ART_ZOOM = 1.06;
@@ -135,7 +135,9 @@ function CurlingLayer(props: { layer: Layer; nextUrl: string; rtl: boolean; widt
   const { layer, nextUrl, rtl, width, height, onDone } = props;
   const back = layer.leaving === 'back';
   const [images, setImages] = useState<{ from: SkImage; to: SkImage } | 'flip' | null>(null);
-  const fold = useSharedValue(back ? foldEnd(width) : width);
+  // Going back the previous page comes back flat: the same turn played backwards.
+  const progress = useSharedValue(back ? 1 : 0);
+  const [tilt] = useState(() => randomTilt());
   const done = useRef(onDone);
   done.current = onDone;
 
@@ -159,10 +161,10 @@ function CurlingLayer(props: { layer: Layer; nextUrl: string; rtl: boolean; widt
   useEffect(() => {
     if (!images || images === 'flip') return;
     const finish = () => done.current();
-    fold.value = withTiming(back ? width : foldEnd(width), { duration: CURL_MS, easing: Easing.inOut(Easing.cubic) }, (finished) => {
+    progress.value = withTiming(back ? 0 : 1, { duration: CURL_MS, easing: Easing.inOut(Easing.cubic) }, (finished) => {
       if (finished) runOnJS(finish)();
     });
-  }, [images, back, fold, width]);
+  }, [images, back, progress]);
 
   if (images === 'flip') return <FlippingLayer layer={layer} rtl={rtl} onDone={onDone} />;
   if (!images) {
@@ -183,7 +185,8 @@ function CurlingLayer(props: { layer: Layer; nextUrl: string; rtl: boolean; widt
       spine={rtl ? width : 0}
       sheet={width}
       dir={rtl ? -1 : 1}
-      fold={fold}
+      progress={progress}
+      tilt={tilt}
       fit="cover"
       zoom={ART_ZOOM}
       single
