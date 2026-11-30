@@ -1,8 +1,8 @@
 import { usePaginatedQuery, useQuery } from 'convex/react';
 import { Image } from 'expo-image';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
@@ -13,7 +13,9 @@ import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { DirectionalIcon } from '../../components/DirectionalIcon';
 import { Icon } from '../../components/icons';
+import { PageCurl } from '../../components/PageCurl';
 import { RoundButton } from '../../components/RoundButton';
+import { usePageTurn } from '../../components/usePageTurn';
 import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
@@ -36,7 +38,7 @@ const PAPER_INK = '#8B7B5A';
  */
 export function PassportScreen({ navigation, route }: RootScreenProps<'Passport'>) {
   const justEarned = route.params?.justEarned;
-  const { language, t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { installToken } = useSession();
   const { results } = usePaginatedQuery(api.stories.listForMap, {}, { initialNumItems: 100 });
   const data = useQuery(api.engagement.passport, installToken ? { installToken } : 'skip');
@@ -55,15 +57,14 @@ export function PassportScreen({ navigation, route }: RootScreenProps<'Passport'
   const [printed, setPrinted] = useState(false);
 
   const [book, setBook] = useState({ width: 0, height: 0 });
-  const turn = (by: number) => setChosenSpread(Math.max(0, Math.min(pageSpreads.length - 1, spread + by)));
-  // Swipe like a book: towards the reading direction's start for the next spread.
-  const swipe = Gesture.Pan()
-    .activeOffsetX([-24, 24])
-    .runOnJS(true)
-    .onEnd((e) => {
-      const forward = language === 'ar' ? e.translationX > 0 : e.translationX < 0;
-      if (Math.abs(e.translationX) > 50) turn(forward ? 1 : -1);
-    });
+  // Paper page turn (BACKLOG #69): arrows or dragging the page; the spread changes under the curl.
+  const pagesRef = useRef<ComponentRef<typeof View>>(null);
+  const spreadRef = useRef(spread);
+  spreadRef.current = spread;
+  const lastSpread = pageSpreads.length - 1;
+  const canTurn = useCallback((by: 1 | -1) => (by > 0 ? spreadRef.current < lastSpread : spreadRef.current > 0), [lastSpread]);
+  const change = useCallback((by: 1 | -1) => setChosenSpread(Math.max(0, Math.min(lastSpread, spreadRef.current + by))), [lastSpread]);
+  const pager = usePageTurn({ viewRef: pagesRef, sheet: book.width / 2, rtl: isRTL, canTurn, change });
 
   const continentName = (p: PassportTab) => (p === 'americas' ? t('passport.americas') : t(`map.${p}`));
   const empty = data !== undefined && passport.collected === 0;
@@ -116,13 +117,14 @@ export function PassportScreen({ navigation, route }: RootScreenProps<'Passport'
       </View>
 
       <View style={styles.bookRow}>
-        <PageArrow visible={spread > 0} direction="back" label={t('passport.prevPages')} onPress={() => turn(-1)} />
-        <GestureDetector gesture={swipe}>
+        <PageArrow visible={spread > 0} direction="back" label={t('passport.prevPages')} onPress={() => void pager.turn(-1)} />
+        <GestureDetector gesture={pager.gesture}>
           <View style={styles.book}>
             <Image source={passportLeather} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />
             <View style={styles.pages} onLayout={(e) => setBook(e.nativeEvent.layout)}>
+              <View ref={pagesRef} collapsable={false} style={StyleSheet.absoluteFill}>
               {book.width > 0 && (
-                <Animated.View key={`${tab}-${spread}`} entering={FadeIn.duration(260)} style={styles.spread}>
+                <Animated.View key={tab} entering={FadeIn.duration(260)} style={styles.spread}>
                   {[left, right].map((entries, side) => (
                     <BookPage
                       key={side}
@@ -151,10 +153,23 @@ export function PassportScreen({ navigation, route }: RootScreenProps<'Passport'
                   ))}
                 </Animated.View>
               )}
+              </View>
+              {pager.curl && (
+                <PageCurl
+                  from={pager.curl.from}
+                  to={pager.curl.to}
+                  width={book.width}
+                  height={book.height}
+                  spine={book.width / 2}
+                  sheet={book.width / 2}
+                  dir={pager.curl.dir}
+                  fold={pager.fold}
+                />
+              )}
             </View>
           </View>
         </GestureDetector>
-        <PageArrow visible={spread < pageSpreads.length - 1} direction="forward" label={t('passport.nextPages')} onPress={() => turn(1)} />
+        <PageArrow visible={spread < pageSpreads.length - 1} direction="forward" label={t('passport.nextPages')} onPress={() => void pager.turn(1)} />
       </View>
     </SafeAreaView>
   );
