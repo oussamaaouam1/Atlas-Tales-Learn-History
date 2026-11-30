@@ -241,9 +241,9 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     else if (action.type === 'chapterBreak') setChapterBreak(action);
     else {
       void saveLocalPage(slug, null); // finished: start from page 1 next time
-      navigation.replace('End', { slug });
+      navigation.replace('End', { slug, language: storyLanguage });
     }
-  }, [page, story, pageCount, chapters, slug, navigation]);
+  }, [page, story, pageCount, chapters, slug, navigation, storyLanguage]);
 
   const goPrev = () => {
     if (page !== null && page > 1) setPage(page - 1);

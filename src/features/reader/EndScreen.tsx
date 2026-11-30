@@ -12,7 +12,7 @@ import { DirectionalIcon } from '../../components/DirectionalIcon';
 import { Icon } from '../../components/icons';
 import { RoundButton } from '../../components/RoundButton';
 import type { RootScreenProps } from '../../navigation/types';
-import { useLanguage } from '../../providers/LanguageProvider';
+import { ContentLanguage, useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
 import { tokens } from '../../theme/tokens';
 import { StampAward } from '../passport/StampAward';
@@ -24,7 +24,17 @@ const LETTERS = ['A', 'B', 'C', 'D'];
  * End of story (design 9B): fun fact, a 3-question quiz (no penalty, just a score and a friendly
  * message), sources and the next story. A newly earned stamp is awarded first (9A).
  */
-export function EndScreen({ navigation, route }: RootScreenProps<'End'>) {
+export function EndScreen(props: RootScreenProps<'End'>) {
+  // Fun fact, quiz and stamp speak the language the story was read in (BACKLOG #76).
+  const { language } = useLanguage();
+  return (
+    <ContentLanguage language={props.route.params.language ?? language}>
+      <EndContent {...props} />
+    </ContentLanguage>
+  );
+}
+
+function EndContent({ navigation, route }: RootScreenProps<'End'>) {
   const { slug } = route.params;
   const { language, t } = useLanguage();
   const { installToken } = useSession();

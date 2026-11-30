@@ -99,3 +99,17 @@ export function LanguageProvider({ initialLanguage, children }: LanguageProvider
 export function useLanguage(): LanguageContextValue {
   return useContext(LanguageContext);
 }
+
+/**
+ * Shows a part of the screen in another language (BACKLOG #76): the end of a story speaks the
+ * language the story was read in, even when the app itself uses another. Text, fonts and
+ * translations follow `language`; the screen layout direction stays the app's.
+ */
+export function ContentLanguage({ language, children }: { language: Language; children: ReactNode }) {
+  const parent = useLanguage();
+  const value = useMemo(
+    () => ({ ...parent, language, t: (key: TranslationKey, params?: TranslationParams) => translate(language, key, params) }),
+    [parent, language],
+  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
