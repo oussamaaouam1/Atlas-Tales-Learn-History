@@ -85,3 +85,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 77 | 2026-11-30 | Slow down the page flip; make it sometimes diagonal like a real flip | done (owner test pending) | Passport 1.1 s, stories 1.3 s. Fold can be diagonal (page lifted by a corner) and straightens as it lands; a third of turns straight; in the passport the corner follows where the finger grabs. |
 | 78 | 2026-11-30 | Android: story page curl sometimes falls back ("art not ready in time") | done (owner test pending) | Next and previous pages' art decoded in advance; loaded from the phone's image cache before the network. |
 | 79 | 2026-11-30 | Story curl works on Android now; remove the page-turn terminal logs | done | Success logs removed; a warning still appears only if a turn has to fall back. |
+| 80 | 2026-11-30 | What is the next step? | done | Answered: close Phase 6 (release-date check), then Phase 7 plan; stories continue in parallel. |
