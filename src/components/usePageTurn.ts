@@ -15,10 +15,36 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export type PageViewRef = RefObject<ComponentRef<typeof View> | null>;
 
-/** Photographs a native view. Skia's typing predates React Native's element refs (RN 0.88), hence the cast. */
-function snapshot(ref: PageViewRef): Promise<SkImage | null> {
-  if (!ref.current) return Promise.resolve(null);
-  return makeImageFromView(ref as unknown as RefObject<number>);
+/** Longest wait for a view photograph; past it the pages change without the curl. */
+const SNAPSHOT_TIMEOUT_MS = 1500;
+
+/**
+ * Photographs a native view, or null if the platform cannot (the turn then happens without the
+ * curl instead of getting stuck). Skia's typing predates React Native's element refs (RN 0.88),
+ * hence the cast.
+ */
+async function snapshot(ref: PageViewRef): Promise<SkImage | null> {
+  if (!ref.current) {
+    console.warn('[pageTurn] no view to photograph');
+    return null;
+  }
+  const started = Date.now();
+  try {
+    const image = await Promise.race([
+      makeImageFromView(ref as unknown as RefObject<number>),
+      wait(SNAPSHOT_TIMEOUT_MS).then(() => 'timeout' as const),
+    ]);
+    if (image === 'timeout') {
+      console.warn(`[pageTurn] view photograph timed out after ${SNAPSHOT_TIMEOUT_MS} ms`);
+      return null;
+    }
+    if (!image) console.warn('[pageTurn] view photograph returned nothing');
+    else if (__DEV__) console.log(`[pageTurn] photographed ${image.width()}x${image.height()} in ${Date.now() - started} ms`);
+    return image;
+  } catch (e) {
+    console.warn('[pageTurn] view photograph failed:', e instanceof Error ? e.message : String(e));
+    return null;
+  }
 }
 
 type Options = {
@@ -68,11 +94,14 @@ export function usePageTurn({ viewRef, sheet, rtl, canTurn, change }: Options) {
         await wait(SETTLE_MS);
         const to = await snapshot(viewRef);
         setCurl((c) => (c ? { ...c, to } : c));
-      })();
+      })().catch((e: unknown) => {
+        console.warn('[pageTurn] turn failed:', e instanceof Error ? e.message : String(e));
+        finish();
+      });
       active.current = { by, ready };
       return ready;
     },
-    [canTurn, change, fold, rtl, sheet, still, viewRef],
+    [canTurn, change, finish, fold, rtl, sheet, still, viewRef],
   );
 
   const animateTo = useCallback(
