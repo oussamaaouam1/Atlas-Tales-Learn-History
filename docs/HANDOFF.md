@@ -15,6 +15,23 @@ Repo: `main` on github.com/oussamaaouam1/Atlas-Tales-Learn-History (clean, every
 - Design decisions: passport = real booklet (mockup approved #56); stamp text and dates drawn in code, never in images; stamp date = date earned; passport share moves to Phase 7 (parent gate).
 - Completion now happens on the End screen (`progress.complete` returns `{ newStamp }`), not in the reader.
 
+## Stories checkpoint (2026-11-30, image-generation limit reached)
+Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in content/ (git-ignored, #72).
+- Live on the dev backend: test-tariq-711 (Europe, 18 p, 4 languages), zheng-he-1405 (Asia, en+ar audio, fr/es silent placeholders).
+- mansa-musa-1324 (Africa): uploaded with release 2026-12-01 (Phase 6 release check, owner to confirm it appears with New), silent placeholder audio in all 4 languages until owner records.
+- tenochtitlan-1325 (Americas N): script + all 42 images + cover + stamp done and converted; stamp registered in the app. Waits for owner audio.
+- machu-picchu-1450 (Americas S): script done; images 32/43 (missing img-22..img-32).
+- wayfinders-1000 (Oceania): script done; images 33/44 (missing img-21..img-31).
+- aotearoa-1300 (Oceania): script done; images not started.
+- house-of-wisdom-830 (Asia): script done; images not started.
+- Still to write: Ibn Battuta (Tangier 1325, Africa), Al-Idrisi (Palermo 1154, Europe).
+Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
+spawn-art.sh <slug> (4 GPT image threads + cover + stamp; check limits first); convert.cjs <slug> (run from the repo root:
+webp images, cover, stamp emblem to assets/passport); check.ts <story.json> (schema check). After converting, add the stamp to
+src/features/passport/stampArt.ts. When audio arrives: WAV -> M4A (portable ffmpeg, AAC 80k mono), pnpm story:narrate <folder>
+--timings-only, pnpm story:validate, pnpm story:upload. Missing images: re-run only the missing ids with a small brief
+(see thread-storage stories/wf-3b.md pattern); prompts say "only draw named characters if the scene names them".
+
 ## Phase 5 summary (accepted)
 - Streaming: reader opens after first page narration + next art are cached (2 s cap); 3 pages ahead cached.
 - Downloads (Pro): story card Download (app language); `documentDirectory/stories/<storyId>/media/` (shared art) +
