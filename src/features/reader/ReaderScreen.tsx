@@ -5,7 +5,7 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../convex/_generated/api';
@@ -21,6 +21,7 @@ import { useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
 import { startDownload, useDownloadState } from '../../services/downloadManager';
 import { localDate } from '../../services/localDate';
+import { loadSkImage } from '../../components/skiaImages';
 import { cacheAudio, cachedAudio, findDownloads, type DownloadManifest } from '../../services/offline';
 import { useIsPro } from '../../services/pro';
 import { loadLocalPage, loadReaderPrefs, saveLocalPage, saveReaderPrefs } from '../../services/preferences';
@@ -56,6 +57,7 @@ type ChapterBreak = Extract<AfterPage, { type: 'chapterBreak' }>;
 /** The story player (BUILD_GUIDE §7.2, design 7D–7I and 8). */
 export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   const { slug } = route.params;
+  const reduceMotion = useReducedMotion();
   const { language: uiLanguage, t } = useLanguage();
   const { installToken } = useSession();
   const { height: windowHeight } = useWindowDimensions();
@@ -228,11 +230,18 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     const ahead = prefetchPages(page, data.pages.length, 3).slice(1);
     const art = ahead.flatMap((p) => imagesForPage(data.images, p).map((i) => i.url)).filter((url) => url.startsWith('http'));
     if (art.length) void Image.prefetch(art);
+    // Decode the next and previous pages' first picture for the paper page curl (BACKLOG #78).
+    if (!reduceMotion) {
+      for (const p of [page + 1, page - 1]) {
+        const first = imagesForPage(data.images, p)[0]?.url;
+        if (first) void loadSkImage(first);
+      }
+    }
     for (const p of ahead) {
       const url = data.pages.find((x) => x.page === p)?.audio[storyLanguage].url;
       if (url) void cacheAudio(url);
     }
-  }, [page, data, storyLanguage]);
+  }, [page, data, storyLanguage, reduceMotion]);
 
   const goNext = useCallback(() => {
     if (page === null || !story) return;

@@ -143,6 +143,7 @@ function CurlingLayer(props: { layer: Layer; nextUrl: string; rtl: boolean; widt
 
   useEffect(() => {
     let live = true;
+    const started = Date.now();
     const timeout = new Promise<'timeout'>((r) => setTimeout(() => r('timeout'), CURL_LOAD_TIMEOUT_MS));
     void Promise.race([Promise.all([loadSkImage(layer.url), loadSkImage(nextUrl)]), timeout]).then((result) => {
       if (!live) return;
@@ -151,6 +152,7 @@ function CurlingLayer(props: { layer: Layer; nextUrl: string; rtl: boolean; widt
         setImages('flip');
         return;
       }
+      if (__DEV__) console.log(`[pageTurn] story art ready in ${Date.now() - started} ms`);
       setImages({ from: result[0], to: result[1] });
     });
     return () => {
