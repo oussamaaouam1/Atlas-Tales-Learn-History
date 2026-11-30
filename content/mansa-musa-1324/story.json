@@ -1,0 +1,1493 @@
+{
+  "id": "mansa-musa-1324",
+  "version": 2,
+  "title": {
+    "ar": "مانسا موسى والقافلة الذهبية",
+    "fr": "Mansa Moussa et la caravane d'or",
+    "es": "Mansa Musa y la caravana de oro",
+    "en": "Mansa Musa and the Golden Caravan"
+  },
+  "hook": {
+    "ar": "ملك بلغ من الغنى أن رحلته غيّرت سعر الذهب… ثم قرّر أن الكتب أثمن من الذهب!",
+    "fr": "Un roi si riche que son voyage fit chuter le prix de l'or… et qui décida que les livres valaient encore plus.",
+    "es": "Un rey tan rico que su viaje cambió el precio del oro… y que decidió que los libros valían todavía más.",
+    "en": "A king so rich that his journey changed the price of gold… who decided books were worth even more."
+  },
+  "keyTakeaway": {
+    "ar": "في عام 1324 أدّى مانسا موسى ملك مالي حجّته الشهيرة إلى مكة مارًّا بالقاهرة، ثم جعل من تمبكتو مركزًا عظيمًا للعلم.",
+    "fr": "En 1324, Mansa Moussa du Mali fit un célèbre pèlerinage à La Mecque en passant par Le Caire, puis fit de Tombouctou un grand centre du savoir.",
+    "es": "En 1324, Mansa Musa de Malí hizo una famosa peregrinación a La Meca pasando por El Cairo, y después convirtió Tombuctú en un gran centro del saber.",
+    "en": "In 1324 Mansa Musa of Mali made a famous pilgrimage to Mecca through Cairo, then made Timbuktu a great centre of learning."
+  },
+  "era": {
+    "period": "Mali Empire",
+    "yearStart": 1324,
+    "yearEnd": 1337,
+    "region": "West Africa and the Sahara"
+  },
+  "location": {
+    "name": "Timbuktu",
+    "lat": 16.7735,
+    "lng": -3.0074
+  },
+  "masterLanguage": "en",
+  "accuracyMode": "strict",
+  "names": [
+    {
+      "id": "musa",
+      "ar": "مانسا موسى",
+      "fr": "Mansa Moussa",
+      "es": "Mansa Musa",
+      "en": "Mansa Musa"
+    },
+    {
+      "id": "sundiata",
+      "ar": "سونديانا كيتا",
+      "fr": "Soundiata Keïta",
+      "es": "Sundiata Keita",
+      "en": "Sundiata Keita"
+    },
+    {
+      "id": "abu-bakr",
+      "ar": "أبو بكر",
+      "fr": "Abou Bakr",
+      "es": "Abu Bakr",
+      "en": "Abu Bakr"
+    },
+    {
+      "id": "al-sahili",
+      "ar": "أبو إسحاق الساحلي",
+      "fr": "Abou Ishaq al-Sahili",
+      "es": "Abu Ishaq al-Sahili",
+      "en": "Abu Ishaq al-Sahili"
+    },
+    {
+      "id": "timbuktu",
+      "ar": "تمبكتو",
+      "fr": "Tombouctou",
+      "es": "Tombuctú",
+      "en": "Timbuktu"
+    },
+    {
+      "id": "walata",
+      "ar": "ولاتة",
+      "fr": "Oualata",
+      "es": "Walata",
+      "en": "Walata"
+    },
+    {
+      "id": "gao",
+      "ar": "غاو",
+      "fr": "Gao",
+      "es": "Gao",
+      "en": "Gao"
+    },
+    {
+      "id": "djinguereber",
+      "ar": "مسجد جينغاريبر",
+      "fr": "mosquée Djingareyber",
+      "es": "mezquita de Djinguereber",
+      "en": "Djinguereber mosque"
+    }
+  ],
+  "characters": {
+    "musa": {
+      "role": "king (mansa) of Mali",
+      "age": "30s–50s",
+      "isReligiousFigure": false,
+      "depict": true,
+      "appearance": "tall, dark brown skin, short black beard, white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, slim golden staff",
+      "personality": "generous, devout, curious, proud"
+    },
+    "abu-bakr": {
+      "role": "previous king of Mali",
+      "age": "50s",
+      "isReligiousFigure": false,
+      "depict": true,
+      "appearance": "dark brown skin, grey beard, red robe, white turban",
+      "personality": "adventurous dreamer"
+    },
+    "al-sahili": {
+      "role": "Andalusian poet and architect",
+      "age": "50s",
+      "isReligiousFigure": false,
+      "depict": true,
+      "appearance": "light brown skin, grey beard, green robe, small white turban, rolled building plan",
+      "personality": "creative, witty"
+    },
+    "sultan": {
+      "role": "Mamluk sultan of Egypt (al-Nasir Muhammad)",
+      "age": "40s",
+      "isReligiousFigure": false,
+      "depict": true,
+      "appearance": "short beard, yellow robe, tall white turban",
+      "personality": "proud, then welcoming"
+    },
+    "guide": {
+      "role": "narrator guide",
+      "appearance": "from the style bible",
+      "personality": "curious, funny"
+    }
+  },
+  "settings": [
+    {
+      "id": "cairo",
+      "name": "Cairo",
+      "description": "Medieval Mamluk Cairo: minarets, domes, bazaars and the Nile."
+    },
+    {
+      "id": "savanna",
+      "name": "The savanna",
+      "description": "Golden grassland with baobabs along the Niger."
+    },
+    {
+      "id": "goldfields",
+      "name": "Gold fields",
+      "description": "Green hills and rivers where miners wash sand for gold."
+    },
+    {
+      "id": "sahara",
+      "name": "The Sahara",
+      "description": "Vast dunes and stony plains."
+    },
+    {
+      "id": "niani",
+      "name": "Royal town",
+      "description": "Mud-brick royal town with a great open pavilion."
+    },
+    {
+      "id": "coast",
+      "name": "Atlantic coast",
+      "description": "Wide West African beach facing the ocean."
+    },
+    {
+      "id": "walata",
+      "name": "Walata",
+      "description": "Desert-edge town with decorated mud-brick houses."
+    },
+    {
+      "id": "oasis",
+      "name": "Oasis",
+      "description": "Palm-fringed well in the desert."
+    },
+    {
+      "id": "tuat",
+      "name": "Tuat oases",
+      "description": "Small oasis towns along the caravan route."
+    },
+    {
+      "id": "hijaz",
+      "name": "Road to Mecca",
+      "description": "Rocky desert mountains with pilgrims in white."
+    },
+    {
+      "id": "timbuktu",
+      "name": "Timbuktu",
+      "description": "Mud-brick city between the dunes and the Niger."
+    },
+    {
+      "id": "gao",
+      "name": "Gao",
+      "description": "River port on the Niger."
+    },
+    {
+      "id": "library",
+      "name": "Family library",
+      "description": "Cool room with wooden chests of manuscripts."
+    },
+    {
+      "id": "europe",
+      "name": "Majorca workshop",
+      "description": "Medieval mapmakers' workshop."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "firstPage": 1,
+      "title": {
+        "ar": "مملكة الذهب",
+        "fr": "Le royaume de l'or",
+        "es": "El reino del oro",
+        "en": "The Kingdom of Gold"
+      }
+    },
+    {
+      "number": 2,
+      "firstPage": 14,
+      "title": {
+        "ar": "القافلة الذهبية",
+        "fr": "La caravane d'or",
+        "es": "La caravana de oro",
+        "en": "The Golden Caravan"
+      }
+    },
+    {
+      "number": 3,
+      "firstPage": 28,
+      "title": {
+        "ar": "مدينة الكتب",
+        "fr": "La ville des livres",
+        "es": "La ciudad de los libros",
+        "en": "The City of Books"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "chapter": 1,
+      "beat": "cold-open",
+      "year": "1324",
+      "settingId": "cairo",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "مرحبًا أيها المستكشف! نحن في شهر يوليو من عام 1324، في القاهرة، إحدى أكبر مدن العالم. فجأة يسود الصمت في الشوارع، فقافلة هائلة قادمة من الصحراء: آلاف الناس، وجمال محمّلة بأكياس تلمع تحت الشمس. ذهب! ذهب كثير جدًّا. فمن هو الملك الذي يقود كل هذا؟ لنعد قليلًا إلى الوراء…",
+        "fr": "Bonjour, explorateur ! Nous sommes en juillet 1324, au Caire, l'une des plus grandes villes du monde. Soudain, les rues se taisent. Une caravane gigantesque arrive du désert : des milliers de personnes, des chameaux chargés de sacs qui brillent au soleil. De l'or ! Tellement d'or. Qui est le roi à la tête de tout cela ? Remontons un peu le temps…",
+        "es": "¡Hola, explorador! Estamos en julio de 1324, en El Cairo, una de las ciudades más grandes del mundo. De repente las calles se quedan en silencio. Una caravana gigantesca llega del desierto: miles de personas y camellos cargados de sacos que brillan al sol. ¡Oro! Muchísimo oro. ¿Quién es el rey que dirige todo esto? Volvamos un poco atrás…",
+        "en": "Hello, explorer! It is July 1324, in Cairo, one of the biggest cities in the world. Suddenly the streets go quiet. A gigantic caravan is arriving from the desert: thousands of people, camels loaded with sacks that shine in the sun. Gold! So much gold. Who is the king leading all this? Let's go back a little…"
+      },
+      "historicalNote": "Mansa Musa reached Cairo in July 1324 on his pilgrimage (al-Umari; Britannica, Musa I of Mali).",
+      "images": [
+        "img-01"
+      ]
+    },
+    {
+      "page": 2,
+      "chapter": 1,
+      "beat": "rewind",
+      "year": "1300s",
+      "settingId": "savanna",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "تبدأ حكايتنا بعيدًا نحو الجنوب الغربي، في غرب أفريقيا، على ضفاف نهر النيجر العظيم. هناك قامت إمبراطورية مالي، إحدى أكبر الممالك في العالم في ذلك الزمن. امتدت أراضيها من المحيط الأطلسي حتى أطراف الصحراء الكبرى: سهول ذهبية، وموانئ نهرية مزدحمة، ومدن من الطين تلمع حمراء تحت الشمس.",
+        "fr": "Notre histoire commence loin au sud-ouest, en Afrique de l'Ouest, le long du grand fleuve Niger. Là s'étendait l'empire du Mali, l'un des plus grands royaumes du monde à cette époque. Ses terres allaient de l'océan Atlantique jusqu'au bord du Sahara : des savanes dorées, des ports fluviaux animés et des villes de brique de terre qui brillaient, rouges, au soleil.",
+        "es": "Nuestra historia empieza lejos, al suroeste, en África occidental, junto al gran río Níger. Allí se extendía el imperio de Malí, uno de los reinos más grandes del mundo en aquella época. Sus tierras iban del océano Atlántico hasta el borde del Sahara: sabanas doradas, puertos fluviales llenos de vida y ciudades de adobe que brillaban rojas al sol.",
+        "en": "Our story begins far to the south-west, in West Africa, along the great Niger River. There stood the empire of Mali, one of the largest kingdoms in the world at that time. Its lands stretched from the Atlantic Ocean to the edge of the Sahara: golden savannas, busy river ports, and towns of mud brick shining red in the sun."
+      },
+      "historicalNote": "Mali Empire extent from the Atlantic to the Sahel (Britannica, Mali).",
+      "images": [
+        "img-02"
+      ]
+    },
+    {
+      "page": 3,
+      "chapter": 1,
+      "beat": "rewind",
+      "year": "about 1235",
+      "settingId": "savanna",
+      "tag": "legend",
+      "speaker": "narrator",
+      "text": {
+        "ar": "أسّس الإمبراطورية نحو عام 1235 بطل اسمه سونديانا كيتا. وتقول الحكاية إنه كان في طفولته عاجزًا عن المشي، فكان الناس يسخرون منه. وفي يوم من الأيام نهض متكئًا على قضيب من حديد ثقيل جدًّا حتى انحنى، وصار قائدًا شجاعًا. فسمّاه الناس «ملك مالي الأسد».",
+        "fr": "L'empire fut fondé vers 1235 par un héros nommé Soundiata Keïta. On raconte qu'enfant, il ne pouvait pas marcher et que les gens se moquaient de lui. Un jour, il se leva en s'appuyant sur une barre de fer si lourde qu'elle se plia, et devint un chef courageux. On l'appela le Roi Lion du Mali.",
+        "es": "El imperio fue fundado hacia 1235 por un héroe llamado Sundiata Keita. Cuenta la historia que de niño no podía caminar y la gente se burlaba de él. Un día se puso en pie apoyándose en una barra de hierro tan pesada que se dobló, y se convirtió en un líder valiente. Lo llamaron el Rey León de Malí.",
+        "en": "The empire was founded around 1235 by a hero named Sundiata Keita. The story goes that as a child he could not walk, and people laughed at him. One day he stood up, leaning on an iron bar so heavy it bent, and became a brave leader. People called him the Lion King of Mali."
+      },
+      "historicalNote": "Sundiata Keita founded the Mali Empire c.1235; the childhood story comes from the griot epic (legend).",
+      "images": [
+        "img-03"
+      ]
+    },
+    {
+      "page": 4,
+      "chapter": 1,
+      "beat": "rewind",
+      "year": "today",
+      "settingId": "savanna",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "كيف نعرف هذه الحكاية؟ بفضل الغريو! الغريو رواة وموسيقيون يحفظون التاريخ حيًّا في أغانٍ يتوارثها الأبناء عن الآباء منذ مئات السنين. وهم يعزفون على الكورا، وهي قيثارة لها واحد وعشرون وترًا. تخيّل أن تُغنّى لك دروس التاريخ على أنغام القيثارة!",
+        "fr": "Comment connaît-on cette histoire ? Grâce aux griots ! Les griots sont des conteurs et des musiciens qui gardent l'histoire vivante dans des chants, transmis des parents aux enfants depuis des centaines d'années. Ils jouent de la kora, une harpe à vingt et une cordes. Imagine tes devoirs d'histoire chantés à la harpe !",
+        "es": "¿Cómo conocemos esta historia? ¡Gracias a los griots! Los griots son narradores y músicos que mantienen viva la historia en canciones, pasadas de padres a hijos durante cientos de años. Tocan la kora, un arpa de veintiún cuerdas. ¡Imagina tus deberes de historia cantados con un arpa!",
+        "en": "How do we know this story? Thanks to the griots! Griots are storytellers and musicians who keep history alive in songs, passed from parents to children for hundreds of years. They play the kora, a harp with twenty-one strings. Imagine your family's history homework sung on a harp!"
+      },
+      "historicalNote": "Griots (jeli) preserve oral history; the kora has 21 strings.",
+      "images": [
+        "img-04"
+      ]
+    },
+    {
+      "page": 5,
+      "chapter": 1,
+      "beat": "world",
+      "year": "1300s",
+      "settingId": "goldfields",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "كان الذهب كنز مالي الأكبر. ففي جنوب الإمبراطورية كان المنقّبون يحفرون آبارًا ضيقة، ويغسلون رمال الأنهار بحثًا عن رقائق لامعة. وفي ذلك الزمن كان جزء كبير من الذهب المستعمل في أوروبا وشمال أفريقيا والشرق الأوسط يأتي من غرب أفريقيا. وكان المنقّبون يحفظون أماكن مناجمهم سرًّا حريصًا.",
+        "fr": "Le grand trésor du Mali, c'était l'or. Au sud de l'empire, des mineurs creusaient des puits étroits et lavaient le sable des rivières pour trouver des paillettes brillantes. À cette époque, une grande partie de l'or utilisé en Europe, en Afrique du Nord et au Moyen-Orient venait d'Afrique de l'Ouest. Les mineurs gardaient bien secrets les endroits exacts de leurs mines.",
+        "es": "El gran tesoro de Malí era el oro. En el sur del imperio, los mineros cavaban pozos estrechos y lavaban la arena de los ríos para encontrar pepitas brillantes. En aquella época, gran parte del oro que se usaba en Europa, el norte de África y Oriente Medio venía de África occidental. Los mineros guardaban en secreto el lugar exacto de sus minas.",
+        "en": "Mali's great treasure was gold. In the south of the empire, miners dug narrow pits and washed river sand to find shining flakes. At that time, a large part of the gold used in Europe, North Africa and the Middle East came from West Africa. The miners kept the exact places of their mines a careful secret."
+      },
+      "historicalNote": "Gold fields of Bambuk and Bure; West Africa supplied much of the medieval Mediterranean world's gold (Britannica).",
+      "images": [
+        "img-05",
+        "detail-05"
+      ]
+    },
+    {
+      "page": 6,
+      "chapter": 1,
+      "beat": "world",
+      "year": "1300s",
+      "settingId": "sahara",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "كان الذهب ثمينًا، لكن الملح كان ثمينًا أيضًا. ففي حرّ الساحل كان الناس والحيوانات يحتاجون إلى الملح ليبقوا أصحّاء، ولم يكن متوفرًا بكثرة. وبعيدًا في الشمال، وسط الصحراء الكبرى، كان العمّال يقتطعون ألواحًا كبيرة من الملح من باطن الأرض، وتحملها قوافل الجمال جنوبًا أسابيع طويلة. وفي أسواق مالي كان الملح يُبادل بالذهب.",
+        "fr": "L'or était précieux, mais le sel aussi. Dans la chaleur du Sahel, les gens et les animaux avaient besoin de sel pour rester en bonne santé, et il y en avait peu. Loin au nord, au milieu du Sahara, des mineurs taillaient de grandes plaques de sel dans le sol. Des caravanes de chameaux les transportaient vers le sud pendant des semaines. Sur les marchés du Mali, le sel s'échangeait contre de l'or.",
+        "es": "El oro era valioso, pero la sal también. En el calor del Sahel, personas y animales necesitaban sal para estar sanos, y había poca. Lejos, al norte, en medio del Sahara, unos mineros cortaban grandes bloques de sal del suelo. Caravanas de camellos los llevaban al sur durante semanas. En los mercados de Malí, la sal se cambiaba por oro.",
+        "en": "Gold was precious, but so was salt. In the hot Sahel, people and animals needed salt to stay healthy, and there was little of it. Far north, in the middle of the Sahara, miners cut great slabs of salt from the ground. Camel caravans carried them south for weeks. In the markets of Mali, salt and gold changed hands."
+      },
+      "historicalNote": "Salt from Taghaza traded for gold in the trans-Saharan trade (Britannica, trans-Saharan trade).",
+      "images": [
+        "img-06"
+      ]
+    },
+    {
+      "page": 7,
+      "chapter": 1,
+      "beat": "world",
+      "year": "1300s",
+      "settingId": "niani",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وُلد بطلنا موسى في الأسرة الملكية في مالي، من نسل أخ لسونديانا. ولا نعرف إلا القليل عن طفولته، لكنه كان على الأرجح، وهو أمير شاب، يرى القوافل تذهب وتجيء، ويسمع لغات كثيرة في الأسواق، ويتعلّم أن العالم أوسع من السهول الواسعة.",
+        "fr": "Notre héros, Moussa, est né dans la famille royale du Mali, descendant d'un frère de Soundiata. Nous savons très peu de choses sur son enfance. Mais, jeune prince, il a sans doute vu les caravanes aller et venir, entendu beaucoup de langues sur les marchés et appris que le monde était plus grand que la savane.",
+        "es": "Nuestro héroe, Musa, nació en la familia real de Malí, descendiente de un hermano de Sundiata. Sabemos muy poco de su infancia. Pero de joven príncipe seguramente vio llegar y partir las caravanas, oyó muchas lenguas en los mercados y aprendió que el mundo era más grande que la sabana.",
+        "en": "Our hero, Musa, was born into Mali's royal family, descended from a brother of Sundiata. We know very little about his childhood. But as a young prince, he would have watched the caravans come and go, heard many languages in the markets, and learned that the world was bigger than the savanna."
+      },
+      "historicalNote": "Musa descended from Sundiata's brother (Ibn Khaldun); childhood details unknown.",
+      "images": [
+        "img-07"
+      ]
+    },
+    {
+      "page": 8,
+      "chapter": 1,
+      "beat": "ambition",
+      "year": "about 1310",
+      "settingId": "coast",
+      "tag": "legend",
+      "speaker": "narrator",
+      "text": {
+        "ar": "قبل موسى كان لمالي ملك اسمه أبو بكر، وكان له حلم غريب ورائع: أراد أن يعرف ما يوجد في الطرف الآخر من المحيط الأطلسي. أيمكن أن يكون البحر بلا نهاية حقًّا؟ فجهّز، كما تقول الرواية، مئتي قارب مملوءة بالرجال والطعام والماء، وأرسلها نحو الغرب.",
+        "fr": "Avant Moussa, le Mali avait un roi nommé Abou Bakr. Il avait un rêve étrange et merveilleux : il voulait savoir ce qu'il y avait à l'autre bout de l'océan Atlantique. La mer pouvait-elle vraiment ne pas avoir de fin ? Alors, raconte-t-on, il prépara deux cents bateaux remplis d'hommes, de vivres et d'eau, et les envoya vers l'ouest.",
+        "es": "Antes de Musa, Malí tuvo un rey llamado Abu Bakr. Tenía un sueño extraño y maravilloso: quería saber qué había al otro lado del océano Atlántico. ¿De verdad el mar no tenía fin? Así que, según se cuenta, preparó doscientos barcos llenos de hombres, comida y agua, y los envió hacia el oeste.",
+        "en": "Before Musa, Mali had a king named Abu Bakr. He had a strange and wonderful dream: he wanted to know what lay at the other end of the Atlantic Ocean. Could the sea really have no end? So, the story goes, he prepared two hundred boats filled with men, food and water, and sent them west."
+      },
+      "historicalNote": "Account told by Musa himself to al-Umari in Cairo; historians treat it as unverified.",
+      "images": [
+        "img-08"
+      ]
+    },
+    {
+      "page": 9,
+      "chapter": 1,
+      "beat": "ambition",
+      "year": "about 1310",
+      "settingId": "coast",
+      "tag": "legend",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وبعد شهور عاد قارب واحد فقط، وروى قائده للملك حكاية مدهشة: بعيدًا في عرض البحر يوجد ما يشبه نهرًا عظيمًا يجري داخل المحيط، وقد جرف القوارب الأخرى فاختفت. أما قاربه فكان في المؤخرة، فعاد أدراجه في اللحظة المناسبة.",
+        "fr": "Des mois plus tard, un seul bateau revint. Son capitaine raconta au roi une histoire incroyable : très loin en mer, il y avait comme un grand fleuve qui coulait à l'intérieur de l'océan. Les autres bateaux avaient été emportés et avaient disparu. Le sien était resté en arrière et avait fait demi-tour juste à temps.",
+        "es": "Meses después, solo volvió un barco. Su capitán contó al rey una historia increíble: muy lejos en el mar había algo parecido a un gran río que corría dentro del océano. Los demás barcos habían sido arrastrados y habían desaparecido. El suyo se había quedado atrás y había dado la vuelta justo a tiempo.",
+        "en": "Months later, only one boat came back. Its captain told the king an incredible story: far out at sea, there was something like a great river flowing inside the ocean. The other boats had been carried away by it and disappeared. His own boat had stayed behind and turned home just in time."
+      },
+      "historicalNote": "Part of the same account (al-Umari); the \"river in the sea\" may describe a strong ocean current.",
+      "images": [
+        "img-09"
+      ]
+    },
+    {
+      "page": 10,
+      "chapter": 1,
+      "beat": "ambition",
+      "year": "about 1311",
+      "settingId": "coast",
+      "tag": "legend",
+      "speaker": "narrator",
+      "text": {
+        "ar": "فهل استسلم الملك؟ أبدًا! بل قرّر أن يذهب بنفسه. وتقول الرواية إنه جهّز ألفي قارب، وترك الحكم لموسى في غيابه، وأبحر غربًا في عرض المحيط. وظلّ موسى يرى الأشرعة تصغر وتصغر عند الأفق، حتى لم يبقَ إلا الأزرق.",
+        "fr": "Le roi abandonna-t-il ? Pas du tout ! Il décida de partir lui-même. On raconte qu'il prépara deux mille bateaux, confia le pouvoir à Moussa pendant son absence et navigua vers l'ouest, en plein océan. Moussa regarda les voiles devenir de plus en plus petites à l'horizon, jusqu'à ce qu'il ne reste plus que du bleu.",
+        "es": "¿Se rindió el rey? ¡En absoluto! Decidió ir él mismo. Se cuenta que preparó dos mil barcos, dejó el poder a Musa durante su ausencia y navegó hacia el oeste, mar adentro. Musa miró cómo las velas se hacían cada vez más pequeñas en el horizonte, hasta que no quedó más que azul.",
+        "en": "Did the king give up? Not at all! He decided to go himself. The story says he prepared two thousand boats, gave power to Musa while he was away, and sailed west into the open ocean. Musa watched the sails grow smaller and smaller on the horizon, until there was nothing left but blue."
+      },
+      "historicalNote": "Abu Bakr's voyage as told by Musa (al-Umari); unverified.",
+      "images": [
+        "img-10"
+      ]
+    },
+    {
+      "page": 11,
+      "chapter": 1,
+      "beat": "ambition",
+      "year": "about 1312",
+      "settingId": "niani",
+      "tag": "disputed",
+      "speaker": "guide",
+      "text": {
+        "ar": "لم يعد الملك أبدًا، فصار موسى الحاكم الجديد بلقب «مانسا»، أي الملك أو ملك الملوك. ولا يعرف المؤرخون السنة بالضبط، ربما نحو عام 1312. وإن كنت تتساءل أين ذهبت تلك القوارب الألفان… فلا أحد يعرف. إنه من أعظم ألغاز التاريخ!",
+        "fr": "Le roi ne revint jamais. Alors Moussa devint le nouveau souverain, avec le titre de Mansa, qui veut dire roi, ou roi des rois. Les historiens ne connaissent pas l'année exacte, peut-être vers 1312. Et si tu te demandes où sont allés ces deux mille bateaux… personne ne le sait. C'est l'un des grands mystères de l'histoire !",
+        "es": "El rey nunca volvió. Así que Musa se convirtió en el nuevo soberano, con el título de Mansa, que significa rey, o rey de reyes. Los historiadores no saben el año exacto, quizá hacia 1312. Y si te preguntas adónde fueron esos dos mil barcos… nadie lo sabe. ¡Es uno de los grandes misterios de la historia!",
+        "en": "The king never came back. So Musa became the new ruler, with the title Mansa, which means king, or king of kings. Historians are not sure of the exact year, maybe around 1312. And if you're wondering, nobody knows where those two thousand boats went. It is one of history's great mysteries!"
+      },
+      "historicalNote": "Musa's accession date is uncertain (c.1307–1312).",
+      "images": [
+        "img-11"
+      ]
+    },
+    {
+      "page": 12,
+      "chapter": 1,
+      "beat": "world",
+      "year": "1310s",
+      "settingId": "niani",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "حكم مانسا موسى إمبراطورية غنية منظّمة، فكان له جيش كبير من الفرسان، وولاة في الأقاليم، وقضاة في المدن. وكتب الرحّالة أن المرء كان يستطيع أن يعبر مالي آمنًا. وكان موسى مسلمًا تقيًّا، وكانت أمنية واحدة تملأ قلبه: أن يؤدّي فريضة الحج إلى مكة، كملايين المؤمنين.",
+        "fr": "Mansa Moussa gouvernait un empire riche et bien organisé. Il avait une grande armée de cavaliers, des gouverneurs dans les provinces et des juges dans les villes. Des voyageurs écrivirent qu'on pouvait traverser le Mali en sécurité. Moussa était aussi un musulman pieux, et un souhait remplissait son cœur : faire le pèlerinage à La Mecque, comme des millions de croyants.",
+        "es": "Mansa Musa gobernaba un imperio rico y bien organizado. Tenía un gran ejército de jinetes, gobernadores en las provincias y jueces en las ciudades. Los viajeros escribieron que se podía cruzar Malí con seguridad. Musa era además un musulmán devoto, y un deseo llenaba su corazón: hacer la peregrinación a La Meca, como millones de creyentes.",
+        "en": "Mansa Musa ruled a rich and well-organised empire. He had a great army of horsemen, governors in the provinces and judges in the towns. Travellers wrote that people could cross Mali safely. Musa was also a devout Muslim, and one wish filled his heart: to make the pilgrimage to Mecca, like millions of believers."
+      },
+      "historicalNote": "Organisation and safety of Mali noted by al-Umari and later Ibn Battuta.",
+      "images": [
+        "img-12"
+      ]
+    },
+    {
+      "page": 13,
+      "chapter": 1,
+      "beat": "cliffhanger",
+      "year": "1323",
+      "settingId": "niani",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "لكن مكة كانت بعيدة جدًّا: أكثر من ستة آلاف كيلومتر، عبر أكبر صحراء حارّة على وجه الأرض، وستستغرق الرحلة أكثر من عام. ولم يرد مانسا موسى أن يسافر كحاجّ عادي، بل قرّر أن يأخذ معه مدينة كاملة. لكن كيف تعبر الصحراء الكبرى بمدينة؟",
+        "fr": "Mais La Mecque était très loin : à plus de six mille kilomètres, de l'autre côté du plus grand désert chaud de la Terre. Le voyage prendrait plus d'un an. Mansa Moussa ne voulait pas voyager comme un pèlerin ordinaire. Il décida d'emmener toute une ville avec lui. Mais comment traverser le Sahara avec une ville ?",
+        "es": "Pero La Meca estaba muy lejos: a más de seis mil kilómetros, al otro lado del mayor desierto cálido de la Tierra. El viaje duraría más de un año. Mansa Musa no quería viajar como un peregrino cualquiera. Decidió llevarse una ciudad entera. Pero ¿cómo se cruza el Sahara con una ciudad?",
+        "en": "But Mecca was very far away: more than six thousand kilometres, across the largest hot desert on Earth. The journey would take more than a year. Mansa Musa did not want to travel like an ordinary pilgrim. He decided to take a whole city with him. But how do you cross the Sahara with a city?"
+      },
+      "historicalNote": "Distance roughly 6,000+ km by caravan routes; the round trip took over a year.",
+      "images": [
+        "img-13"
+      ]
+    },
+    {
+      "page": 14,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1324",
+      "settingId": "niani",
+      "tag": "disputed",
+      "speaker": "narrator",
+      "text": {
+        "ar": "في عام 1324 صارت القافلة جاهزة. قال كتّاب ذلك العصر إنها ضمّت ستين ألف شخص: جنودًا وأطباء ومعلّمين وطبّاخين وتجّارًا وخدمًا يرتدون الحرير. ويرى المؤرخون أن هذه الأرقام ربما كانت مبالغًا فيها، لكن الجميع يتفقون على أمر واحد: لم يرَ أحد قافلة مثلها من قبل.",
+        "fr": "En 1324, la caravane est prête. Des auteurs de l'époque disent qu'elle comptait soixante mille personnes : des soldats, des médecins, des enseignants, des cuisiniers, des marchands et des serviteurs vêtus de soie. Les historiens pensent que ces chiffres sont peut-être exagérés. Mais tout le monde est d'accord sur une chose : personne n'avait jamais vu une telle caravane.",
+        "es": "En 1324, la caravana estaba lista. Los escritores de la época decían que tenía sesenta mil personas: soldados, médicos, maestros, cocineros, mercaderes y sirvientes vestidos de seda. Los historiadores creen que esas cifras quizá estén exageradas. Pero todos están de acuerdo en algo: nadie había visto jamás una caravana igual.",
+        "en": "In 1324, the caravan was ready. Writers of the time said it had sixty thousand people: soldiers, doctors, teachers, cooks, merchants and servants dressed in silk. Historians think those numbers may be exaggerated. But everyone agrees on one thing: nobody had ever seen a caravan like it."
+      },
+      "historicalNote": "Figures (60,000 people, 12,000 servants) from Arabic chroniclers; likely exaggerated.",
+      "images": [
+        "img-14"
+      ]
+    },
+    {
+      "page": 15,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1324",
+      "settingId": "savanna",
+      "tag": "disputed",
+      "speaker": "guide",
+      "text": {
+        "ar": "والذهب؟ تقول روايات المؤرخين إن ثمانين إلى مئة جمل حمل كل واحد منها نحو مئة كيلوغرام من تبر الذهب. أي أطنان من الذهب! فضلًا عن خدم يحملون عصيًّا من ذهب. بصراحة، لو كان عندي كل هذا الذهب، لاشتريت على الأقل جملًا مكيّف الهواء!",
+        "fr": "Et l'or ? D'après les chroniqueurs, quatre-vingts à cent chameaux portaient chacun environ cent kilos de poudre d'or. Ça fait des tonnes d'or ! Sans compter les serviteurs qui portaient des bâtons en or. Franchement, avec autant d'or, je me serais au moins acheté un chameau climatisé.",
+        "es": "¿Y el oro? Según los cronistas, entre ochenta y cien camellos llevaban cada uno unos cien kilos de polvo de oro. ¡Son toneladas de oro! Además de sirvientes que llevaban bastones de oro. Sinceramente, con tanto oro, yo me habría comprado por lo menos un camello con aire acondicionado.",
+        "en": "And the gold? According to the chroniclers, eighty to a hundred camels each carried around a hundred kilos of gold dust. That's tonnes of gold! Plus servants carrying golden staffs. Honestly, if I had that much gold, I would at least buy a camel with air conditioning."
+      },
+      "historicalNote": "Gold loads as reported by Arabic chroniclers (e.g. 80–100 camel loads); figures uncertain.",
+      "images": [
+        "img-15"
+      ]
+    },
+    {
+      "page": 16,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1324",
+      "settingId": "walata",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "سارت القافلة شمالًا إلى ولاتة، مدينة تجارية على حافة الصحراء. هناك كان المسافرون يستريحون، ويشترون الجمال، ويستأجرون أدلّاء الصحراء. وكان هؤلاء الأدلّاء يقرؤون الكثبان كأنها خريطة، ويشمّون الماء في الريح، ويهتدون بالنجوم. ومن دونهم كانت القافلة قد تضيع في الرمال.",
+        "fr": "La caravane monte vers le nord jusqu'à Oualata, une ville marchande au bord du désert. Là, les voyageurs se reposaient, achetaient des chameaux et engageaient des guides du désert. Ces guides savaient lire les dunes comme une carte, sentir l'eau dans le vent et trouver leur chemin grâce aux étoiles. Sans eux, une caravane pouvait disparaître dans le sable.",
+        "es": "La caravana viajó al norte hasta Walata, una ciudad comercial al borde del desierto. Allí los viajeros descansaban, compraban camellos y contrataban guías del desierto. Estos guías sabían leer las dunas como un mapa, oler el agua en el viento y orientarse por las estrellas. Sin ellos, una caravana podía desaparecer en la arena.",
+        "en": "The caravan travelled north to Walata, a trading town on the edge of the desert. There, travellers rested, bought camels and hired desert guides. These guides could read the dunes like a map, smell water in the wind and find their way by the stars. Without them, a caravan could vanish in the sand."
+      },
+      "historicalNote": "Route via Walata; role of desert guides (Ibn Battuta describes them in 1352).",
+      "images": [
+        "img-16"
+      ]
+    },
+    {
+      "page": 17,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1324",
+      "settingId": "sahara",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "ثم جاءت الصحراء الكبرى. في النهار تحرق الشمس، والرمل حارّ إلى حدّ أنه قد يطهو بيضة. وفي الليل يجعل البرد الجميع يرتجفون تحت أغطيتهم. فكانت القافلة تسير غالبًا عند الفجر وفي المساء لتتجنّب أشدّ الحرّ: صفّ طويل من الجمال يتقدّم ببطء فوق محيط من الكثبان.",
+        "fr": "Puis vient le Sahara. Le jour, le soleil brûle et le sable est assez chaud pour cuire un œuf. La nuit, le froid fait frissonner tout le monde sous les couvertures. La caravane voyageait souvent à l'aube et le soir pour éviter la pire chaleur : une longue file de chameaux avançant lentement sur un océan de dunes.",
+        "es": "Luego llegó el Sahara. De día, el sol quemaba y la arena estaba tan caliente que podía cocer un huevo. De noche, el frío hacía temblar a todos bajo sus mantas. La caravana solía viajar al amanecer y por la tarde para evitar el peor calor: una larga fila de camellos avanzando despacio por un océano de dunas.",
+        "en": "Then came the Sahara. By day, the sun burned and the sand was hot enough to cook an egg. By night, the cold made everyone shiver under their blankets. The caravan often travelled at dawn and in the evening to avoid the worst heat, a long line of camels moving slowly across an ocean of dunes."
+      },
+      "historicalNote": "Sahara crossing conditions; caravans travelled in the cool hours.",
+      "images": [
+        "img-17"
+      ]
+    },
+    {
+      "page": 18,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1324",
+      "settingId": "oasis",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "كان الماء أكبر الهموم. فكانت القافلة تنتقل من بئر إلى بئر ومن واحة إلى واحة، وتحمل الماء في قِرَب من جلد الماعز. وإليك معلومة طريفة: سنام الجمل لا يخزّن الماء، بل الدهن! وهذا الدهن يمنح الجمل الطاقة حين يقلّ الطعام. ذكيّ هذا الجمل، متذمّر قليلًا، لكنه ذكي.",
+        "fr": "L'eau était le plus gros souci. La caravane allait de puits en puits et d'oasis en oasis, en portant l'eau dans des outres en peau de chèvre. Et voici un fait amusant : la bosse du chameau ne contient pas d'eau, mais de la graisse ! Cette graisse lui donne de l'énergie quand la nourriture est rare. Malin, le chameau. Un peu grognon, mais malin.",
+        "es": "El agua era la mayor preocupación. La caravana iba de pozo en pozo y de oasis en oasis, llevando agua en odres de piel de cabra. Y aquí va un dato curioso: ¡la joroba del camello no guarda agua, sino grasa! Esa grasa le da energía cuando escasea la comida. Listo, el camello. Un poco gruñón, pero listo.",
+        "en": "Water was the biggest worry. The caravan went from well to well and from oasis to oasis, carrying water in goatskin bags. And here's a fun fact: a camel's hump doesn't store water, it stores fat! That fat gives the camel energy when food is rare. Clever animal, the camel. A bit grumpy, but clever."
+      },
+      "historicalNote": "Desert wells and oases; a camel's hump stores fat, not water.",
+      "images": [
+        "img-18"
+      ]
+    },
+    {
+      "page": 19,
+      "chapter": 2,
+      "beat": "obstacle-1",
+      "year": "1324",
+      "settingId": "tuat",
+      "tag": "legend",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وفي الطريق كان موسى يصلّي مع قومه ويقدّم الهدايا في كل مدينة. وتقول حكاية شهيرة إنه بنى مسجدًا جديدًا كل يوم جمعة من رحلته. ويشكّ المؤرخون في أن ذلك كان كل جمعة حقًّا، لكن الأسطورة تُظهر كيف تذكّره الناس: ملكًا يترك شيئًا جميلًا في كل مكان يمرّ به.",
+        "fr": "En chemin, Moussa priait avec les siens et offrait des cadeaux dans chaque ville. Une histoire célèbre dit qu'il construisit une nouvelle mosquée chaque vendredi de son voyage. Les historiens doutent que ce soit vraiment chaque vendredi. Mais la légende montre comment on se souvenait de lui : comme d'un roi qui laissait quelque chose derrière lui partout où il passait.",
+        "es": "Por el camino, Musa rezaba con su gente y hacía regalos en cada ciudad. Una historia famosa dice que construyó una mezquita nueva cada viernes de su viaje. Los historiadores dudan de que fuera realmente cada viernes. Pero la leyenda muestra cómo lo recordaba la gente: como un rey que dejaba algo atrás allá por donde pasaba.",
+        "en": "Along the way, Musa prayed with his people and gave gifts in every town. A famous story says that he built a new mosque every Friday of his journey. Historians doubt it was really every Friday. But the legend shows how people remembered him: as a king who left something behind wherever he went."
+      },
+      "historicalNote": "Legend of a mosque built every Friday; route through the Tuat oases.",
+      "images": [
+        "img-19"
+      ]
+    },
+    {
+      "page": 20,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1324",
+      "settingId": "cairo",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وبعد شهور طويلة بلغت القافلة مصر، وضربت خيامها قرب النيل، غير بعيد عن الأهرامات العظيمة. تخيّل وجوه المصريين! آلاف الخيام، وجمال في كل مكان، وملك قادم من بعيد يدفع خدمه ثمن كل شيء ذهبًا. وانتشر خبر الملك الذهبي في القاهرة في يوم واحد.",
+        "fr": "Après de longs mois, la caravane arrive en Égypte et installe son camp près du Nil, non loin des grandes pyramides. Imagine le visage des Égyptiens ! Des milliers de tentes, des chameaux partout, et un roi venu de loin dont les serviteurs payaient tout avec de l'or. La nouvelle du roi d'or fit le tour du Caire en une seule journée.",
+        "es": "Tras muchos meses, la caravana llegó a Egipto y acampó junto al Nilo, no lejos de las grandes pirámides. ¡Imagina la cara de los egipcios! Miles de tiendas, camellos por todas partes y un rey venido de lejos cuyos sirvientes lo pagaban todo con oro. La noticia del rey de oro recorrió El Cairo en un solo día.",
+        "en": "After many months, the caravan reached Egypt and set up camp near the Nile, not far from the great pyramids. Imagine the faces of the Egyptians! Thousands of tents, camels everywhere, and a king from far away whose servants paid for everything with gold. News of the golden king spread through Cairo in a single day."
+      },
+      "historicalNote": "Musa camped outside Cairo near the pyramids before entering the city (al-Umari).",
+      "images": [
+        "img-20"
+      ]
+    },
+    {
+      "page": 21,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1324",
+      "settingId": "cairo",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "ثم دُعي موسى للقاء سلطان مصر. وكانت العادة أن يركع الزائر ويقبّل الأرض أمام السلطان، فرفض موسى، وقال إنه لا يسجد إلا لله. حبس الجميع أنفاسهم لحظة، ثم ابتسم السلطان، ورحّب به صديقًا، وأجلسه في مكان الشرف إلى جانبه.",
+        "fr": "Puis Moussa est invité chez le sultan d'Égypte. La coutume voulait qu'on s'agenouille et qu'on embrasse le sol devant le sultan. Moussa refuse. Il dit qu'il ne se prosterne que devant Dieu. Un instant, tout le monde retient son souffle. Puis le sultan sourit, l'accueille comme un ami et le fait asseoir à une place d'honneur à côté de lui.",
+        "es": "Entonces Musa fue invitado a conocer al sultán de Egipto. La costumbre era arrodillarse y besar el suelo ante el sultán. Musa se negó. Dijo que solo se inclinaba ante Dios. Por un momento, todos contuvieron el aliento. Luego el sultán sonrió, lo recibió como a un amigo y le dio un asiento de honor a su lado.",
+        "en": "Then Musa was invited to meet the Sultan of Egypt. The custom was to kneel and kiss the ground before the sultan. Musa refused. He said he bowed only to God. For a moment, everyone held their breath. Then the sultan smiled, welcomed him as a friend and gave him a seat of honour beside him."
+      },
+      "historicalNote": "Meeting with Sultan al-Nasir Muhammad; refusal to kiss the ground (al-Umari).",
+      "images": [
+        "img-21"
+      ]
+    },
+    {
+      "page": 22,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1324",
+      "settingId": "cairo",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "كان موسى كريمًا مع الجميع في القاهرة، فأعطى الذهب للموظفين والعلماء والفقراء. واشترى أتباعه القماش والكتب والخيول والعطور، ودفعوا كل ثمن طلبه التجّار. ورفع بعض التجّار الأذكياء أسعارهم مرة بعد مرة، ولم يجادل أتباع موسى حتى. وكان الذهب يجري في الأسواق كالماء.",
+        "fr": "Au Caire, Moussa est généreux avec tout le monde. Il donne de l'or aux fonctionnaires, aux savants et aux pauvres. Ses gens achètent des tissus, des livres, des chevaux et des parfums, et paient le prix que demandent les marchands. Certains marchands rusés augmentent leurs prix encore et encore. Les gens de Moussa ne discutent même pas. L'or coule dans les marchés comme de l'eau.",
+        "es": "En El Cairo, Musa fue generoso con todos. Dio oro a funcionarios, sabios y pobres. Su gente compraba telas, libros, caballos y perfumes, y pagaba el precio que pidieran los mercaderes. Algunos mercaderes astutos subían los precios una y otra vez. La gente de Musa ni siquiera regateaba. El oro corría por los mercados como el agua.",
+        "en": "In Cairo, Musa was generous with everyone. He gave gold to officials, scholars and the poor. His people bought cloth, books, horses and perfumes, and paid whatever price the merchants asked. Some clever merchants raised their prices again and again. Musa's people did not even argue. Gold flowed through the markets like water."
+      },
+      "historicalNote": "Generosity and overspending in Cairo; merchants overcharged the Malians (al-Umari).",
+      "images": [
+        "img-22"
+      ]
+    },
+    {
+      "page": 23,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1324–1336",
+      "settingId": "cairo",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "ثم حدث أمر غريب: صار في القاهرة ذهب كثير إلى درجة أن قيمة الذهب نفسه انخفضت! وكتب مؤرخ زار المدينة بعد اثنتي عشرة سنة أن سعره لم يكن قد عاد كما كان. الأمر يشبه لعبة يحصل فيها الجميع فجأة على ألف قطعة نقدية، فتصبح القطع شيئًا عاديًّا. حتى الخير قد يكثر أكثر من اللازم!",
+        "fr": "Et puis il se passe quelque chose d'étrange. Il y a tellement d'or au Caire que l'or perd de sa valeur ! Un auteur qui visita la ville douze ans plus tard raconta que son prix ne s'était toujours pas remis. C'est un peu comme dans un jeu où tout le monde reçoit soudain mille pièces : les pièces deviennent banales. Trop de bonnes choses, ça existe !",
+        "es": "Y entonces pasó algo extraño. ¡Había tanto oro en El Cairo que el oro perdió valor! Un escritor que visitó la ciudad doce años después contó que su precio todavía no se había recuperado. Es como en un juego donde de repente todos reciben mil monedas: las monedas se vuelven corrientes. ¡Demasiado de algo bueno!",
+        "en": "And then something strange happened. There was so much gold in Cairo that gold became less valuable! A writer who visited twelve years later said its price still hadn't recovered. It's a bit like a game where everyone suddenly gets a thousand coins: coins become ordinary. Too much of a good thing!"
+      },
+      "historicalNote": "al-Umari reported the fall in gold's value in Cairo persisted about twelve years.",
+      "images": [
+        "img-23"
+      ]
+    },
+    {
+      "page": 24,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1324",
+      "settingId": "hijaz",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "ومن القاهرة انضمّ موسى إلى الحجّاج المتّجهين إلى مكة. وهناك لبس أقوى ملوك أفريقيا ثياب الإحرام البيضاء البسيطة نفسها التي يلبسها الجميع، الأغنياء والفقراء جنبًا إلى جنب. فلم يكن لأيام قليلة ملكًا، بل حاجًّا بين الحجّاج. كانت تلك هي الرحلة التي حلم بها سنوات طويلة.",
+        "fr": "Du Caire, Moussa rejoint les pèlerins en route vers La Mecque. Là-bas, le roi le plus puissant d'Afrique porte les mêmes simples vêtements blancs que tout le monde, riches et pauvres côte à côte. Pendant quelques jours, il n'est plus un roi, seulement un pèlerin parmi tant d'autres. C'était le voyage dont il rêvait depuis des années.",
+        "es": "Desde El Cairo, Musa se unió a los peregrinos que viajaban a La Meca. Allí, el rey más poderoso de África vistió la misma ropa blanca y sencilla que todos los demás, ricos y pobres uno al lado del otro. Durante unos días no fue un rey, solo un peregrino entre muchos. Era el viaje con el que había soñado durante años.",
+        "en": "From Cairo, Musa joined the pilgrims travelling to Mecca. There, the most powerful king in Africa wore the same simple white clothes as everyone else, rich and poor side by side. For a few days he was not a king, only a pilgrim among many. It was the journey he had dreamed of for years."
+      },
+      "historicalNote": "Pilgrimage of 1324–1325 (Britannica).",
+      "images": [
+        "img-24"
+      ]
+    },
+    {
+      "page": 25,
+      "chapter": 2,
+      "beat": "obstacle-2",
+      "year": "1324",
+      "settingId": "hijaz",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "لم يكتفِ موسى في مكة بالعبادة، بل بحث عن أهل العلم: معلّمين وقضاة وعلماء يعرفون الفقه والنجوم والطب. ودعاهم إلى العودة معه إلى مالي، وعرض أن يتكفّل بكل شيء. فوافق بعضهم، وكان بينهم شاعر من غرناطة في الأندلس، يحب المباني بقدر ما يحب الكلمات.",
+        "fr": "À La Mecque, Moussa ne fait pas que prier. Il cherche des gens savants : des enseignants, des juges et des érudits qui connaissent le droit, les étoiles et la médecine. Il les invite à rentrer avec lui au Mali et propose de tout payer. Certains acceptent. Parmi eux, un poète de Grenade, en al-Andalus, qui aimait les bâtiments autant que les mots.",
+        "es": "En La Meca, Musa no solo rezó. Buscó a personas sabias: maestros, jueces y eruditos que conocían la ley, las estrellas y la medicina. Los invitó a volver con él a Malí y se ofreció a pagarlo todo. Algunos dijeron que sí. Entre ellos había un poeta de Granada, en al-Ándalus, que amaba los edificios tanto como las palabras.",
+        "en": "In Mecca, Musa did not only pray. He looked for learned people: teachers, judges and scholars who knew the law, the stars and medicine. He invited them to come back with him to Mali and offered to pay for everything. Some said yes. Among them was a poet from Granada, in al-Andalus, who loved buildings as much as words."
+      },
+      "historicalNote": "Musa recruited scholars during the pilgrimage; he met al-Sahili of Granada there (Britannica).",
+      "images": [
+        "img-25"
+      ]
+    },
+    {
+      "page": 26,
+      "chapter": 2,
+      "beat": "darkest",
+      "year": "1325",
+      "settingId": "sahara",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "كانت رحلة العودة شاقّة. ففي الصحراء مات كثير من المسافرين والجمال من الحرّ والعطش. وصدّق أو لا تصدّق: نفد المال من أغنى ملوك العالم! فاضطرّ موسى في القاهرة إلى أن يستدين الذهب من التجّار بفائدة باهظة، فقط ليُتمّ رحلته. فهل كانت مغامرته الكبرى خطأً؟",
+        "fr": "Le voyage du retour fut difficile. Dans le désert, beaucoup de voyageurs et de chameaux moururent de chaleur et de soif. Et, crois-le ou non, le roi le plus riche du monde n'avait plus d'argent ! Au Caire, Moussa dut emprunter de l'or à des marchands, à un prix très élevé, rien que pour finir le voyage. Sa grande aventure avait-elle été une erreur ?",
+        "es": "El viaje de vuelta fue duro. En el desierto, muchos viajeros y camellos murieron de calor y de sed. Y aunque no lo creas, ¡el rey más rico del mundo se quedó sin dinero! En El Cairo, Musa tuvo que pedir oro prestado a los mercaderes, a un precio muy alto, solo para terminar el viaje. ¿Había sido un error su gran aventura?",
+        "en": "The journey home was hard. In the desert, many travellers and camels died of heat and thirst. And believe it or not, the richest king in the world ran out of money! In Cairo, Musa had to borrow gold from merchants, at a very high price, just to finish the journey. Had his great adventure been a mistake?"
+      },
+      "historicalNote": "Losses on the return; Musa borrowed from Cairo merchants (al-Umari; Ibn Khaldun).",
+      "images": [
+        "img-26"
+      ]
+    },
+    {
+      "page": 27,
+      "chapter": 2,
+      "beat": "cliffhanger",
+      "year": "1325",
+      "settingId": "sahara",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "لكن موسى لم يكن عائدًا خالي الوفاض. فبين رفاق رحلته أصحاب جدد اختارهم بعناية كبيرة في القاهرة ومكة. كانت أمتعتهم ثقيلة، لكنها لم تكن ذهبًا. وكان موسى يقول إنهم يحملون شيئًا سيجعل مالي أغنى من كل ذهب العالم. فما الذي يمكن أن يكون أثمن من الذهب؟",
+        "fr": "Mais Moussa ne rentrait pas les mains vides. Parmi ses voyageurs, il y avait de nouveaux compagnons, choisis avec grand soin au Caire et à La Mecque. Leurs sacs étaient lourds, mais pas d'or. Moussa disait qu'ils portaient quelque chose qui rendrait le Mali plus riche que tout l'or du monde. Qu'est-ce qui pouvait valoir plus que l'or ?",
+        "es": "Pero Musa no volvía con las manos vacías. Entre sus viajeros había nuevos compañeros, elegidos con mucho cuidado en El Cairo y en La Meca. Sus bolsas pesaban, pero no de oro. Musa decía que llevaban algo que haría a Malí más rico que todo el oro del mundo. ¿Qué podía valer más que el oro?",
+        "en": "But Musa was not coming home empty-handed. Among his travellers were new companions, chosen with great care in Cairo and Mecca. Their bags were heavy, but not with gold. Musa said they carried something that would make Mali richer than all the gold in the world. What could be worth more than gold?"
+      },
+      "historicalNote": "Musa returned with scholars and the architect al-Sahili (Britannica).",
+      "images": [
+        "img-27"
+      ]
+    },
+    {
+      "page": 28,
+      "chapter": 3,
+      "beat": "turning-point",
+      "year": "1325",
+      "settingId": "timbuktu",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "والجواب: الكتب والعلم! فقد عاد موسى بعلماء ومعلّمين وكتب كثيرة بالعربية، ومعهم شاعر ومهندس معماري أندلسي اسمه أبو إسحاق الساحلي. فقد كان موسى يؤمن بأن العلم هو الكنز الحقيقي: الذهب يُنفق، أما العلم فيزداد كلما شاركته الآخرين.",
+        "fr": "La réponse : des livres et du savoir ! Moussa ramène des savants, des enseignants et une foule de livres en arabe. Avec eux voyage un poète et architecte d'Andalousie nommé Abou Ishaq al-Sahili. Moussa pensait que le savoir était le vrai trésor : l'or se dépense, mais le savoir grandit quand on le partage.",
+        "es": "La respuesta: ¡libros y conocimiento! Musa trajo sabios, maestros y montones de libros en árabe. Con ellos viajaba un poeta y arquitecto de al-Ándalus llamado Abu Ishaq al-Sahili. Musa creía que el saber era el verdadero tesoro: el oro se gasta, pero el conocimiento crece cuando se comparte.",
+        "en": "The answer: books and knowledge! Musa brought back scholars, teachers and a crowd of books in Arabic. With them came a poet and architect from Andalusia named Abu Ishaq al-Sahili. Musa believed that learning was the real treasure: gold can be spent, but knowledge grows when you share it."
+      },
+      "historicalNote": "Scholars and books brought back; Abu Ishaq al-Sahili of Granada (Britannica).",
+      "images": [
+        "img-28"
+      ]
+    },
+    {
+      "page": 29,
+      "chapter": 3,
+      "beat": "turning-point",
+      "year": "1325",
+      "settingId": "gao",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وفي غياب موسى كان قادته قد ضمّوا إلى الإمبراطورية مدينة غاو التجارية الغنية على نهر النيجر. وفي طريق عودته زار موسى غاو ومدينة تمبكتو القريبة منها. وكانت كلتاهما ملتقى: فيهما يلتقي ملح الصحراء بالذهب والحبوب وقوارب النهر.",
+        "fr": "Pendant l'absence de Moussa, ses généraux avaient fait entrer dans l'empire la riche ville marchande de Gao, sur le fleuve Niger. Sur le chemin du retour, Moussa visite Gao et la ville voisine de Tombouctou. Toutes deux étaient des carrefours : ici, le sel du désert rencontrait l'or, les céréales et les bateaux du fleuve.",
+        "es": "Mientras Musa estaba fuera, sus generales habían incorporado al imperio la rica ciudad comercial de Gao, a orillas del río Níger. De regreso, Musa visitó Gao y la cercana ciudad de Tombuctú. Ambas eran puntos de encuentro: allí la sal del desierto se juntaba con el oro, el grano y los barcos del río.",
+        "en": "While Musa was away, his generals had brought the rich trading city of Gao, on the Niger River, into the empire. On his way home, Musa visited Gao and the nearby city of Timbuktu. Both were meeting points: here, salt from the desert met gold, grain and boats from the river."
+      },
+      "historicalNote": "Gao brought into Mali during Musa's reign; he visited Gao and Timbuktu on the return (Britannica).",
+      "images": [
+        "img-29"
+      ]
+    },
+    {
+      "page": 30,
+      "chapter": 3,
+      "beat": "turning-point",
+      "year": "1325",
+      "settingId": "timbuktu",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "كانت تمبكتو تقع حيث تلتقي الصحراء بالنهر، تصلها القوافل من الشمال والقوارب من الجنوب. واليوم يذكر بعض الناس اسم تمبكتو على سبيل المزاح للحديث عن آخر الدنيا، عن مكان يستحيل الوصول إليه. لكنها في زمن موسى كانت العكس تمامًا: كانت مركز العالم للتجّار والمسافرين!",
+        "fr": "Tombouctou se trouvait juste là où le désert rencontre le fleuve. Les caravanes arrivaient du nord, les bateaux du sud. Aujourd'hui, certains disent « Tombouctou » pour parler du bout du monde, d'un endroit impossible à atteindre. Mais à l'époque de Moussa, c'était tout le contraire : c'était le centre du monde pour les marchands et les voyageurs !",
+        "es": "Tombuctú estaba justo donde el desierto se encuentra con el río. Las caravanas llegaban del norte y los barcos del sur. Hoy algunos dicen «Tombuctú» en broma para hablar del fin del mundo, un lugar imposible de alcanzar. Pero en tiempos de Musa era todo lo contrario: ¡era el centro del mundo para mercaderes y viajeros!",
+        "en": "Timbuktu sat right where the desert meets the river. Caravans arrived from the north, boats from the south. Today some people say Timbuktu as a joke for the end of the world, a place impossible to reach. But in Musa's time, it was the opposite: it was the centre of the world for traders and travellers!"
+      },
+      "historicalNote": "Timbuktu at the junction of Saharan routes and the Niger (UNESCO).",
+      "images": [
+        "img-30"
+      ]
+    },
+    {
+      "page": 31,
+      "chapter": 3,
+      "beat": "outcome",
+      "year": "1327",
+      "settingId": "timbuktu",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وفي تمبكتو صمّم الساحلي لموسى مسجدًا كبيرًا: مسجد جينغاريبر، الذي اكتمل نحو عام 1327. بُني من الطين والقش والخشب، والعوارض الخشبية البارزة من جدرانه ليست زينة، بل هي سلالم للعمّال الذين يرمّمون الجدران الطينية بعد موسم الأمطار. وما زال المسجد قائمًا حتى اليوم!",
+        "fr": "À Tombouctou, al-Sahili dessine pour Moussa une grande mosquée : la mosquée Djingareyber, terminée vers 1327. Elle est construite en terre, en paille et en bois. Les poutres de bois qui sortent de ses murs ne sont pas une décoration : ce sont des échelles pour les ouvriers qui réparent les murs de terre après la saison des pluies. Et elle existe encore aujourd'hui !",
+        "es": "En Tombuctú, al-Sahili diseñó para Musa una gran mezquita: la mezquita de Djinguereber, terminada hacia 1327. Está hecha de tierra, paja y madera. Las vigas de madera que salen de sus muros no son adorno: son escaleras para los trabajadores que reparan los muros de barro después de la estación de lluvias. ¡Y todavía sigue en pie!",
+        "en": "In Timbuktu, al-Sahili designed a great mosque for Musa: the Djinguereber mosque, finished around 1327. It was built of earth, straw and wood. The wooden beams sticking out of its walls are not decoration: they are a ladder for the workers who repair the mud walls after the rainy season. And it still stands today!"
+      },
+      "historicalNote": "Djinguereber mosque, c.1327, attributed to al-Sahili; UNESCO World Heritage site.",
+      "images": [
+        "img-31"
+      ]
+    },
+    {
+      "page": 32,
+      "chapter": 3,
+      "beat": "outcome",
+      "year": "today",
+      "settingId": "timbuktu",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "تحتاج المباني الطينية إلى العناية. ففي كل عام، بعد انقضاء الأمطار، يجتمع أهل تمبكتو ليكسوا جدران مساجدهم القديمة بطين جديد. يحمل الصغار والكبار السلال، ويخلطون التراب بالماء، ويتسلّقون العوارض الخشبية. إنه عمل شاقّ، لكنه أيضًا احتفال يُبقي التاريخ قائمًا.",
+        "fr": "Les bâtiments de terre ont besoin de soin. Chaque année, après les pluies, les habitants de Tombouctou se rassemblent pour remettre de la boue fraîche sur les murs de leurs vieilles mosquées. Jeunes et vieux portent des paniers, mélangent la terre et l'eau et grimpent sur les poutres. C'est un travail dur, mais aussi une fête qui garde l'histoire debout.",
+        "es": "Los edificios de tierra necesitan cuidados. Cada año, cuando pasan las lluvias, la gente de Tombuctú se reúne para poner barro fresco en los muros de sus viejas mezquitas. Jóvenes y mayores cargan cestas, mezclan tierra y agua y trepan por las vigas de madera. Es un trabajo duro, pero también una fiesta que mantiene viva la historia.",
+        "en": "Earth buildings need care. Every year, when the rains have passed, the people of Timbuktu come together to put fresh mud on the walls of their old mosques. Young and old carry baskets, mix earth and water, and climb the wooden beams. It is hard work, but also a celebration that keeps history standing."
+      },
+      "historicalNote": "Annual community re-plastering of Timbuktu's earthen mosques (UNESCO).",
+      "images": [
+        "img-32"
+      ]
+    },
+    {
+      "page": 33,
+      "chapter": 3,
+      "beat": "outcome",
+      "year": "1300s–1500s",
+      "settingId": "timbuktu",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وفي السنوات التي تلت موسى صارت تمبكتو مدينة العلماء، يقصدها الطلاب من بعيد ليدرسوا القرآن والفقه والرياضيات والفلك والطب. وكانت الكتب عزيزة إلى حدّ أن الناس كانوا ينسخونها باليد ويبيعونها في الأسواق. حتى قيل إن الكتب في تمبكتو كانت أربح من أي بضاعة أخرى!",
+        "fr": "Dans les années qui suivirent Moussa, Tombouctou devint une ville de savants. Des étudiants venaient de loin pour étudier le Coran, le droit, les mathématiques, l'astronomie et la médecine. Les livres étaient si précieux qu'on les recopiait à la main et qu'on les vendait sur les marchés. On disait qu'à Tombouctou, les livres rapportaient plus que toute autre marchandise !",
+        "es": "En los años posteriores a Musa, Tombuctú se convirtió en una ciudad de sabios. Llegaban estudiantes de lejos para estudiar el Corán, derecho, matemáticas, astronomía y medicina. Los libros se valoraban tanto que se copiaban a mano y se vendían en los mercados. ¡Se decía que en Tombuctú los libros daban más beneficios que cualquier otra mercancía!",
+        "en": "In the years after Musa, Timbuktu became a city of scholars. Students came from far away to study the Quran, law, mathematics, astronomy and medicine. Books were so valued that people copied them by hand and sold them in the markets. Some said that in Timbuktu, books made more profit than any other goods!"
+      },
+      "historicalNote": "Timbuktu as a centre of learning (15th–16th c.); Leo Africanus on the book trade (c.1510).",
+      "images": [
+        "img-33"
+      ]
+    },
+    {
+      "page": 34,
+      "chapter": 3,
+      "beat": "what-next",
+      "year": "today",
+      "settingId": "library",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "وإليك أجمل ما في الأمر: كثير من تلك الكتب ما زال موجودًا! فقد حفظت عائلات في تمبكتو مئات الآلاف من المخطوطات القديمة، بعضها منذ قرون، في صناديق وخزائن خشبية. وهي تتحدّث عن النجوم والطب والشعر والتاريخ. تخيّل أن تجد في العليّة واجبات العلوم التي كتبها أجداد أجدادك!",
+        "fr": "Et voici le meilleur : beaucoup de ces livres existent encore ! Des familles de Tombouctou ont gardé des centaines de milliers de manuscrits anciens, certains depuis des siècles, dans des coffres et des malles en bois. Ils parlent d'étoiles, de médecine, de poésie et d'histoire. Imagine trouver au grenier les devoirs de sciences de tes arrière-arrière-arrière-grands-parents !",
+        "es": "Y aquí viene lo mejor: ¡muchos de esos libros todavía existen! Las familias de Tombuctú han guardado cientos de miles de manuscritos antiguos, algunos durante siglos, en cofres y baúles de madera. Hablan de estrellas, medicina, poesía e historia. ¡Imagina encontrar en el desván los deberes de ciencias de tus tatarabuelos!",
+        "en": "And here's the best part: many of those books still exist! Families in Timbuktu have kept hundreds of thousands of old manuscripts, some for centuries, in wooden chests and trunks. They talk about stars, medicine, poetry and history. Imagine finding your great-great-great-grandparents' science homework in the attic!"
+      },
+      "historicalNote": "Hundreds of thousands of manuscripts held by Timbuktu families and libraries.",
+      "images": [
+        "img-34"
+      ]
+    },
+    {
+      "page": 35,
+      "chapter": 3,
+      "beat": "what-next",
+      "year": "1375",
+      "settingId": "europe",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "ووصلت شهرة موسى إلى أوروبا أيضًا. ففي عام 1375 رسم صانعو خرائط في جزيرة مايوركا خريطة رائعة للعالم تُعرف بالأطلس الكتالوني. وفي وسط أفريقيا رسموا ملكًا جالسًا على عرش، يلبس تاجًا ويمسك قطعة ذهب كبيرة. ذلك الملك كان مانسا موسى. وصارت أوروبا تعرف من أين يأتي الذهب.",
+        "fr": "La renommée de Moussa atteignit aussi l'Europe. En 1375, des cartographes de l'île de Majorque dessinèrent une magnifique carte du monde, l'Atlas catalan. Au milieu de l'Afrique, ils peignirent un roi sur un trône, portant une couronne et tenant une grosse pépite d'or. Ce roi, c'était Mansa Moussa. L'Europe savait désormais d'où venait l'or.",
+        "es": "La fama de Musa llegó también a Europa. En 1375, unos cartógrafos de la isla de Mallorca dibujaron un precioso mapa del mundo, el Atlas catalán. En medio de África pintaron a un rey en un trono, con corona y sosteniendo una gran pepita de oro. Ese rey era Mansa Musa. Europa ya sabía de dónde venía el oro.",
+        "en": "Musa's fame reached Europe too. In 1375, mapmakers on the island of Majorca drew a beautiful world map, the Catalan Atlas. In the middle of Africa, they painted a king on a throne, wearing a crown and holding a large golden nugget. That king was Mansa Musa. Europe now knew where the gold came from."
+      },
+      "historicalNote": "Catalan Atlas (1375) by Abraham Cresques depicts Mansa Musa (Bibliothèque nationale de France).",
+      "images": [
+        "img-35",
+        "map-35"
+      ]
+    },
+    {
+      "page": 36,
+      "chapter": 3,
+      "beat": "what-next",
+      "year": "about 1337",
+      "settingId": "niani",
+      "tag": "disputed",
+      "speaker": "narrator",
+      "text": {
+        "ar": "توفي مانسا موسى نحو عام 1337، وإن كان المؤرخون غير متأكدين من السنة بالضبط. وبعده بقيت إمبراطورية مالي سنوات طويلة، لكنها أخذت تصغر شيئًا فشيئًا، بينما كانت قوة جديدة تشتدّ، هي مملكة سنغاي في غاو. ومع ذلك ظلّت المدن والمساجد وحبّ العلم الذي زرعه موسى تنمو وتزدهر.",
+        "fr": "Mansa Moussa meurt vers 1337, même si les historiens ne sont pas sûrs de l'année exacte. Après lui, l'empire du Mali dure encore longtemps, mais rétrécit lentement, tandis qu'une nouvelle puissance, les Songhaï de Gao, devient plus forte. Pourtant, les villes, les mosquées et l'amour du savoir que Moussa avait semés continuent de grandir.",
+        "es": "Mansa Musa murió hacia 1337, aunque los historiadores no están seguros del año exacto. Después de él, el imperio de Malí duró muchos años, pero fue haciéndose más pequeño poco a poco, mientras crecía un nuevo poder, los songhai de Gao. Aun así, las ciudades, las mezquitas y el amor por el saber que Musa había sembrado siguieron creciendo.",
+        "en": "Mansa Musa died around 1337, though historians are not sure of the exact year. After him, the empire of Mali lasted for many years, but slowly grew smaller, while a new power, the Songhay of Gao, grew stronger. Yet the cities, the mosques and the love of learning that Musa had planted kept growing."
+      },
+      "historicalNote": "Death c.1337 (some sources c.1332); later rise of Songhay (Britannica).",
+      "images": [
+        "img-36"
+      ]
+    },
+    {
+      "page": 37,
+      "chapter": 3,
+      "beat": "what-next",
+      "year": "today",
+      "settingId": "savanna",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "هل كان مانسا موسى أغنى إنسان عاش على الإطلاق؟ تقول ذلك بعض المقالات الحديثة، والحقيقة أنه لا أحد يستطيع قياس ذلك فعلًا: فثروته كانت مناجم ذهب وتجارة وإمبراطورية كاملة، لا أموالًا في مصرف. لكن ما نعرفه هو أنه اختار أن ينفقها على الإيمان والكرم والعلم. وهذا ليس قليلًا أبدًا!",
+        "fr": "Mansa Moussa fut-il la personne la plus riche de tous les temps ? Certains articles modernes le disent. En vérité, personne ne peut vraiment le mesurer : sa richesse, c'étaient des mines d'or, du commerce et tout un empire, pas de l'argent à la banque. Ce que l'on sait, c'est qu'il a choisi de la dépenser pour la foi, la générosité et le savoir. Pas mal du tout !",
+        "es": "¿Fue Mansa Musa la persona más rica de la historia? Algunos artículos modernos lo dicen. La verdad es que nadie puede medirlo de verdad: su riqueza eran minas de oro, comercio y todo un imperio, no dinero en un banco. Lo que sí sabemos es que eligió gastarla en fe, generosidad y saber. ¡Nada mal!",
+        "en": "Was Mansa Musa the richest person who ever lived? Some modern articles say so. The truth is that nobody can really measure it: his wealth was gold mines, trade and an entire empire, not money in a bank. What we do know is that he chose to spend it on faith, generosity and learning. Not bad at all!"
+      },
+      "historicalNote": "Modern \"richest person ever\" claims are not measurable; framed as such.",
+      "images": [
+        "img-37"
+      ]
+    },
+    {
+      "page": 38,
+      "chapter": 3,
+      "beat": "today",
+      "year": "today",
+      "settingId": "timbuktu",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "واليوم تُحمى مساجد تمبكتو القديمة بوصفها من مواقع التراث العالمي، كنوزًا للبشرية جمعاء. وما زال مسجد جينغاريبر الكبير، الذي بُني لموسى، يرتفع فوق الشوارع الرملية. وحين يرمّم أهل تمبكتو جدرانه، فإنهم يلمسون حكاية عمرها نحو سبعمئة عام.",
+        "fr": "Aujourd'hui, les vieilles mosquées de Tombouctou sont protégées comme patrimoine mondial, des trésors pour toute l'humanité. La grande mosquée Djingareyber, celle construite pour Moussa, domine encore les rues de sable. Quand les habitants de Tombouctou réparent ses murs, ils touchent une histoire vieille de presque sept cents ans.",
+        "es": "Hoy, las antiguas mezquitas de Tombuctú están protegidas como Patrimonio de la Humanidad, tesoros para todos. La gran mezquita de Djinguereber, la construida para Musa, todavía se alza sobre las calles de arena. Cuando la gente de Tombuctú repara sus muros, está tocando una historia de casi setecientos años.",
+        "en": "Today, the old mosques of Timbuktu are protected as a World Heritage site, treasures for all of humanity. The great Djinguereber mosque, the one built for Musa, still rises above the sandy streets. When the people of Timbuktu repair its walls, they are touching a story almost seven hundred years old."
+      },
+      "historicalNote": "Timbuktu inscribed on the UNESCO World Heritage List in 1988.",
+      "images": [
+        "img-38"
+      ]
+    },
+    {
+      "page": 39,
+      "chapter": 3,
+      "beat": "today",
+      "year": "today",
+      "settingId": "savanna",
+      "tag": "fact",
+      "speaker": "narrator",
+      "text": {
+        "ar": "وما زال الغريو يغنّون. ففي أنحاء غرب أفريقيا تحمل أنغام الكورا حكايات سونديانا وملوك مالي والقوافل والذهب. ويتعلّم الأطفال أن أفريقيا عرفت إمبراطوريات عظيمة، ومدنًا للكتب، ورحّالة جابوا العالم. فالتاريخ لا يُكتب فقط، بل يُغنّى أحيانًا.",
+        "fr": "Et les griots chantent toujours. Dans toute l'Afrique de l'Ouest, la musique de la kora porte les histoires de Soundiata, des rois du Mali, des caravanes et de l'or. Les enfants apprennent que l'Afrique a eu de grands empires, des villes de livres et des voyageurs qui ont traversé le monde. L'histoire ne s'écrit pas seulement ; parfois, elle se chante.",
+        "es": "Y los griots siguen cantando. En toda África occidental, la música de la kora lleva las historias de Sundiata, de los reyes de Malí, de las caravanas y del oro. Los niños aprenden que África tuvo grandes imperios, ciudades de libros y viajeros que cruzaron el mundo. La historia no solo se escribe; a veces, se canta.",
+        "en": "And the griots still sing. Across West Africa, the music of the kora carries the stories of Sundiata, of the kings of Mali, of caravans and gold. Children learn that Africa had great empires, cities of books and travellers who crossed the world. History is not only written; sometimes, it is sung."
+      },
+      "historicalNote": "Living griot tradition in West Africa (UNESCO intangible heritage).",
+      "images": [
+        "img-39"
+      ]
+    },
+    {
+      "page": 40,
+      "chapter": 3,
+      "beat": "closing-echo",
+      "year": "1324 / today",
+      "settingId": "cairo",
+      "tag": "fact",
+      "speaker": "guide",
+      "text": {
+        "ar": "هل تتذكّر القافلة الذهبية وهي تصل إلى القاهرة؟ لقد أُنفق الذهب منذ زمن بعيد، لكن الكتب والمساجد وحبّ العلم التي عاد بها موسى ما زالت هنا، بعد نحو سبعمئة عام. لعلّ ذلك كان كنزه الحقيقي. شكرًا لأنك سافرت معي أيها المستكشف. إلى اللقاء في مغامرة جديدة!",
+        "fr": "Tu te souviens de la caravane d'or arrivant au Caire ? L'or a été dépensé depuis longtemps. Mais les livres, les mosquées et l'amour du savoir que Moussa a rapportés sont toujours là, presque sept cents ans plus tard. C'était peut-être ça, son vrai trésor. Merci d'avoir voyagé avec moi, explorateur. À bientôt pour une nouvelle aventure !",
+        "es": "¿Recuerdas la caravana de oro llegando a El Cairo? El oro se gastó hace mucho tiempo. Pero los libros, las mezquitas y el amor por el saber que Musa trajo siguen aquí, casi setecientos años después. Quizá ese era su verdadero tesoro. Gracias por viajar conmigo, explorador. ¡Nos vemos en la próxima aventura!",
+        "en": "Remember the golden caravan arriving in Cairo? The gold was spent long ago. But the books, the mosques and the love of learning Musa brought home are still here, almost seven hundred years later. Maybe that was his real treasure. Thanks for travelling with me, explorer. See you on the next adventure!"
+      },
+      "historicalNote": "Closing echo of the 1324 arrival in Cairo.",
+      "images": [
+        "img-40"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "img-01",
+      "page": 1,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.9,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A huge desert caravan arriving at the gates of medieval Cairo at golden hour: long lines of camels carrying glowing sacks, people in white and indigo robes, minarets and domes of Cairo behind, crowds on the walls watching in amazement.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-02",
+      "page": 2,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 23.1,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A sweeping view of the Niger river winding through golden savanna, wooden pirogue boats on the water, a Sahelian town of red mud-brick buildings with wooden beams on the bank, baobab trees, warm afternoon light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-03",
+      "page": 3,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 21.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A young boy in a simple ochre tunic rising to his feet while leaning on a long bent iron bar, villagers around him gasping in surprise, a big baobab tree and round thatched houses behind, dramatic warm light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-04",
+      "page": 4,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 18.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (close shot): Evening by a fire in a village courtyard: an old griot musician in an indigo robe playing a kora (a large round gourd harp with a long neck and many strings), children sitting around him listening, sparks rising into the starry sky.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-05",
+      "page": 5,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 11,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): Gold miners by a shallow river in green hills: people washing sand in round wooden calabash bowls, small round pits in the ground, glints of gold in the bowls, palm trees, morning light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "detail-05",
+      "page": 5,
+      "order": 2,
+      "type": "detail",
+      "shot": "detail",
+      "durationSec": 11,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (detail shot): Close-up still life: a small pile of glittering gold dust and nuggets on a leather pouch next to a large rough slab of white rock salt, on a woven mat, warm side light. No writing or markings.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-06",
+      "page": 6,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 22.7,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A camel caravan crossing golden dunes, each camel carrying two big white slabs of rock salt tied on its sides, drivers in indigo robes and veils walking beside them, long shadows at sunset.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-07",
+      "page": 7,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A busy Sahelian market in a mud-brick town: traders with salt slabs, cloth and copper, a young prince (young MANSA MUSA in his teens, simple white robe with a thin gold border, no turban band yet) watching a caravan of camels arrive, curious and thoughtful.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-08",
+      "page": 8,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A wide Atlantic beach in West Africa at dawn: many long wooden boats with simple sails being loaded with water jars and baskets, ABU BAKR standing on a dune looking out to the endless ocean, gulls, mist on the water.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-09",
+      "page": 9,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20.4,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A single weathered wooden boat with a torn sail returning to the beach, tired sailors stepping onto the sand, the captain gesturing toward the sea as he speaks to ABU BAKR, worried villagers around them, cloudy sky.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-10",
+      "page": 10,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): From a high dune at sunset, MANSA MUSA as a young regent in his white and gold robe watching a great fleet of small boats with pale sails disappearing toward the horizon on a vast orange ocean.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-11",
+      "page": 11,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A royal court under a huge open-sided pavilion: MANSA MUSA seated on a carved wooden throne with his golden staff, courtiers and griots around him, a royal parasol shading him, horsemen at the edges, celebratory warm light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-12",
+      "page": 12,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A peaceful Sahelian royal town at dusk: a mounted guard of horsemen with colourful saddle cloths riding past mud-brick walls, families walking safely on the road, MANSA MUSA watching from a terrace, a crescent moon rising.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-13",
+      "page": 13,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 21.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (close shot): Night in the royal pavilion lit by oil lamps: MANSA MUSA leaning over a large painted map on a cloth showing the savanna, a vast sea of dunes and far-off mountains (no writing), advisers around him looking worried and excited.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-14",
+      "page": 14,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 18.1,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): The departure of an enormous caravan from a mud-brick royal town: endless lines of camels, horses and people in white, indigo and gold robes stretching to the horizon, MANSA MUSA on a horse at the front, crowds waving, dust glowing in the morning sun.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-15",
+      "page": 15,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 18.1,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A line of camels close up, each carrying leather sacks with gold dust glittering through the seams, servants in silk robes walking beside them holding slim golden staffs, a funny moment where one camel looks back at its heavy load, bright sun.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-16",
+      "page": 16,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): The desert-edge town of Walata: decorated mud-brick houses with painted doorways, camels resting, a desert guide in an indigo veil kneeling to read the sand and pointing north, the caravan camping outside the town.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-17",
+      "page": 17,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): Dawn in the deep Sahara: a very long line of camels and people climbing a huge curved dune, pink and gold sky, cold blue shadows in the valleys, footprints trailing behind, vast emptiness.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-18",
+      "page": 18,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 21.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A palm-fringed desert oasis with a stone well: caravan members filling goatskin water bags, camels drinking from a trough, one camel making a grumpy face, palm trees and a small mud-brick village.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-19",
+      "page": 19,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A small new mud-brick mosque with a simple tower and wooden beams being finished in a desert oasis town, builders smoothing the walls, MANSA MUSA giving gifts of cloth to townspeople, palm trees, soft late-afternoon light. No people shown praying in close-up.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-20",
+      "page": 20,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A vast camp of tents by the Nile at sunset with the great pyramids of Giza on the horizon, camels resting, Egyptian onlookers in Mamluk-era clothes peering curiously at the camp, palm trees, feluccas on the river.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-21",
+      "page": 21,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 21.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A grand Mamluk palace hall with striped stone arches and hanging lamps: MANSA MUSA standing tall and calm before THE SULTAN OF CAIRO on a raised seat, courtiers holding their breath, the sultan beginning to smile and gesture to a cushion beside him.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-22",
+      "page": 22,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20.4,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A busy Cairo bazaar with colourful awnings: Malian travellers in white and indigo buying bolts of cloth, books and perfume bottles, a merchant grinning as gold dust is poured into his scale, other merchants peeking enviously, lanterns overhead.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-23",
+      "page": 23,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 20,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (close shot): A money changer's table in old Cairo: a set of brass scales overflowing with gold dust, puzzled merchants scratching their heads, a cat batting a gold coin off the table, warm lamplight, humorous mood. No writing on anything.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-24",
+      "page": 24,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A long road through rocky desert mountains at sunrise: a great crowd of pilgrims of many peoples all dressed in simple white cloth walking together, MANSA MUSA among them dressed exactly like the others, seen from behind; peaceful, respectful mood. No buildings of Mecca shown.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-25",
+      "page": 25,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 22.7,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A shaded arcaded courtyard with palm trees in the Hijaz: MANSA MUSA in simple travelling clothes talking warmly with a group of scholars in robes and turbans who hold books and an astrolabe, AL-SAHILI among them gesturing with interest; no religious buildings shown.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-26",
+      "page": 26,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 22.3,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A smaller, tired caravan crossing a harsh stony desert under a pale burning sky, fewer camels, travellers leaning on each other, MANSA MUSA walking beside his horse looking thoughtful, a distant mirage on the horizon; sombre but not frightening.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-27",
+      "page": 27,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 20.4,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (close shot): Evening at a desert camp: firelight on a group of new travellers (scholars in robes and turbans, and AL-SAHILI) carefully tying heavy leather bags shut, one bag slightly open revealing the corners of something mysterious, MANSA MUSA watching with a knowing smile.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-28",
+      "page": 28,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 18.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): Unpacking at journey's end: leather bags opened to reveal piles of bound books and rolled manuscripts, scholars lifting them carefully into the light, AL-SAHILI unrolling a building plan (lines and shapes only, no writing), MANSA MUSA smiling proudly, children peeking.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-29",
+      "page": 29,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 19.6,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A lively river port on the Niger: long wooden pirogues unloading grain and gold, camels arriving from the desert with salt slabs, mud-brick houses with wooden beams, MANSA MUSA arriving on horseback, golden afternoon.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-30",
+      "page": 30,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 21.5,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): An aerial-style view of Timbuktu: a sand-coloured city of mud-brick houses and narrow streets, camel caravans arriving from golden dunes on one side, the green ribbon of the Niger with boats on the other side, bright clear sky.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-31",
+      "page": 31,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 21.2,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): The Djinguereber mosque under construction: tall sloping mud-brick walls with rows of wooden beams sticking out, a pyramid-shaped earthen tower, builders on the beams smoothing mud, AL-SAHILI pointing at his plan, MANSA MUSA watching, clear blue sky.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-32",
+      "page": 32,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A joyful community re-plastering day at an old mud-brick mosque: people of all ages passing baskets of wet mud hand to hand, workers on the wooden beams smoothing the walls, drummers playing, children helping, bright morning.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-33",
+      "page": 33,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A shaded courtyard school in Timbuktu: a teacher with students of different ages sitting on mats with wooden boards and books, an astrolabe on a low table, a book seller arranging hand-bound books on a cloth nearby, palm shadows. No readable writing.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-34",
+      "page": 34,
+      "order": 1,
+      "type": "scene",
+      "shot": "close",
+      "durationSec": 18.1,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (close shot): Inside a cool family library room: an old wooden chest opened to reveal stacks of leather-bound manuscripts, a grandfather showing a page with a hand-drawn star chart (stars and circles only, no writing) to a curious girl and boy, sunlight through a small window.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-35",
+      "page": 35,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 10.6,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A medieval mapmaker's workshop in Majorca: two cartographers in period clothes painting a large colourful map on parchment, coastlines, little cities and a tiny golden king figure on a throne in the middle of the map (no writing anywhere), compasses and ink pots on the table, sunlight.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "map-35",
+      "page": 35,
+      "order": 2,
+      "type": "map",
+      "shot": "detail",
+      "durationSec": 10.6,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (detail shot): A close-up of a medieval-style illustrated map painted on parchment in the manner of 14th-century portolan charts: the Sahara with a camel rider, the Niger river, little towers for cities, and a seated king with a crown holding up a large gold nugget; rich colours and gold leaf, compass rose lines. Absolutely no writing or letters.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-36",
+      "page": 36,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 20.8,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): A quiet sunset over the Niger river: an older MANSA MUSA with a grey-streaked beard sitting peacefully under a baobab tree, looking toward a distant city of mud-brick towers, young students walking home with books along the river path.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-37",
+      "page": 37,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 22.3,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A playful imaginative scene: a giant old-fashioned balance scale on a savanna hill, one pan heaped with gold, the other pan holding a stack of books, a mosque model and a small group of happy children; the scale tipping toward the books; warm golden light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-38",
+      "page": 38,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 19.6,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): The Djinguereber mosque today at golden hour seen from a sandy street: the same mud walls and wooden beams, an earthen tower, children walking to school, a few donkeys, a gentle warm glow, no modern signs or writing.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-39",
+      "page": 39,
+      "order": 1,
+      "type": "scene",
+      "shot": "medium",
+      "durationSec": 20,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (medium shot): A modern-day village celebration in the Sahel (timeless clothing, no modern gadgets): a young griot playing the kora for a circle of dancing and clapping children under a big tree, colourful fabrics, warm evening light.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    },
+    {
+      "id": "img-40",
+      "page": 40,
+      "order": 1,
+      "type": "scene",
+      "shot": "wide",
+      "durationSec": 20,
+      "prompt": "STYLE: layered paper-cut diorama illustration — every element cut from matte coloured card and paper with visible clean cut edges and subtle paper texture, many depth layers separated by soft drop shadows, gentle warm cinematic lighting, harmonious limited palette of ochre, terracotta, warm gold, indigo blue, sand, palm green, cream and navy night. Characters are simple stylised paper-cut figures with friendly rounded shapes and minimal facial detail.\nERA: early 14th century, the Mali Empire in West Africa (savanna, the Niger river, Sahelian mud-brick architecture with wooden beams sticking out of the walls), the Sahara desert trade routes, and Mamluk Cairo; period clothing (flowing robes, turbans, indigo cloth), camels and horses; no anachronisms.\nCHARACTERS when present: MANSA MUSA — tall West African king in his thirties to forties with dark brown skin, short black beard, kind confident face, flowing white robe with gold embroidery under a deep indigo cloak, white turban with a thin gold band, holding a slim golden staff. ABU BAKR — older West African king with dark brown skin, grey beard, red robe and white turban. AL-SAHILI — Andalusian poet and architect, light brown skin, grey beard, green robe and small white turban, holding a rolled building plan. THE SULTAN OF CAIRO — Mamluk sultan with a short beard, yellow robe and a tall white turban.\nSCENE (wide shot): Mirror of the opening: the gates of medieval Cairo at golden hour, but now a single camel carrying a stack of books instead of gold, led by a smiling child, with a faint glowing vision of the great caravan in the sky behind, warm and magical mood.\nCONSTRAINTS: landscape 16:9 composition, main subject centred, the scene continues full bleed to the bottom edge with fewer small details in the bottom third (an app text card covers it; never draw an empty banner, panel or frame), no text, no letters, no writing of any script, no logos, no modern flags or borders, no weapons drawn, no gore or violence. Never show the Kaaba or any religious figure."
+    }
+  ],
+  "didYouKnow": {
+    "ar": "أنفق مانسا موسى في القاهرة عام 1324 ذهبًا كثيرًا حتى إن سعر الذهب فيها، كما يروي المؤرخ العمري، ظلّ منخفضًا بعد اثنتي عشرة سنة.",
+    "fr": "Mansa Moussa dépensa tant d'or au Caire en 1324 que, selon l'historien al-Umari, le prix de l'or y était encore plus bas douze ans plus tard.",
+    "es": "Mansa Musa gastó tanto oro en El Cairo en 1324 que, según el historiador al-Umari, el precio del oro allí seguía más bajo doce años después.",
+    "en": "Mansa Musa spent so much gold in Cairo in 1324 that, according to the historian al-Umari, the price of gold there was still lower twelve years later."
+  },
+  "quiz": [
+    {
+      "question": {
+        "ar": "أيّ مدينة جعلها مانسا موسى مركزًا عظيمًا للعلم؟",
+        "fr": "Quelle ville Mansa Moussa a-t-il transformée en grand centre du savoir ?",
+        "es": "¿Qué ciudad convirtió Mansa Musa en un gran centro del saber?",
+        "en": "Which city did Mansa Musa turn into a great centre of learning?"
+      },
+      "options": [
+        {
+          "ar": "تمبكتو",
+          "fr": "Tombouctou",
+          "es": "Tombuctú",
+          "en": "Timbuktu"
+        },
+        {
+          "ar": "القاهرة",
+          "fr": "Le Caire",
+          "es": "El Cairo",
+          "en": "Cairo"
+        },
+        {
+          "ar": "ولاتة",
+          "fr": "Oualata",
+          "es": "Walata",
+          "en": "Walata"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": {
+        "ar": "ماذا حدث للذهب في القاهرة بعد زيارة موسى؟",
+        "fr": "Qu'est-il arrivé à l'or au Caire après la visite de Moussa ?",
+        "es": "¿Qué le pasó al oro en El Cairo tras la visita de Musa?",
+        "en": "What happened to gold in Cairo after Musa's visit?"
+      },
+      "options": [
+        {
+          "ar": "اختفى",
+          "fr": "Il a disparu",
+          "es": "Desapareció",
+          "en": "It disappeared"
+        },
+        {
+          "ar": "انخفضت قيمته",
+          "fr": "Il a perdu de la valeur",
+          "es": "Perdió valor",
+          "en": "It lost value"
+        },
+        {
+          "ar": "صار ملحًا",
+          "fr": "Il est devenu du sel",
+          "es": "Se convirtió en sal",
+          "en": "It turned into salt"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": {
+        "ar": "ماذا يخزّن سنام الجمل؟",
+        "fr": "Que contient la bosse du chameau ?",
+        "es": "¿Qué guarda la joroba del camello?",
+        "en": "What does a camel's hump store?"
+      },
+      "options": [
+        {
+          "ar": "الماء",
+          "fr": "De l'eau",
+          "es": "Agua",
+          "en": "Water"
+        },
+        {
+          "ar": "الذهب",
+          "fr": "De l'or",
+          "es": "Oro",
+          "en": "Gold"
+        },
+        {
+          "ar": "الدهن",
+          "fr": "De la graisse",
+          "es": "Grasa",
+          "en": "Fat"
+        }
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "sources": [
+    {
+      "title": "Encyclopaedia Britannica — Musa I of Mali",
+      "url": "https://www.britannica.com/biography/Musa-I-of-Mali"
+    },
+    {
+      "title": "Encyclopaedia Britannica — Mali (historical empire)",
+      "url": "https://www.britannica.com/place/Mali-historical-empire-Africa"
+    },
+    {
+      "title": "UNESCO World Heritage — Timbuktu",
+      "url": "https://whc.unesco.org/en/list/119/"
+    },
+    {
+      "title": "World History Encyclopedia — Mansa Musa",
+      "url": "https://www.worldhistory.org/Mansa_Musa_I/"
+    }
+  ]
+}

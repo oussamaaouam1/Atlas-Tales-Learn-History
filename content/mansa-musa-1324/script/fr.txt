@@ -1,0 +1,119 @@
+[1] (GUIDE) -> audio/fr/1.m4a
+Bonjour, explorateur ! Nous sommes en juillet 1324, au Caire, l'une des plus grandes villes du monde. Soudain, les rues se taisent. Une caravane gigantesque arrive du désert : des milliers de personnes, des chameaux chargés de sacs qui brillent au soleil. De l'or ! Tellement d'or. Qui est le roi à la tête de tout cela ? Remontons un peu le temps…
+
+[2] (NARRATOR) -> audio/fr/2.m4a
+Notre histoire commence loin au sud-ouest, en Afrique de l'Ouest, le long du grand fleuve Niger. Là s'étendait l'empire du Mali, l'un des plus grands royaumes du monde à cette époque. Ses terres allaient de l'océan Atlantique jusqu'au bord du Sahara : des savanes dorées, des ports fluviaux animés et des villes de brique de terre qui brillaient, rouges, au soleil.
+
+[3] (NARRATOR) -> audio/fr/3.m4a
+L'empire fut fondé vers 1235 par un héros nommé Soundiata Keïta. On raconte qu'enfant, il ne pouvait pas marcher et que les gens se moquaient de lui. Un jour, il se leva en s'appuyant sur une barre de fer si lourde qu'elle se plia, et devint un chef courageux. On l'appela le Roi Lion du Mali.
+
+[4] (GUIDE) -> audio/fr/4.m4a
+Comment connaît-on cette histoire ? Grâce aux griots ! Les griots sont des conteurs et des musiciens qui gardent l'histoire vivante dans des chants, transmis des parents aux enfants depuis des centaines d'années. Ils jouent de la kora, une harpe à vingt et une cordes. Imagine tes devoirs d'histoire chantés à la harpe !
+
+[5] (NARRATOR) -> audio/fr/5.m4a
+Le grand trésor du Mali, c'était l'or. Au sud de l'empire, des mineurs creusaient des puits étroits et lavaient le sable des rivières pour trouver des paillettes brillantes. À cette époque, une grande partie de l'or utilisé en Europe, en Afrique du Nord et au Moyen-Orient venait d'Afrique de l'Ouest. Les mineurs gardaient bien secrets les endroits exacts de leurs mines.
+
+[6] (NARRATOR) -> audio/fr/6.m4a
+L'or était précieux, mais le sel aussi. Dans la chaleur du Sahel, les gens et les animaux avaient besoin de sel pour rester en bonne santé, et il y en avait peu. Loin au nord, au milieu du Sahara, des mineurs taillaient de grandes plaques de sel dans le sol. Des caravanes de chameaux les transportaient vers le sud pendant des semaines. Sur les marchés du Mali, le sel s'échangeait contre de l'or.
+
+[7] (NARRATOR) -> audio/fr/7.m4a
+Notre héros, Moussa, est né dans la famille royale du Mali, descendant d'un frère de Soundiata. Nous savons très peu de choses sur son enfance. Mais, jeune prince, il a sans doute vu les caravanes aller et venir, entendu beaucoup de langues sur les marchés et appris que le monde était plus grand que la savane.
+
+[8] (NARRATOR) -> audio/fr/8.m4a
+Avant Moussa, le Mali avait un roi nommé Abou Bakr. Il avait un rêve étrange et merveilleux : il voulait savoir ce qu'il y avait à l'autre bout de l'océan Atlantique. La mer pouvait-elle vraiment ne pas avoir de fin ? Alors, raconte-t-on, il prépara deux cents bateaux remplis d'hommes, de vivres et d'eau, et les envoya vers l'ouest.
+
+[9] (NARRATOR) -> audio/fr/9.m4a
+Des mois plus tard, un seul bateau revint. Son capitaine raconta au roi une histoire incroyable : très loin en mer, il y avait comme un grand fleuve qui coulait à l'intérieur de l'océan. Les autres bateaux avaient été emportés et avaient disparu. Le sien était resté en arrière et avait fait demi-tour juste à temps.
+
+[10] (NARRATOR) -> audio/fr/10.m4a
+Le roi abandonna-t-il ? Pas du tout ! Il décida de partir lui-même. On raconte qu'il prépara deux mille bateaux, confia le pouvoir à Moussa pendant son absence et navigua vers l'ouest, en plein océan. Moussa regarda les voiles devenir de plus en plus petites à l'horizon, jusqu'à ce qu'il ne reste plus que du bleu.
+
+[11] (GUIDE) -> audio/fr/11.m4a
+Le roi ne revint jamais. Alors Moussa devint le nouveau souverain, avec le titre de Mansa, qui veut dire roi, ou roi des rois. Les historiens ne connaissent pas l'année exacte, peut-être vers 1312. Et si tu te demandes où sont allés ces deux mille bateaux… personne ne le sait. C'est l'un des grands mystères de l'histoire !
+
+[12] (NARRATOR) -> audio/fr/12.m4a
+Mansa Moussa gouvernait un empire riche et bien organisé. Il avait une grande armée de cavaliers, des gouverneurs dans les provinces et des juges dans les villes. Des voyageurs écrivirent qu'on pouvait traverser le Mali en sécurité. Moussa était aussi un musulman pieux, et un souhait remplissait son cœur : faire le pèlerinage à La Mecque, comme des millions de croyants.
+
+[13] (NARRATOR) -> audio/fr/13.m4a
+Mais La Mecque était très loin : à plus de six mille kilomètres, de l'autre côté du plus grand désert chaud de la Terre. Le voyage prendrait plus d'un an. Mansa Moussa ne voulait pas voyager comme un pèlerin ordinaire. Il décida d'emmener toute une ville avec lui. Mais comment traverser le Sahara avec une ville ?
+
+[14] (NARRATOR) -> audio/fr/14.m4a
+En 1324, la caravane est prête. Des auteurs de l'époque disent qu'elle comptait soixante mille personnes : des soldats, des médecins, des enseignants, des cuisiniers, des marchands et des serviteurs vêtus de soie. Les historiens pensent que ces chiffres sont peut-être exagérés. Mais tout le monde est d'accord sur une chose : personne n'avait jamais vu une telle caravane.
+
+[15] (GUIDE) -> audio/fr/15.m4a
+Et l'or ? D'après les chroniqueurs, quatre-vingts à cent chameaux portaient chacun environ cent kilos de poudre d'or. Ça fait des tonnes d'or ! Sans compter les serviteurs qui portaient des bâtons en or. Franchement, avec autant d'or, je me serais au moins acheté un chameau climatisé.
+
+[16] (NARRATOR) -> audio/fr/16.m4a
+La caravane monte vers le nord jusqu'à Oualata, une ville marchande au bord du désert. Là, les voyageurs se reposaient, achetaient des chameaux et engageaient des guides du désert. Ces guides savaient lire les dunes comme une carte, sentir l'eau dans le vent et trouver leur chemin grâce aux étoiles. Sans eux, une caravane pouvait disparaître dans le sable.
+
+[17] (NARRATOR) -> audio/fr/17.m4a
+Puis vient le Sahara. Le jour, le soleil brûle et le sable est assez chaud pour cuire un œuf. La nuit, le froid fait frissonner tout le monde sous les couvertures. La caravane voyageait souvent à l'aube et le soir pour éviter la pire chaleur : une longue file de chameaux avançant lentement sur un océan de dunes.
+
+[18] (GUIDE) -> audio/fr/18.m4a
+L'eau était le plus gros souci. La caravane allait de puits en puits et d'oasis en oasis, en portant l'eau dans des outres en peau de chèvre. Et voici un fait amusant : la bosse du chameau ne contient pas d'eau, mais de la graisse ! Cette graisse lui donne de l'énergie quand la nourriture est rare. Malin, le chameau. Un peu grognon, mais malin.
+
+[19] (NARRATOR) -> audio/fr/19.m4a
+En chemin, Moussa priait avec les siens et offrait des cadeaux dans chaque ville. Une histoire célèbre dit qu'il construisit une nouvelle mosquée chaque vendredi de son voyage. Les historiens doutent que ce soit vraiment chaque vendredi. Mais la légende montre comment on se souvenait de lui : comme d'un roi qui laissait quelque chose derrière lui partout où il passait.
+
+[20] (NARRATOR) -> audio/fr/20.m4a
+Après de longs mois, la caravane arrive en Égypte et installe son camp près du Nil, non loin des grandes pyramides. Imagine le visage des Égyptiens ! Des milliers de tentes, des chameaux partout, et un roi venu de loin dont les serviteurs payaient tout avec de l'or. La nouvelle du roi d'or fit le tour du Caire en une seule journée.
+
+[21] (NARRATOR) -> audio/fr/21.m4a
+Puis Moussa est invité chez le sultan d'Égypte. La coutume voulait qu'on s'agenouille et qu'on embrasse le sol devant le sultan. Moussa refuse. Il dit qu'il ne se prosterne que devant Dieu. Un instant, tout le monde retient son souffle. Puis le sultan sourit, l'accueille comme un ami et le fait asseoir à une place d'honneur à côté de lui.
+
+[22] (NARRATOR) -> audio/fr/22.m4a
+Au Caire, Moussa est généreux avec tout le monde. Il donne de l'or aux fonctionnaires, aux savants et aux pauvres. Ses gens achètent des tissus, des livres, des chevaux et des parfums, et paient le prix que demandent les marchands. Certains marchands rusés augmentent leurs prix encore et encore. Les gens de Moussa ne discutent même pas. L'or coule dans les marchés comme de l'eau.
+
+[23] (GUIDE) -> audio/fr/23.m4a
+Et puis il se passe quelque chose d'étrange. Il y a tellement d'or au Caire que l'or perd de sa valeur ! Un auteur qui visita la ville douze ans plus tard raconta que son prix ne s'était toujours pas remis. C'est un peu comme dans un jeu où tout le monde reçoit soudain mille pièces : les pièces deviennent banales. Trop de bonnes choses, ça existe !
+
+[24] (NARRATOR) -> audio/fr/24.m4a
+Du Caire, Moussa rejoint les pèlerins en route vers La Mecque. Là-bas, le roi le plus puissant d'Afrique porte les mêmes simples vêtements blancs que tout le monde, riches et pauvres côte à côte. Pendant quelques jours, il n'est plus un roi, seulement un pèlerin parmi tant d'autres. C'était le voyage dont il rêvait depuis des années.
+
+[25] (NARRATOR) -> audio/fr/25.m4a
+À La Mecque, Moussa ne fait pas que prier. Il cherche des gens savants : des enseignants, des juges et des érudits qui connaissent le droit, les étoiles et la médecine. Il les invite à rentrer avec lui au Mali et propose de tout payer. Certains acceptent. Parmi eux, un poète de Grenade, en al-Andalus, qui aimait les bâtiments autant que les mots.
+
+[26] (NARRATOR) -> audio/fr/26.m4a
+Le voyage du retour fut difficile. Dans le désert, beaucoup de voyageurs et de chameaux moururent de chaleur et de soif. Et, crois-le ou non, le roi le plus riche du monde n'avait plus d'argent ! Au Caire, Moussa dut emprunter de l'or à des marchands, à un prix très élevé, rien que pour finir le voyage. Sa grande aventure avait-elle été une erreur ?
+
+[27] (NARRATOR) -> audio/fr/27.m4a
+Mais Moussa ne rentrait pas les mains vides. Parmi ses voyageurs, il y avait de nouveaux compagnons, choisis avec grand soin au Caire et à La Mecque. Leurs sacs étaient lourds, mais pas d'or. Moussa disait qu'ils portaient quelque chose qui rendrait le Mali plus riche que tout l'or du monde. Qu'est-ce qui pouvait valoir plus que l'or ?
+
+[28] (NARRATOR) -> audio/fr/28.m4a
+La réponse : des livres et du savoir ! Moussa ramène des savants, des enseignants et une foule de livres en arabe. Avec eux voyage un poète et architecte d'Andalousie nommé Abou Ishaq al-Sahili. Moussa pensait que le savoir était le vrai trésor : l'or se dépense, mais le savoir grandit quand on le partage.
+
+[29] (NARRATOR) -> audio/fr/29.m4a
+Pendant l'absence de Moussa, ses généraux avaient fait entrer dans l'empire la riche ville marchande de Gao, sur le fleuve Niger. Sur le chemin du retour, Moussa visite Gao et la ville voisine de Tombouctou. Toutes deux étaient des carrefours : ici, le sel du désert rencontrait l'or, les céréales et les bateaux du fleuve.
+
+[30] (GUIDE) -> audio/fr/30.m4a
+Tombouctou se trouvait juste là où le désert rencontre le fleuve. Les caravanes arrivaient du nord, les bateaux du sud. Aujourd'hui, certains disent « Tombouctou » pour parler du bout du monde, d'un endroit impossible à atteindre. Mais à l'époque de Moussa, c'était tout le contraire : c'était le centre du monde pour les marchands et les voyageurs !
+
+[31] (NARRATOR) -> audio/fr/31.m4a
+À Tombouctou, al-Sahili dessine pour Moussa une grande mosquée : la mosquée Djingareyber, terminée vers 1327. Elle est construite en terre, en paille et en bois. Les poutres de bois qui sortent de ses murs ne sont pas une décoration : ce sont des échelles pour les ouvriers qui réparent les murs de terre après la saison des pluies. Et elle existe encore aujourd'hui !
+
+[32] (NARRATOR) -> audio/fr/32.m4a
+Les bâtiments de terre ont besoin de soin. Chaque année, après les pluies, les habitants de Tombouctou se rassemblent pour remettre de la boue fraîche sur les murs de leurs vieilles mosquées. Jeunes et vieux portent des paniers, mélangent la terre et l'eau et grimpent sur les poutres. C'est un travail dur, mais aussi une fête qui garde l'histoire debout.
+
+[33] (NARRATOR) -> audio/fr/33.m4a
+Dans les années qui suivirent Moussa, Tombouctou devint une ville de savants. Des étudiants venaient de loin pour étudier le Coran, le droit, les mathématiques, l'astronomie et la médecine. Les livres étaient si précieux qu'on les recopiait à la main et qu'on les vendait sur les marchés. On disait qu'à Tombouctou, les livres rapportaient plus que toute autre marchandise !
+
+[34] (GUIDE) -> audio/fr/34.m4a
+Et voici le meilleur : beaucoup de ces livres existent encore ! Des familles de Tombouctou ont gardé des centaines de milliers de manuscrits anciens, certains depuis des siècles, dans des coffres et des malles en bois. Ils parlent d'étoiles, de médecine, de poésie et d'histoire. Imagine trouver au grenier les devoirs de sciences de tes arrière-arrière-arrière-grands-parents !
+
+[35] (NARRATOR) -> audio/fr/35.m4a
+La renommée de Moussa atteignit aussi l'Europe. En 1375, des cartographes de l'île de Majorque dessinèrent une magnifique carte du monde, l'Atlas catalan. Au milieu de l'Afrique, ils peignirent un roi sur un trône, portant une couronne et tenant une grosse pépite d'or. Ce roi, c'était Mansa Moussa. L'Europe savait désormais d'où venait l'or.
+
+[36] (NARRATOR) -> audio/fr/36.m4a
+Mansa Moussa meurt vers 1337, même si les historiens ne sont pas sûrs de l'année exacte. Après lui, l'empire du Mali dure encore longtemps, mais rétrécit lentement, tandis qu'une nouvelle puissance, les Songhaï de Gao, devient plus forte. Pourtant, les villes, les mosquées et l'amour du savoir que Moussa avait semés continuent de grandir.
+
+[37] (GUIDE) -> audio/fr/37.m4a
+Mansa Moussa fut-il la personne la plus riche de tous les temps ? Certains articles modernes le disent. En vérité, personne ne peut vraiment le mesurer : sa richesse, c'étaient des mines d'or, du commerce et tout un empire, pas de l'argent à la banque. Ce que l'on sait, c'est qu'il a choisi de la dépenser pour la foi, la générosité et le savoir. Pas mal du tout !
+
+[38] (NARRATOR) -> audio/fr/38.m4a
+Aujourd'hui, les vieilles mosquées de Tombouctou sont protégées comme patrimoine mondial, des trésors pour toute l'humanité. La grande mosquée Djingareyber, celle construite pour Moussa, domine encore les rues de sable. Quand les habitants de Tombouctou réparent ses murs, ils touchent une histoire vieille de presque sept cents ans.
+
+[39] (NARRATOR) -> audio/fr/39.m4a
+Et les griots chantent toujours. Dans toute l'Afrique de l'Ouest, la musique de la kora porte les histoires de Soundiata, des rois du Mali, des caravanes et de l'or. Les enfants apprennent que l'Afrique a eu de grands empires, des villes de livres et des voyageurs qui ont traversé le monde. L'histoire ne s'écrit pas seulement ; parfois, elle se chante.
+
+[40] (GUIDE) -> audio/fr/40.m4a
+Tu te souviens de la caravane d'or arrivant au Caire ? L'or a été dépensé depuis longtemps. Mais les livres, les mosquées et l'amour du savoir que Moussa a rapportés sont toujours là, presque sept cents ans plus tard. C'était peut-être ça, son vrai trésor. Merci d'avoir voyagé avec moi, explorateur. À bientôt pour une nouvelle aventure !

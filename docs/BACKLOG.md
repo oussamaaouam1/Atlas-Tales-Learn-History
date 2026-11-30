@@ -68,3 +68,6 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 60 | 2026-11-30 | New story on another continent: GPT images + one JSON with the 4-language script; owner records and delivers the audio folder later | waiting for owner audio | Zheng He (Asia, 1405–1433): content/zheng-he-1405/story.json. Audio: audio/{en,fr,es,ar}/1..40.m4a. |
 | 61 | 2026-11-30 | Make the Zheng He story longer: 40 pages | done | 40 pages / 3 chapters / ~42 images (STORY_SPEC 40-page variant); full story, no longer a test- story. Images already made are reused. 42 images + cover + passport stamp done. |
 | 62 | 2026-11-30 | Zheng He audio delivered for en and ar; es and fr later | doing (en+ar live) | WAV masters in _wav/, converted to M4A (AAC 80k mono); fr/es are silent placeholders until delivered. Uploaded to dev (40 pages, 42 images). |
+| 63 | 2026-11-30 | Restart the dev server and show the terminal | done | |
+| 64 | 2026-11-30 | Owner tested Zheng He (en/ar): fine | done | |
+| 65 | 2026-11-30 | Which phase are we in? Make another story in parallel: images only, owner records the audio | doing | Mansa Musa (Africa, 1324): first story on the Africa page of the passport. |
