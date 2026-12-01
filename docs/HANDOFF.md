@@ -20,8 +20,8 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - Live on the dev backend: test-tariq-711 (Europe, 18 p, 4 languages), zheng-he-1405 (Asia, en+ar audio, fr/es silent placeholders).
 - mansa-musa-1324 (Africa): uploaded with release 2026-12-01 (Phase 6 release check, owner to confirm it appears with New), silent placeholder audio in all 4 languages until owner records.
 - tenochtitlan-1325 (Americas N): script + all 42 images + cover + stamp done and converted; stamp registered in the app. Waits for owner audio.
-- machu-picchu-1450 (Americas S): script done; images 32/43 (missing img-22..img-32).
-- wayfinders-1000 (Oceania): script done; images 33/44 (missing img-21..img-31).
+- machu-picchu-1450 (Americas S): script done; images 37/43 (missing img-27..img-32).
+- wayfinders-1000 (Oceania): script done; images 37/44 (missing img-23, img-24, img-27..img-31).
 - aotearoa-1300 (Oceania): script done; images not started.
 - house-of-wisdom-830 (Asia): script done; images not started.
 - Still to write: Ibn Battuta (Tangier 1325, Africa), Al-Idrisi (Palermo 1154, Europe).
