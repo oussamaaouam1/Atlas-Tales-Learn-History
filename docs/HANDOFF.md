@@ -23,7 +23,7 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - machu-picchu-1450 (Americas S): script + all images + stamp done (stamp registered). img-36 redrawn (modern hikers only). Waits for owner audio.
 - wayfinders-1000 (Oceania): script + all images + stamp done (stamp registered). Waits for owner audio.
 - aotearoa-1300 (Oceania): script + all images + stamp done (stamp registered). Waits for owner audio.
-- house-of-wisdom-830 (Asia): script done; images not started.
+- house-of-wisdom-830 (Asia): script + all images + stamp done (stamp registered). Waits for owner audio.
 - ibn-battuta-1325 (Africa) and al-idrisi-1154 (Europe): scripts done (40 pages each); images not started.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
 spawn-art.sh <slug> (4 GPT image threads + cover + stamp; check limits first); convert.cjs <slug> (run from the repo root:
