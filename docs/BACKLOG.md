@@ -92,3 +92,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 84 | 2026-11-30 | Upload Mansa Musa now with release 2026-12-01 (silent placeholders until owner audio) to close the Phase 6 release check | doing | Uploaded; hidden on 30 Nov (verified). Owner to confirm it appears on 1 Dec with the New badge. |
 | 85 | 2026-11-30 | Image-generation limit probably reached: save a checkpoint | done | Status of every story recorded in HANDOFF; no new image threads started. |
 | 86 | 2026-11-30 | Stories must be real (true history) and fun for all age categories | done | Standing rule for every script: facts from reputable sources, legends/disputed points labelled; a hook and humour for kids, surprising details and real sources for adults. Saved in memory. |
+| 87 | 2026-12-01 | Continue (stories) | done | All 7 planned scripts written (Ibn Battuta and Al-Idrisi added). Mansa Musa released on schedule (1 Dec 00:00 UTC). Images resume when the limit allows. |
