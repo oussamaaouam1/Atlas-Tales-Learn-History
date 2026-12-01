@@ -20,9 +20,9 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - Live on the dev backend: test-tariq-711 (Europe, 18 p, 4 languages), zheng-he-1405 (Asia, en+ar audio, fr/es silent placeholders).
 - mansa-musa-1324 (Africa): uploaded with release 2026-12-01 (Phase 6 release check, owner to confirm it appears with New), silent placeholder audio in all 4 languages until owner records.
 - tenochtitlan-1325 (Americas N): script + all 42 images + cover + stamp done and converted; stamp registered in the app. Waits for owner audio.
-- machu-picchu-1450 (Americas S): script + all images + stamp done (stamp registered). To redraw later: img-36 shows the 1911 explorer and an Inca runner among modern hikers. Waits for owner audio.
+- machu-picchu-1450 (Americas S): script + all images + stamp done (stamp registered). img-36 redrawn (modern hikers only). Waits for owner audio.
 - wayfinders-1000 (Oceania): script + all images + stamp done (stamp registered). Waits for owner audio.
-- aotearoa-1300 (Oceania): script done; images not started.
+- aotearoa-1300 (Oceania): script + all images + stamp done (stamp registered). Waits for owner audio.
 - house-of-wisdom-830 (Asia): script done; images not started.
 - ibn-battuta-1325 (Africa) and al-idrisi-1154 (Europe): scripts done (40 pages each); images not started.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);

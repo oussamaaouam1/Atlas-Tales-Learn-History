@@ -11,6 +11,7 @@ const EMBLEMS: Record<string, number> = {
   'tenochtitlan-1325': require('../../../assets/passport/placeholder-stamp-tenochtitlan-1325.webp'),
   'machu-picchu-1450': require('../../../assets/passport/placeholder-stamp-machu-picchu-1450.webp'),
   'wayfinders-1000': require('../../../assets/passport/placeholder-stamp-wayfinders-1000.webp'),
+  'aotearoa-1300': require('../../../assets/passport/placeholder-stamp-aotearoa-1300.webp'),
 };
 
 /** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
