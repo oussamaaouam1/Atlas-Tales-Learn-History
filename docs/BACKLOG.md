@@ -95,3 +95,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 87 | 2026-12-01 | Continue (stories) | done | All 7 planned scripts written (Ibn Battuta and Al-Idrisi added). Mansa Musa released on schedule (1 Dec 00:00 UTC). Images resume when the limit allows. |
 | 88 | 2026-12-01 | Quota reset: resume image generation | doing | aotearoa-1300 first (4 threads), then house-of-wisdom, ibn-battuta, al-idrisi; plus machu img-36 fix. |
 | 89 | 2026-12-01 | When the image model stops generating (limit), stop and leave a checkpoint to continue later | done | Rule saved in memory; content/_generators/resume-art.sh <slug> redraws only the missing images; HANDOFF lists status. |
+| 90 | 2026-12-05 | Continue where we left (session restarted) | doing | Al-Idrisi images were in progress. |
