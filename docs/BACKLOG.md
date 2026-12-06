@@ -98,3 +98,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 90 | 2026-12-05 | Continue where we left (session restarted) | done | Al-Idrisi images finished (resume-art.sh); all 10 stories have pictures and stamps. Fixed a date-dependent streak test. |
 | 91 | 2026-12-06 | Antarctica looks distorted on the map: explain | done | Square painting stretched into a 6:1 strip on the world view. |
 | 92 | 2026-12-06 | Fix distorted Antarctica: keep proportions now, then a new wide painting for the world map | done (owner check pending) | New wide painting (assets/map/placeholder-antarctica-wide.webp, prompt in assets/_prompts) drawn at its own proportions on the world map; continent view keeps the original. |
+| 93 | 2026-12-06 | When finished, run the server to test | done | Expo dev server restarted on 8082. |
