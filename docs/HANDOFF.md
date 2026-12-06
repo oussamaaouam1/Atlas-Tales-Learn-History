@@ -32,6 +32,7 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - vinland-1021 (Americas, L'Anse aux Meadows): new style (bold woodcut print). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
 - pakal-palenque-615 (Americas, Palenque): new style (layered cut-paper collage). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
 - budj-bim-6600 (Oceania, Budj Bim): new style (oil pastel). Script reviewed (facts, cultural respect, 4 languages) + all images + stamp done (stamp registered). Waits for owner audio. Recommend Gunditj Mirring review before publishing.
+- great-zimbabwe-1300 (Africa, Great Zimbabwe): new style (claymation). Script reviewed (facts, respect, 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
 spawn-art.sh <slug> (4 GPT image threads + cover + stamp; check limits first); resume-art.sh <slug> (after a limit: one thread for only the missing images); convert.cjs <slug> (run from the repo root:
