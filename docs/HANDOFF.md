@@ -28,6 +28,8 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - al-idrisi-1154 (Europe): script + all images + stamp done (stamp registered). Optional redraw: the stamp globe shows the Americas (unknown in 1154). Waits for owner audio.
 - terracotta-army-210bc (Asia, Xi'an): new style (Chinese ink-wash). Script reviewed (facts + 4 languages, backlog #96) + all images + stamp done (stamp registered). Waits for owner audio.
 - tutankhamun-1922 (Africa, Valley of the Kings): new style (1920s art-deco gouache). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
+- leonardo-1452 (Europe, Vinci): new style (Renaissance sepia sketchbook). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
+- vinland-1021 (Americas, L'Anse aux Meadows): new style (bold woodcut print). Script reviewed (facts + 4 languages); art in progress.
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
 spawn-art.sh <slug> (4 GPT image threads + cover + stamp; check limits first); resume-art.sh <slug> (after a limit: one thread for only the missing images); convert.cjs <slug> (run from the repo root:
