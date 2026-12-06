@@ -15,6 +15,7 @@ const EMBLEMS: Record<string, number> = {
   'house-of-wisdom-830': require('../../../assets/passport/placeholder-stamp-house-of-wisdom-830.webp'),
   'ibn-battuta-1325': require('../../../assets/passport/placeholder-stamp-ibn-battuta-1325.webp'),
   'al-idrisi-1154': require('../../../assets/passport/placeholder-stamp-al-idrisi-1154.webp'),
+  'terracotta-army-210bc': require('../../../assets/passport/placeholder-stamp-terracotta-army-210bc.webp'),
 };
 
 /** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
