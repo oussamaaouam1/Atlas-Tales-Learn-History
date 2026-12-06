@@ -96,5 +96,5 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 88 | 2026-12-01 | Quota reset: resume image generation | done | aotearoa-1300 first (4 threads), then house-of-wisdom, ibn-battuta, al-idrisi; plus machu img-36 fix. |
 | 89 | 2026-12-01 | When the image model stops generating (limit), stop and leave a checkpoint to continue later | done | Rule saved in memory; content/_generators/resume-art.sh <slug> redraws only the missing images; HANDOFF lists status. |
 | 90 | 2026-12-05 | Continue where we left (session restarted) | done | Al-Idrisi images finished (resume-art.sh); all 10 stories have pictures and stamps. Fixed a date-dependent streak test. |
-| 91 | 2026-12-06 | Antarctica looks distorted on the map: explain | doing | |
-| 92 | 2026-12-06 | Fix distorted Antarctica: keep proportions now, then a new wide painting for the world map | doing | |
+| 91 | 2026-12-06 | Antarctica looks distorted on the map: explain | done | Square painting stretched into a 6:1 strip on the world view. |
+| 92 | 2026-12-06 | Fix distorted Antarctica: keep proportions now, then a new wide painting for the world map | done (owner check pending) | New wide painting (assets/map/placeholder-antarctica-wide.webp, prompt in assets/_prompts) drawn at its own proportions on the world map; continent view keeps the original. |
