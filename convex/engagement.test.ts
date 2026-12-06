@@ -89,15 +89,15 @@ describe('streaks (server)', () => {
     expect(await t.query(api.engagement.streak, { installToken: TOKEN2, localDate: date })).toEqual({ currentDays: 0, bestDays: 0, listenedToday: false });
   });
 
-  test('consecutive days add up across real days', async () => {
+  test('consecutive days add up (yesterday then today, relative to the real clock)', async () => {
+    // convex-test runs functions on the real clock, so use dates around today (accepted within ±1 day).
     const t = await setup();
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-12-01T10:00:00Z'));
-    await t.mutation(api.progress.save, { installToken: TOKEN, slug: 'story-one', page: 1, localDate: '2026-12-01' });
-    vi.setSystemTime(new Date('2026-12-02T10:00:00Z'));
-    await t.mutation(api.progress.save, { installToken: TOKEN, slug: 'story-one', page: 2, localDate: '2026-12-02' });
-    expect(await t.query(api.engagement.streak, { installToken: TOKEN, localDate: '2026-12-02' })).toMatchObject({ currentDays: 2, bestDays: 2 });
-    expect(await t.query(api.engagement.streak, { installToken: TOKEN, localDate: '2026-12-04' })).toMatchObject({ currentDays: 0, bestDays: 2 });
+    const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+    await t.mutation(api.progress.save, { installToken: TOKEN, slug: 'story-one', page: 1, localDate: day(-1) });
+    await t.mutation(api.progress.save, { installToken: TOKEN, slug: 'story-one', page: 2, localDate: day(0) });
+    expect(await t.query(api.engagement.streak, { installToken: TOKEN, localDate: day(0) })).toMatchObject({ currentDays: 2, bestDays: 2 });
+    // Two days later without listening, the shown streak is back to 0 and the best is kept.
+    expect(await t.query(api.engagement.streak, { installToken: TOKEN, localDate: day(2) })).toMatchObject({ currentDays: 0, bestDays: 2 });
   });
 
   test('a local date far from the server clock is refused (a wrong clock cannot add days)', async () => {

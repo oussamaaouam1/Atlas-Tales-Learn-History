@@ -25,7 +25,7 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - aotearoa-1300 (Oceania): script + all images + stamp done (stamp registered). Waits for owner audio.
 - house-of-wisdom-830 (Asia): script + all images + stamp done (stamp registered). Waits for owner audio.
 - ibn-battuta-1325 (Africa): script + all images + stamp done (stamp registered). Waits for owner audio.
-- al-idrisi-1154 (Europe): script done; images 23/44 (threads stopped by a bb host restart, not a limit); resumed 5 Dec with resume-art.sh.
+- al-idrisi-1154 (Europe): script + all images + stamp done (stamp registered). Optional redraw: the stamp globe shows the Americas (unknown in 1154). Waits for owner audio.
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
 spawn-art.sh <slug> (4 GPT image threads + cover + stamp; check limits first); resume-art.sh <slug> (after a limit: one thread for only the missing images); convert.cjs <slug> (run from the repo root:
