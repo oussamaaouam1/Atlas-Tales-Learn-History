@@ -17,3 +17,14 @@ export const continentAspect = {
   oceania: 850 / 761,
   antarctica: 850 / 749,
 } as const;
+
+/**
+ * Art for the small tiles on the world view. Most continents reuse their painting; Antarctica's
+ * painting is roughly square but its world tile is a long strip, so it is drawn at its own
+ * proportions ('contain') instead of being stretched (BACKLOG #92). A wide painting can replace it.
+ */
+export const worldTileArt: Record<keyof typeof continentArt, number> = { ...continentArt };
+export const worldTileFit: Record<keyof typeof continentArt, 'fill' | 'contain'> = {
+  africa: 'fill', europe: 'fill', asia: 'fill', northAmerica: 'fill', southAmerica: 'fill', oceania: 'fill',
+  antarctica: 'contain',
+};

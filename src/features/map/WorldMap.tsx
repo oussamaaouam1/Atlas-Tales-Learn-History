@@ -20,7 +20,7 @@ import { AppText } from '../../components/AppText';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { tokens } from '../../theme/tokens';
 import { storyBadge, type StoryBadge } from './storyBadge';
-import { continentArt } from './continentArt';
+import { worldTileArt, worldTileFit } from './continentArt';
 import { continentAt, continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
 import { continentPinColor, fanOffsets, worldLayout, type WorldLayout } from './worldLayout';
 
@@ -79,7 +79,7 @@ export function WorldMap({ width, height, stories, onContinent, onStories, compl
               onPress={() => onContinent(key)}
               style={({ pressed }) => [styles.tile, pressed && styles.raised]}
             >
-              <Image source={continentArt[key]} style={StyleSheet.absoluteFill} contentFit="fill" accessibilityIgnoresInvertColors />
+              <Image source={worldTileArt[key]} style={StyleSheet.absoluteFill} contentFit={worldTileFit[key]} accessibilityIgnoresInvertColors />
               <View style={styles.label}>
                 <AppText variant="caption" bold>
                   {t(`map.${key}`)}
