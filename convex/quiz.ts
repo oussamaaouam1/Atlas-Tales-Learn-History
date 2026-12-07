@@ -1,7 +1,7 @@
 import { ConvexError, v } from 'convex/values';
 
 import { mutation } from './_generated/server';
-import { requireInstall } from './lib/installAuth';
+import { requireOwner } from './lib/owner';
 import { requireReadableStory } from './lib/stories';
 
 /**
@@ -12,14 +12,14 @@ export const saveResult = mutation({
   args: { installToken: v.string(), slug: v.string(), answers: v.array(v.number()) },
   returns: v.object({ score: v.number(), total: v.number() }),
   handler: async (ctx, args) => {
-    const install = await requireInstall(ctx, args.installToken);
+    const owner = await requireOwner(ctx, args.installToken);
     const story = await requireReadableStory(ctx, args.slug);
     const total = story.quiz.length;
     if (args.answers.length !== total) throw new ConvexError('Wrong number of answers');
     const score = story.quiz.reduce((sum, q, i) => sum + (args.answers[i] === q.answerIndex ? 1 : 0), 0);
     await ctx.db.insert('quizResults', {
-      ownerType: 'install',
-      ownerKey: install.ownerKey,
+      ownerType: owner.ownerType,
+      ownerKey: owner.ownerKey,
       storyId: story._id,
       score,
       total,

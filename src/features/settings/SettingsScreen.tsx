@@ -8,12 +8,13 @@ import { useSession } from '../../providers/SessionProvider';
 import { tokens } from '../../theme/tokens';
 import { guideNavigator } from '../onboarding/onboardingArt';
 import type { RootScreenProps } from '../../navigation/types';
+import { AccountSection } from './AccountSection';
 import { DownloadsSection } from './DownloadsSection';
 import { LanguagePicker } from './LanguagePicker';
 
 /**
  * Settings / parent portal. Phase 1: language switch, with the language guide pointing at the
- * cards (owner, BACKLOG #23). Parent gate arrives in Phase 7.
+ * cards (owner, BACKLOG #23). The family account sits behind the parent gate (BACKLOG #98).
  */
 export function SettingsScreen({ navigation }: RootScreenProps<'Settings'>) {
   const { t, language, setLanguage } = useLanguage();
@@ -33,6 +34,7 @@ export function SettingsScreen({ navigation }: RootScreenProps<'Settings'>) {
           </AppText>
           <LanguagePicker selected={language} onSelect={(next) => void setLanguage(next)} />
           <DownloadsSection onPlay={(slug) => navigation.navigate('Reader', { slug })} />
+          <AccountSection />
           {/* Technical install ID on one small line (always left-to-right). */}
           <AppText variant="caption" color="textMuted" selectable numberOfLines={1} style={{ writingDirection: 'ltr' }}>
             {t('settings.installId')}: {ownerKey ?? '…'} · {status}

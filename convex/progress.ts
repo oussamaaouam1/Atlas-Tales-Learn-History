@@ -1,7 +1,7 @@
 import { ConvexError, v } from 'convex/values';
 
 import { mutation, query, type MutationCtx } from './_generated/server';
-import { requireInstall } from './lib/installAuth';
+import { requireOwner, type Owner } from './lib/owner';
 import { chapterForPage, requireReadableStory } from './lib/stories';
 import { nextStreak, requireLocalDate } from './lib/streaks';
 
@@ -17,11 +17,11 @@ export const get = query({
   args: { installToken: v.string(), slug: v.string() },
   returns: v.union(v.null(), progressValidator),
   handler: async (ctx, args) => {
-    const install = await requireInstall(ctx, args.installToken);
+    const owner = await requireOwner(ctx, args.installToken);
     const story = await requireReadableStory(ctx, args.slug);
     const row = await ctx.db
       .query('storyProgress')
-      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey).eq('storyId', story._id))
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', owner.ownerKey).eq('storyId', story._id))
       .unique();
     if (!row) return null;
     return {
@@ -41,17 +41,17 @@ export const save = mutation({
   args: { installToken: v.string(), slug: v.string(), page: v.number(), localDate: v.optional(v.string()) },
   returns: v.null(),
   handler: async (ctx, args) => {
-    const install = await requireInstall(ctx, args.installToken);
+    const owner = await requireOwner(ctx, args.installToken);
     const story = await requireReadableStory(ctx, args.slug);
     if (!Number.isInteger(args.page) || args.page < 1 || args.page > story.pageCount) {
       throw new ConvexError('Page out of range');
     }
     const chapter = chapterForPage(story.chapters, args.page);
     const now = Date.now();
-    if (args.localDate !== undefined) await recordListenDay(ctx, install.ownerKey, requireLocalDate(args.localDate, now));
+    if (args.localDate !== undefined) await recordListenDay(ctx, owner, requireLocalDate(args.localDate, now));
     const row = await ctx.db
       .query('storyProgress')
-      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey).eq('storyId', story._id))
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', owner.ownerKey).eq('storyId', story._id))
       .unique();
     if (row) {
       await ctx.db.patch('storyProgress', row._id, {
@@ -62,8 +62,8 @@ export const save = mutation({
       });
     } else {
       await ctx.db.insert('storyProgress', {
-        ownerType: 'install',
-        ownerKey: install.ownerKey,
+        ownerType: owner.ownerType,
+        ownerKey: owner.ownerKey,
         storyId: story._id,
         currentPage: args.page,
         currentChapter: chapter,
@@ -83,19 +83,19 @@ export const complete = mutation({
   args: { installToken: v.string(), slug: v.string() },
   returns: v.object({ newStamp: v.boolean() }),
   handler: async (ctx, args) => {
-    const install = await requireInstall(ctx, args.installToken);
+    const owner = await requireOwner(ctx, args.installToken);
     const story = await requireReadableStory(ctx, args.slug);
     const now = Date.now();
     const last = story.pageCount;
     const row = await ctx.db
       .query('storyProgress')
-      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey).eq('storyId', story._id))
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', owner.ownerKey).eq('storyId', story._id))
       .unique();
     const lastChapter = chapterForPage(story.chapters, last);
     if (!row) {
       await ctx.db.insert('storyProgress', {
-        ownerType: 'install',
-        ownerKey: install.ownerKey,
+        ownerType: owner.ownerType,
+        ownerKey: owner.ownerKey,
         storyId: story._id,
         currentPage: last,
         currentChapter: lastChapter,
@@ -109,20 +109,21 @@ export const complete = mutation({
     // Checked on the stamps table, not on completedAtMs, so stories finished before stamps existed still get one.
     const stamp = await ctx.db
       .query('stamps')
-      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey).eq('storyId', story._id))
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', owner.ownerKey).eq('storyId', story._id))
       .unique();
     if (stamp) return { newStamp: false };
-    await ctx.db.insert('stamps', { ownerType: 'install', ownerKey: install.ownerKey, storyId: story._id, place: story.location.name, earnedAtMs: now });
+    await ctx.db.insert('stamps', { ownerType: owner.ownerType, ownerKey: owner.ownerKey, storyId: story._id, place: story.location.name, earnedAtMs: now });
     return { newStamp: true };
   },
 });
 
-async function recordListenDay(ctx: MutationCtx, ownerKey: string, localDate: string): Promise<void> {
+async function recordListenDay(ctx: MutationCtx, owner: Owner, localDate: string): Promise<void> {
+  const ownerKey = owner.ownerKey;
   const row = await ctx.db
     .query('streaks')
     .withIndex('by_ownerKey', (q) => q.eq('ownerKey', ownerKey))
     .unique();
   const next = nextStreak(row, localDate);
-  if (!row) await ctx.db.insert('streaks', { ownerType: 'install', ownerKey, ...next });
+  if (!row) await ctx.db.insert('streaks', { ownerType: owner.ownerType, ownerKey, ...next });
   else if (next !== row) await ctx.db.patch('streaks', row._id, next);
 }

@@ -157,5 +157,44 @@
     "title": "You earned a stamp!",
     "add": "Add to my passport",
     "quiz": "Quiz and fun fact"
+  },
+  "parentGate": {
+    "title": "Ask a grown-up",
+    "question": "Grown-ups only: what is {{a}} × {{b}}?",
+    "answer": "Answer",
+    "wrong": "Not quite. Here is a new question.",
+    "continue": "Continue"
+  },
+  "account": {
+    "title": "Family account",
+    "why": "Sign in so your progress, passport stamps and streak are saved and follow you to a new phone.",
+    "email": "Parent email",
+    "sendCode": "Send me a code",
+    "codeSent": "We sent a 6-digit code to {{email}}.",
+    "code": "6-digit code",
+    "signIn": "Sign in",
+    "changeEmail": "Use another email",
+    "signedInAs": "Signed in as",
+    "synced": "Progress, stamps and streak are saved to this account.",
+    "signOut": "Sign out",
+    "delete": "Delete my account",
+    "deleteTitle": "Delete the account?",
+    "deleteWarning": "This permanently deletes the account and all its progress, stamps and streak on every device.",
+    "deleteSendCode": "Send a code",
+    "deleteCodeSent": "To confirm, enter the code we sent to {{email}}.",
+    "deleteConfirm": "Delete forever",
+    "deleted": "The account was deleted.",
+    "cancel": "Cancel",
+    "errors": {
+      "email": "Please check the email address.",
+      "notSetUp": "Email sign-in is not available yet.",
+      "wait": "Please wait a minute before asking for another code.",
+      "tooMany": "Too many codes for now. Please try again later.",
+      "sendFailed": "The email could not be sent. Please try again.",
+      "expired": "This code has expired. Ask for a new one.",
+      "wrong": "That code is not right. Please try again.",
+      "locked": "Too many wrong tries. Ask for a new code.",
+      "generic": "Something went wrong. Please check your connection."
+    }
   }
 }

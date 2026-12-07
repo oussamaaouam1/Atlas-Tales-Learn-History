@@ -61,11 +61,34 @@ export default defineSchema({
     platform: platformValidator,
     appVersion: v.string(),
     locale: v.string(),
+    // Set while a parent account is signed in on this install (§7.8); progress then belongs to that user.
     linkedUserKey: v.optional(v.string()),
+    // Throttle for email-code requests from this install.
+    lastEmailCodeAtMs: v.optional(v.number()),
     ageBand: ageBandValidator,
     firstSeenAtMs: v.number(),
     lastSeenAtMs: v.number(),
   })
     .index('by_ownerKey', ['ownerKey'])
-    .index('by_installTokenHash', ['installTokenHash']),
+    .index('by_installTokenHash', ['installTokenHash'])
+    .index('by_linkedUserKey', ['linkedUserKey']),
+  // Optional parent accounts (§7.8). `ownerKey` is `user_<uuid>`; emails are stored lower-cased.
+  users: defineTable({
+    ownerKey: v.string(),
+    email: v.string(),
+    createdAtMs: v.number(),
+    lastSignInAtMs: v.number(),
+  })
+    .index('by_ownerKey', ['ownerKey'])
+    .index('by_email', ['email']),
+  // One pending 6-digit sign-in code per email; only a hash of the code is stored.
+  emailCodes: defineTable({
+    email: v.string(),
+    codeHash: v.string(),
+    expiresAtMs: v.number(),
+    attempts: v.number(),
+    sendWindowStartMs: v.number(),
+    sendsInWindow: v.number(),
+    lastSentAtMs: v.number(),
+  }).index('by_email', ['email']),
 });

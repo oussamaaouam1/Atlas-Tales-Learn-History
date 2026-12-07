@@ -157,5 +157,44 @@
     "title": "¡Ganaste un sello!",
     "add": "Añadir a mi pasaporte",
     "quiz": "Quiz y dato curioso"
+  },
+  "parentGate": {
+    "title": "Pide ayuda a un adulto",
+    "question": "Solo para adultos: ¿cuánto es {{a}} × {{b}}?",
+    "answer": "Respuesta",
+    "wrong": "No es correcto. Aquí tienes otra pregunta.",
+    "continue": "Continuar"
+  },
+  "account": {
+    "title": "Cuenta familiar",
+    "why": "Inicia sesión para guardar el progreso, los sellos del pasaporte y la racha, y recuperarlos en un teléfono nuevo.",
+    "email": "Correo del padre o la madre",
+    "sendCode": "Enviarme un código",
+    "codeSent": "Hemos enviado un código de 6 cifras a {{email}}.",
+    "code": "Código de 6 cifras",
+    "signIn": "Iniciar sesión",
+    "changeEmail": "Usar otro correo",
+    "signedInAs": "Sesión iniciada como",
+    "synced": "El progreso, los sellos y la racha se guardan en esta cuenta.",
+    "signOut": "Cerrar sesión",
+    "delete": "Eliminar mi cuenta",
+    "deleteTitle": "¿Eliminar la cuenta?",
+    "deleteWarning": "Esto elimina para siempre la cuenta y todo su progreso, sus sellos y su racha en todos los dispositivos.",
+    "deleteSendCode": "Enviar un código",
+    "deleteCodeSent": "Para confirmar, escribe el código que enviamos a {{email}}.",
+    "deleteConfirm": "Eliminar para siempre",
+    "deleted": "La cuenta se ha eliminado.",
+    "cancel": "Cancelar",
+    "errors": {
+      "email": "Revisa la dirección de correo.",
+      "notSetUp": "El inicio de sesión por correo aún no está disponible.",
+      "wait": "Espera un minuto antes de pedir otro código.",
+      "tooMany": "Demasiados códigos por ahora. Inténtalo más tarde.",
+      "sendFailed": "No se pudo enviar el correo. Inténtalo de nuevo.",
+      "expired": "Este código ha caducado. Pide uno nuevo.",
+      "wrong": "Ese código no es correcto. Inténtalo de nuevo.",
+      "locked": "Demasiados intentos fallidos. Pide un código nuevo.",
+      "generic": "Algo ha fallado. Revisa tu conexión."
+    }
   }
 }

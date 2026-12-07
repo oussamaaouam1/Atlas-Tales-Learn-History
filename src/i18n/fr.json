@@ -157,5 +157,44 @@
     "title": "Tu as gagné un tampon !",
     "add": "Ajouter à mon passeport",
     "quiz": "Quiz et anecdote"
+  },
+  "parentGate": {
+    "title": "Demande à un adulte",
+    "question": "Réservé aux adultes : combien font {{a}} × {{b}} ?",
+    "answer": "Réponse",
+    "wrong": "Pas tout à fait. Voici une nouvelle question.",
+    "continue": "Continuer"
+  },
+  "account": {
+    "title": "Compte famille",
+    "why": "Connectez-vous pour sauvegarder la progression, les tampons du passeport et la série, et les retrouver sur un nouveau téléphone.",
+    "email": "E-mail du parent",
+    "sendCode": "Recevoir un code",
+    "codeSent": "Nous avons envoyé un code à 6 chiffres à {{email}}.",
+    "code": "Code à 6 chiffres",
+    "signIn": "Se connecter",
+    "changeEmail": "Utiliser un autre e-mail",
+    "signedInAs": "Connecté en tant que",
+    "synced": "La progression, les tampons et la série sont sauvegardés sur ce compte.",
+    "signOut": "Se déconnecter",
+    "delete": "Supprimer mon compte",
+    "deleteTitle": "Supprimer le compte ?",
+    "deleteWarning": "Cela supprime définitivement le compte et toute sa progression, ses tampons et sa série, sur tous les appareils.",
+    "deleteSendCode": "Envoyer un code",
+    "deleteCodeSent": "Pour confirmer, saisissez le code envoyé à {{email}}.",
+    "deleteConfirm": "Supprimer définitivement",
+    "deleted": "Le compte a été supprimé.",
+    "cancel": "Annuler",
+    "errors": {
+      "email": "Vérifiez l’adresse e-mail.",
+      "notSetUp": "La connexion par e-mail n’est pas encore disponible.",
+      "wait": "Patientez une minute avant de demander un autre code.",
+      "tooMany": "Trop de codes pour le moment. Réessayez plus tard.",
+      "sendFailed": "L’e-mail n’a pas pu être envoyé. Réessayez.",
+      "expired": "Ce code a expiré. Demandez-en un nouveau.",
+      "wrong": "Ce code n’est pas le bon. Réessayez.",
+      "locked": "Trop d’essais incorrects. Demandez un nouveau code.",
+      "generic": "Un problème est survenu. Vérifiez votre connexion."
+    }
   }
 }

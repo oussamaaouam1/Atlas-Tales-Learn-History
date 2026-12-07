@@ -1,7 +1,7 @@
 import { ConvexError, v } from 'convex/values';
 
 import { query } from './_generated/server';
-import { requireInstall } from './lib/installAuth';
+import { requireOwner } from './lib/owner';
 import { dayNumber, visibleStreak } from './lib/streaks';
 
 // Bounds: a reader collects at most one stamp per published story; the catalogue stays far below these.
@@ -19,11 +19,11 @@ export const passport = query({
     inProgress: v.array(v.string()),
   }),
   handler: async (ctx, args) => {
-    const install = await requireInstall(ctx, args.installToken);
+    const owner = await requireOwner(ctx, args.installToken);
     const stamps = [];
     for (const row of await ctx.db
       .query('stamps')
-      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey))
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', owner.ownerKey))
       .take(MAX_STAMPS)) {
       const story = await ctx.db.get('stories', row.storyId);
       if (story && story.status === 'published' && story.available) {
@@ -33,7 +33,7 @@ export const passport = query({
     const inProgress: string[] = [];
     for (const row of await ctx.db
       .query('storyProgress')
-      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', install.ownerKey))
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', owner.ownerKey))
       .take(MAX_PROGRESS)) {
       if (row.completedAtMs !== undefined) continue;
       const story = await ctx.db.get('stories', row.storyId);
@@ -48,11 +48,11 @@ export const streak = query({
   args: { installToken: v.string(), localDate: v.string() },
   returns: v.object({ currentDays: v.number(), bestDays: v.number(), listenedToday: v.boolean() }),
   handler: async (ctx, args) => {
-    const install = await requireInstall(ctx, args.installToken);
+    const owner = await requireOwner(ctx, args.installToken);
     if (dayNumber(args.localDate) === null) throw new ConvexError('Invalid local date');
     const row = await ctx.db
       .query('streaks')
-      .withIndex('by_ownerKey', (q) => q.eq('ownerKey', install.ownerKey))
+      .withIndex('by_ownerKey', (q) => q.eq('ownerKey', owner.ownerKey))
       .unique();
     return visibleStreak(row, args.localDate);
   },
