@@ -109,3 +109,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 101 | 2026-12-07 | How to add a sender ("from") email in Resend | done | Explained: Resend has no per-address setup; verify the domain motkan.com (Domains → Add domain → DNS records), then any @motkan.com address can send. |
 | 102 | 2026-12-07 | Use Resend's test sender for now | done | AUTH_EMAIL_FROM set to "Atlas Tales <onboarding@resend.dev>" on Convex dev and in .env.local. Test codes only reach the email of the Resend account; switch to @motkan.com after the domain is verified. |
 | 103 | 2026-12-07 | How many stories exist now? (authentication paused, owner returns to it later) | done | Count given in chat; auth step 1 parked until owner is back (#98). |
+| 104 | 2026-12-07 | Analytics: what consumes the most Claude tokens when creating a story? | done | Breakdown and savings ideas given in chat (script writing in 4 languages, review agent, fix lists, context). |
