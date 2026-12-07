@@ -34,6 +34,7 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - budj-bim-6600 (Oceania, Budj Bim): new style (oil pastel). Script reviewed (facts, cultural respect, 4 languages) + all images + stamp done (stamp registered). Waits for owner audio. Recommend Gunditj Mirring review before publishing.
 - great-zimbabwe-1300 (Africa, Great Zimbabwe): new style (claymation). Script reviewed (facts, respect, 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
 - hokusai-1831 (Asia, Edo/Tokyo): new style (ukiyo-e inspired print). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Optional redraw: img-32 shows a few cherry blossoms (May date). Waits for owner audio.
+- apollo-11-1969 (Americas, Kennedy Space Center): new style (retro 1960s space-age). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Optional redraws: img-03 (crowd at secret Vostok launch), img-31 (kneeling in A7L suit), img-32 (capsule too close to surface). Waits for owner audio.
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
 spawn-art.sh <slug> (4 GPT image threads + cover + stamp; check limits first); resume-art.sh <slug> (after a limit: one thread for only the missing images); convert.cjs <slug> (run from the repo root:

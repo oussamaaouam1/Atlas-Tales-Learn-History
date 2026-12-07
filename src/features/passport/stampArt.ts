@@ -23,6 +23,7 @@ const EMBLEMS: Record<string, number> = {
   'budj-bim-6600': require('../../../assets/passport/placeholder-stamp-budj-bim-6600.webp'),
   'great-zimbabwe-1300': require('../../../assets/passport/placeholder-stamp-great-zimbabwe-1300.webp'),
   'hokusai-1831': require('../../../assets/passport/placeholder-stamp-hokusai-1831.webp'),
+  'apollo-11-1969': require('../../../assets/passport/placeholder-stamp-apollo-11-1969.webp'),
 };
 
 /** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
