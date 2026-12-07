@@ -2,6 +2,7 @@
 import { mutation, env } from './_generated/server';
 import { internal } from './_generated/api';
 import { storyFields, pageFields, imageFields } from './contentValidators';
+import { MAX_STORY_PAGES } from './stories';
 const { available: _available, ...inputStoryFields } = storyFields;
 export const upsertStory = mutation({
   args: { adminKey: v.string(), story: v.object(inputStoryFields), pages: v.array(v.object(pageFields)), images: v.array(v.object(imageFields)) },
@@ -12,7 +13,7 @@ export const upsertStory = mutation({
     // STORY_SPEC counts for real stories; test- stories may be shorter (owner, BACKLOG #32).
     const isTest = story.slug.startsWith('test-');
     const [minPages, minImages] = isTest ? [12, 12] : [32, 40];
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story.slug) || pages.length < minPages || pages.length > 40 || images.length < minImages || images.length > 60 || story.pageCount !== pages.length) throw new ConvexError('Invalid story counts or slug');
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story.slug) || pages.length < minPages || pages.length > MAX_STORY_PAGES || images.length < minImages || images.length > 60 || story.pageCount !== pages.length) throw new ConvexError('Invalid story counts or slug');
     if (!Number.isFinite(story.releaseAt) || !Number.isFinite(story.proEarlyAccessAt) || story.proEarlyAccessAt > story.releaseAt || story.durationSec <= 0) throw new ConvexError('Invalid release or duration');
     if (story.chapters.length !== 3 || story.quiz.length !== 3) throw new ConvexError('Expected three chapters and questions');
     story.quiz.forEach(q => { if (q.options.length < 3 || q.options.length > 4 || !Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex >= q.options.length) throw new ConvexError('Invalid quiz'); });

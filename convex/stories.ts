@@ -1,4 +1,6 @@
 ﻿import { paginationOptsValidator, paginationResultValidator } from 'convex/server';
+// Owner, BACKLOG #108: page count depends on the story (32–44).
+export const MAX_STORY_PAGES = 44;
 import { v } from 'convex/values';
 import { query, internalMutation } from './_generated/server';
 import schema from './schema';
@@ -14,7 +16,7 @@ export const getStory = query({
   handler: async (ctx, { slug }) => {
     const story = await ctx.db.query('stories').withIndex('by_slug', q => q.eq('slug', slug)).unique();
     if (!story || story.status !== 'published' || !story.available) return null;
-    const pages = await ctx.db.query('storyPages').withIndex('by_storyId_and_page', q => q.eq('storyId', story._id)).take(40);
+    const pages = await ctx.db.query('storyPages').withIndex('by_storyId_and_page', q => q.eq('storyId', story._id)).take(MAX_STORY_PAGES);
     const images = await ctx.db.query('storyImages').withIndex('by_storyId_and_page_and_order', q => q.eq('storyId', story._id)).take(60);
     return { story, pages, images };
   },

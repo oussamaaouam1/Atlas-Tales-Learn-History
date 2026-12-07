@@ -8,7 +8,7 @@
 
 ## 0. The product in one paragraph
 
-A family app (all ages) with a colourful world map. Tapping a place opens a **true, exciting story from history**, told in **Arabic, French, Spanish and English** with the same visuals. Stories are **32–40 pages** (about 12–20 minutes), split into **3 chapters**, with **40–60 images**. Tone: real, gripping and lightly funny, never a textbook. A friendly **guide character** introduces the story and makes 2–3 short asides per chapter.
+A family app (all ages) with a colourful world map. Tapping a place opens a **true, exciting story from history**, told in **Arabic, French, Spanish and English** with the same visuals. Stories are **32–44 pages**, depending on the story (usually about 40; about 12–22 minutes), split into **3 chapters**, with **40–60 images**. Tone: real, gripping and lightly funny, never a textbook. A friendly **guide character** introduces the story and makes 2–3 short asides per chapter.
 
 ## 1. Roles
 
@@ -98,7 +98,7 @@ At least **2 independent reputable sources** for each key claim (encyclopedias, 
 ## 7. Writing rules
 
 - **Per page:** 40–70 words (2–4 sentences), about 20–35 seconds of narration.
-- **Total:** about 1,600–2,600 words for 32–40 pages.
+- **Total:** about 1,600–2,900 words for 32–44 pages (the length depends on the story).
 - **Readable for age 8+**, interesting for adults: short sentences, concrete images, sensory details.
 - **Hook in the first 20 seconds.** Every page ends with a small pull forward (a question, a surprise, a "but…").
 - **Guide character:** intro on page 1, 2–3 short funny asides per chapter (one sentence each), sign-off on the last page. Marked with `"speaker": "guide"`.
@@ -228,7 +228,7 @@ Placeholder. Will define: the global STYLE TAG, colour palette, lighting, guide 
 - [ ] No prophet depicted; `depict` set correctly for every character
 - [ ] All 4 languages filled for every text field (title, hook, chapters, pages, didYouKnow, quiz)
 - [ ] Names consistent with the `names` table in every language
-- [ ] 32–40 pages, 3 chapters, cliffhangers at the end of chapters 1 and 2
+- [ ] 32–44 pages (owner, BACKLOG #108: length depends on the story), 3 chapters, cliffhangers at the end of chapters 1 and 2
 - [ ] 40–60 images; every page has at least 1 image; every image has `durationSec`
 - [ ] Images: no text, no modern borders or flags; cutouts on transparent background; WebP optimized
 - [ ] Audio: one file per page per language, names pronounced correctly, M4A

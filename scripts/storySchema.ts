@@ -4,8 +4,9 @@ const text = z.string().trim().min(1).max(10000);
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100);
 export const localized = z.object({ ar: text, fr: text, es: text, en: text });
 /** Page and image counts: STORY_SPEC rules for real stories; relaxed only for test- stories (owner, BACKLOG #32). */
-export const STORY_LIMITS = { pages: [32, 40], images: [40, 60] } as const;
-export const TEST_STORY_LIMITS = { pages: [12, 40], images: [12, 60] } as const;
+// Page count depends on the story (owner, BACKLOG #108): 32–44, usually about 40.
+export const STORY_LIMITS = { pages: [32, 44], images: [40, 60] } as const;
+export const TEST_STORY_LIMITS = { pages: [12, 44], images: [12, 60] } as const;
 type Limits = { pages: readonly [number, number]; images: readonly [number, number] };
 
 export function makeStorySchema(limits: Limits) {

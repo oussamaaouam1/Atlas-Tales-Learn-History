@@ -26,7 +26,7 @@ and release row. Short test stories need `--test` and a `test-` slug.
 `CONVEX_ADMIN_KEY` must match between `.env.local` and the target Convex deployment.
 Never expose this key or R2 credentials through EXPO_PUBLIC variables.
 
-Map results are paginated. Story reads return at most 40 pages and 60 images.
+Map results are paginated. Story reads return at most 44 pages and 60 images.
 Drafts and future releases are excluded. A scheduled internal mutation enables a
 release using server time; client clocks cannot bypass this. Pro early-access
 entitlement enforcement is deferred to the monetization phase; until then early

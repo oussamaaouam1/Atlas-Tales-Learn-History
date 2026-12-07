@@ -31,7 +31,7 @@ describe('test-story mode', () => {
   }
 
   test('real stories keep the STORY_SPEC limits', () => {
-    expect(STORY_LIMITS.pages).toEqual([32, 40]);
+    expect(STORY_LIMITS.pages).toEqual([32, 44]);
     expect(storySchema.safeParse(short('test-short')).success).toBe(false);
   });
 

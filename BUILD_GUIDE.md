@@ -17,7 +17,7 @@ A family app (all ages) where a **colourful illustrated world map** is the home 
 | Platforms | iOS (iPhone, iPad) and Android |
 | Orientation | **Landscape** on phones and iPad (owner decision, 18 Nov 2026: full-screen story images; the equirectangular world map is 2:1 and fills a landscape screen) |
 | Languages | Arabic (right-to-left), French, Spanish, English: UI, text and narration |
-| Story format | 32–40 pages, 3 chapters, 40–60 images, per-page audio per language, 12–20 minutes |
+| Story format | 32–44 pages (depends on the story), 3 chapters, 40–60 images, per-page audio per language, 12–22 minutes |
 | Monetization | All stories free with gentle ads; **Pro** ($2.99/month, $19.99/year) = no ads + early access + offline downloads + background playback + sleep timer |
 | Audience | Families and all ages → Google Play **Families policy** applies; not in Apple's Kids category |
 | Accounts | Anonymous by default; optional parent email login |
@@ -343,7 +343,7 @@ Splash ──► AgeScreen (first launch only) ──► LanguageScreen (first l
 ## 10. Content pipeline (code side)
 
 - **Story folder** (local, from production): `content/<slug>/story.json` (format in `STORY_SPEC.md`), `cover.webp`, `images/<id>.webp`, `audio/<lang>/<page>.m4a`.
-- `scripts/validateStory.ts <folder>`: zod schema check: 4 languages everywhere, 32–40 pages, 3 chapters, every page has ≥ 1 image, every image has `durationSec`, quiz has 3 questions with a valid `answerIndex`, `location` and `era` set, every referenced file exists. Fails loudly with a list of problems.
+- `scripts/validateStory.ts <folder>`: zod schema check: 4 languages everywhere, 32–44 pages, 3 chapters, every page has ≥ 1 image, every image has `durationSec`, quiz has 3 questions with a valid `answerIndex`, `location` and `era` set, every referenced file exists. Fails loudly with a list of problems.
 - `scripts/uploadStory.ts <folder> [--release YYYY-MM-DD]`: runs the validation, uploads files to R2 as `stories/<slug>/cover.webp`, `images/1..N.webp` (story order) and `audio/AR|FR|ES|EN/<page>.m4a` (versioned URLs `?v=<hash>`; old objects of the story are removed after a successful upload), then calls a Convex admin mutation (`admin.upsertStory`, protected by an admin key) that writes `stories`, `storyPages`, `storyImages` and the `releases` row. Idempotent: re-running updates the story.
 - Audio format: AAC/M4A mono 64–96 kbps. Images: WebP (Oussama's own optimization tool).
 
