@@ -118,3 +118,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 110 | 2026-12-07 | Run the server to open the app | done | Expo (Expo Go) running in bb terminal "Expo (8082)", exp://192.168.100.70:8082. |
 | 111 | 2026-12-08 | Image quota ran out during Antikythera art | checkpoint | 17 of 48 images done (detail-11 detail-20 img-01 img-02 img-05 img-06 img-11 img-12 img-13 img-21 img-22 img-23 img-31 img-32 img-33 img-34 img-35 ), cover and stamp missing. Threads stopped. Resume later with resume-art.sh (draws only missing ids). |
 | 112 | 2026-12-08 | Quota is back: resume image generation | doing | Resuming Antikythera with resume-art.sh (missing ids only). |
+| 113 | 2026-12-08 | Evaluate efficiency/quality of the new story process | discussing | Numbers and a proposed blind audit given in chat. |
