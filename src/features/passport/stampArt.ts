@@ -26,6 +26,7 @@ const EMBLEMS: Record<string, number> = {
   'apollo-11-1969': require('../../../assets/passport/placeholder-stamp-apollo-11-1969.webp'),
   'endurance-1915': require('../../../assets/passport/placeholder-stamp-endurance-1915.webp'),
   'everest-survey-1852': require('../../../assets/passport/placeholder-stamp-everest-survey-1852.webp'),
+  'antikythera-mechanism-100bc': require('../../../assets/passport/placeholder-stamp-antikythera-mechanism-100bc.webp'),
 };
 
 /** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
