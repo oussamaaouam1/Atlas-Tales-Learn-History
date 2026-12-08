@@ -120,3 +120,4 @@ Status: `todo` · `doing` · `done` · `parked` (waiting on something).
 | 112 | 2026-12-08 | Quota is back: resume image generation | doing | Resuming Antikythera with resume-art.sh (missing ids only). |
 | 113 | 2026-12-08 | Evaluate efficiency/quality of the new story process | discussing | Numbers and a proposed blind audit given in chat. |
 | 114 | 2026-12-08 | Content quality must stay high to keep the audience | done (rule) | Pipeline now quality first: story-editor pass on English (strongest model), final language check back on the strongest model; Sonnet only drafts the translation. Blind audit (old Hokusai vs new Endurance) running. |
+| 115 | 2026-12-08 | Blind audit result | done | Endurance (new) 8.5 vs Hokusai (old) 7.5 overall; storytelling 9 vs 7; Arabic weakest in both (7/10: idioms translated word for word, wrong word senses). Fixing both stories now; proposing an Arabic polish pass before the owner records each story. |
