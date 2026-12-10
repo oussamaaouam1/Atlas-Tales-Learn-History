@@ -38,6 +38,9 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - endurance-1915 (Antarctica, Weddell Sea): first story made with the token-saving pipeline (#105): English first, fact fixes 26, Sonnet translation, language fixes 8, all applied by apply-fixes.cjs. Style: painterly polar pastel. All images + stamp done (stamp registered). Waits for owner audio.
 - everest-survey-1852 (Asia, Everest; first South Asia story): pipeline #105 (writer agent EN draft, 17 fact fixes, Sonnet translation, 5 language fixes). Style: engraved survey-atlas watercolour. All images + stamp done (stamp registered). Waits for owner audio.
 - antikythera-mechanism-100bc (Europe, Antikythera; 41 pages): script done with pipeline #105 (14 fact fixes, Sonnet translation, 4 language fixes). Style: Greek fresco/mosaic. All images + stamp done (resumed 2026-12-08; stamp registered). Waits for owner audio.
+- sejong-hangul-1443 (East Asia, Korea; quality-first pipeline: fact + story editor + strongest-model language check, 29 language fixes). Style: Korean minhwa folk painting. All images + stamp done (2026-12-10; stamp registered). Waits for owner audio.
+- marie-curie-1898 (Europe, Paris; 44 pages; fact 13, story 11, language 50 fixes). Art in progress (2026-12-10).
+- rapa-nui-moai-1200 (Oceania, Rapa Nui; 41 pages; fact 24, story 21, language 40 fixes). Text done; art after Marie Curie.
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
 spawn-art.sh <slug> (4 GPT image threads + cover + stamp; check limits first); resume-art.sh <slug> (after a limit: one thread for only the missing images); convert.cjs <slug> (run from the repo root:
