@@ -45,7 +45,9 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - wright-brothers-1903 (Americas, Kitty Hawk; 40 pages, 53 images; fact 22+1 tag, story 18, language 31 fixes). Style: ink-and-watercolour sketchbook. Text done (2026-12-10); art queued.
 - benin-bronzes-1500 (Africa, Benin City; 40 pages, 52 images; fact 9+1 tag, story 12, language 17 fixes). Style: West-African bronze-glow painting. Text done (2026-12-10); art queued.
 - rapa-nui-moai-1200: all images + stamp done (2026-12-11; stamp registered). Style: luminous gouache-and-pastel. Waits for owner audio.
-- gutenberg-1450: art in progress (2026-12-11).
+- gutenberg-1450: all images + stamp done (2026-12-11; stamp registered). Waits for owner audio.
+- wright-brothers-1903: art in progress (2026-12-11).
+- jantar-mantar-1724: English draft done (40 pages, 50 images, schema OK); fact check waits for Claude quota (pool empty until ~15:10 UTC 2026-12-11).
 - jantar-mantar-1724 (South Asia, Jaipur): English draft in progress (2026-12-10).
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);
