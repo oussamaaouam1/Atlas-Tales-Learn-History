@@ -31,6 +31,7 @@ const EMBLEMS: Record<string, number> = {
   'marie-curie-1898': require('../../../assets/passport/placeholder-stamp-marie-curie-1898.webp'),
   'rapa-nui-moai-1200': require('../../../assets/passport/placeholder-stamp-rapa-nui-moai-1200.webp'),
   'gutenberg-1450': require('../../../assets/passport/placeholder-stamp-gutenberg-1450.webp'),
+  'wright-brothers-1903': require('../../../assets/passport/placeholder-stamp-wright-brothers-1903.webp'),
 };
 
 /** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
