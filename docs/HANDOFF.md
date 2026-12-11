@@ -47,7 +47,7 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - rapa-nui-moai-1200: all images + stamp done (2026-12-11; stamp registered). Style: luminous gouache-and-pastel. Waits for owner audio.
 - gutenberg-1450: all images + stamp done (2026-12-11; stamp registered). Waits for owner audio.
 - wright-brothers-1903: all images + stamp done (2026-12-11; stamp registered). Waits for owner audio.
-- benin-bronzes-1500: art in progress (2026-12-11).
+- benin-bronzes-1500: all images + stamp done (2026-12-11; detail-01 redrawn as a true close-up; stamp registered). Waits for owner audio.
 - jantar-mantar-1724: English draft done (40 pages, 50 images, schema OK); fact check waits for Claude quota (pool empty until ~15:10 UTC 2026-12-11).
 - jantar-mantar-1724 (South Asia, Jaipur): English draft in progress (2026-12-10).
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
