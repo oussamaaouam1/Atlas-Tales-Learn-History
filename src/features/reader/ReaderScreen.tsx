@@ -1,9 +1,10 @@
 import { useMutation, useQuery } from 'convex/react';
+import { BlurTargetView, BlurView } from 'expo-blur';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { Image } from 'expo-image';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -82,6 +83,7 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
   const [sheet, setSheet] = useState<'chapters' | 'text' | null>(null);
   const [chapterBreak, setChapterBreak] = useState<ChapterBreak | null>(null);
   const [chrome, setChrome] = useState(true);
+  const artRef = useRef<ComponentRef<typeof View>>(null);
   // Guide intro on page 1 (design 7C, owner BACKLOG #42); dismissed by Let's go / Skip intro or leaving page 1.
   const [intro, setIntro] = useState(true);
   const [prefsLoaded, setPrefsLoaded] = useState(false);
@@ -373,13 +375,16 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
 
   return (
     <View style={styles.root}>
-      <ImageSequencer
-        url={image?.url}
-        imageKey={`${page}-${image?.order ?? 0}`}
-        page={page}
-        rtl={storyLanguage === 'ar'}
-        dimmed={chapterBreak !== null}
-      />
+      {/* Blur target: on Android the player's frosted glass blurs this view (owner, BACKLOG #122). */}
+      <BlurTargetView ref={artRef} style={StyleSheet.absoluteFill} pointerEvents="none">
+        <ImageSequencer
+          url={image?.url}
+          imageKey={`${page}-${image?.order ?? 0}`}
+          page={page}
+          rtl={storyLanguage === 'ar'}
+          dimmed={chapterBreak !== null}
+        />
+      </BlurTargetView>
 
       {/* Tap the picture to hide or show the controls (#37); swipe it sideways to turn the page (#39). */}
       <GestureDetector gesture={artGesture}>
@@ -456,6 +461,7 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
                 progress={storyProgress(page, pageCount, status.currentTime / pageDuration)}
                 marks={chapterMarks(chapters, pageCount)}
                 onTogglePlay={() => setPlaying((p) => !p)}
+                blurTarget={artRef}
               />
               <View style={styles.side} pointerEvents="box-none">
                 <RoundButton accessibilityLabel={t('reader.textAndLanguage')} color={tokens.color.accent} onPress={() => setSheet('text')}>
@@ -474,6 +480,14 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
             {/* Bottom: one wide text card with previous / next inside it (owner, BACKLOG #37). */}
             {showText && current ? (
               <Animated.View key={`${page}-${storyLanguage}`} entering={FadeIn.duration(450)} style={styles.textCard}>
+                <BlurView
+                  intensity={60}
+                  tint="light"
+                  blurTarget={artRef}
+                  blurMethod="dimezisBlurViewSdk31Plus"
+                  style={StyleSheet.absoluteFill}
+                  pointerEvents="none"
+                />
                 <RoundButton accessibilityLabel={t('reader.previous')} onPress={goPrev} disabled={page <= 1} size={42}>
                   <DirectionalIcon direction="back" size={20} color={tokens.color.primary} />
                 </RoundButton>
@@ -646,8 +660,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.spacing.sm,
     paddingVertical: tokens.spacing.sm,
     borderRadius: tokens.radius.lg,
-    backgroundColor: 'rgba(255, 255, 255, 0.96)',
-    ...tokens.shadow.card,
+    // Frosted glass like the player (owner, BACKLOG #122), with a stronger tint because this is the text
+    // people read. No drop shadow (shows through translucent views on Android); a light edge instead.
+    overflow: 'hidden',
+    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.8)',
   },
   textGreyed: { opacity: 0.6 },
   wordNow: { color: tokens.color.primary },
@@ -669,7 +687,8 @@ const styles = StyleSheet.create({
   bubbleText: { flexDirection: 'row' },
   introButtons: { flexDirection: 'row', alignItems: 'center', gap: tokens.spacing.sm },
   lineWrap: { flex: 1 },
-  pageText: { color: tokens.color.text, textAlign: 'center' },
+  // Soft white glow keeps the words sharp on the glass card over busy pictures (#122).
+  pageText: { color: tokens.color.text, textAlign: 'center', textShadowColor: 'rgba(255, 255, 255, 0.85)', textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } },
   showText: {
     flexDirection: 'row',
     alignItems: 'center',

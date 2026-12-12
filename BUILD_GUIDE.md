@@ -45,6 +45,7 @@ Use the latest stable **Expo SDK** at project start (Pillow Tales runs SDK 54; d
 | Animation | React Native Reanimated + Gesture Handler | Map zoom, image pan and zoom, parallax, transitions |
 | Map overlay | `react-native-svg` | Tappable regions and pins over illustrated map images |
 | Images | `expo-image` (WebP, caching, prefetch) | Fast decoding and caching of 40–60 images per story |
+| Glass effect | `expo-blur` (`BlurView` + `BlurTargetView` on Android) | Frosted-glass reader player over the illustration (owner, BACKLOG #122) |
 | Audio | `expo-audio` (background playback enabled) | Per-page narration, lock-screen controls |
 | Files | `expo-file-system` | Offline downloads |
 | Storage | AsyncStorage (preferences), SecureStore (tokens) | Same split as before |
