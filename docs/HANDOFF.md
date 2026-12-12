@@ -48,7 +48,7 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - gutenberg-1450: all images + stamp done (2026-12-11; stamp registered). Waits for owner audio.
 - wright-brothers-1903: all images + stamp done (2026-12-11; stamp registered). Waits for owner audio.
 - benin-bronzes-1500: all images + stamp done (2026-12-11; detail-01 redrawn as a true close-up; stamp registered). Waits for owner audio.
-- jantar-mantar-1724: English draft done (40 pages, 50 images, schema OK); fact check waits for Claude quota (pool empty until ~15:10 UTC 2026-12-11).
+- jantar-mantar-1724 (South Asia, Jaipur; 40 pages, 50 images; fact 16, story 16, language 16 fixes). Style: Rajput miniature. All images + stamp done (2026-12-12; stamp registered). Waits for owner audio. Story generation paused after this one (#121).
 - jantar-mantar-1724 (South Asia, Jaipur): English draft in progress (2026-12-10).
 - RULE (#89): when the image model stops, stop launching threads, convert what is done, update this list, commit. Resume with resume-art.sh <slug>.
 Tools (local, content/_generators/): build.cjs (shared builder) + one <slug>.cjs per story (node content/_generators/<slug>.cjs <repo>);

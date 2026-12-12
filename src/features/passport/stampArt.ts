@@ -33,6 +33,7 @@ const EMBLEMS: Record<string, number> = {
   'gutenberg-1450': require('../../../assets/passport/placeholder-stamp-gutenberg-1450.webp'),
   'wright-brothers-1903': require('../../../assets/passport/placeholder-stamp-wright-brothers-1903.webp'),
   'benin-bronzes-1500': require('../../../assets/passport/placeholder-stamp-benin-bronzes-1500.webp'),
+  'jantar-mantar-1724': require('../../../assets/passport/placeholder-stamp-jantar-mantar-1724.webp'),
 };
 
 /** The story's stamp emblem, or undefined (the stamp then shows a compass rose drawn in code). */
