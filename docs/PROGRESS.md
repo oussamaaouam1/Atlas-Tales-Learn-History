@@ -167,3 +167,8 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - App: Settings > Family account behind a new parent gate (multiplication 6–9 × 6–9, accepts Arabic-Indic digits). Strings in en/fr/es/ar.
 - Tests: 71 server (15 new: codes, lockout, expiry, throttles, merge across two phones, sign-out, delete), 126 app (parent gate, error mapping).
 - Open: owner sets RESEND_API_KEY and AUTH_EMAIL_FROM on Convex; device check in en + ar; step 2 Sign in with Apple, step 3 Google (needs OAuth client IDs and a dev build).
+
+## 2026-12-13 - Phase 6 accepted
+- Owner confirmed the passport (booklet, stamps, page turn) on device. Acceptance: stamp on completion (tested, seen on device); streak across days (tested, map chip on device); future-dated story hidden until its date (Mansa Musa: hidden 2026-11-30, live at 2026-12-01 00:00 UTC; New badge for 7 days).
+- Since the last entry: reader glass UI (expo-blur, #122); 7 more stories finished (26 waiting for audio); narration script rebuilt for chapter requests with located page starts and a transcript check (#123), English House of Wisdom 39/40.
+- Next: sound effects (#126) and the "back in time" story transition (#127), then sign-in steps 2/3; Phase 7 (RevenueCat/AdMob) last.
