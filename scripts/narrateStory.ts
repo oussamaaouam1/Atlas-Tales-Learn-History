@@ -1,11 +1,23 @@
 /**
- * Story narration with Gemini TTS (owner, BACKLOG #32): one request per page per language,
- * WAV → mono AAC/M4A (STORY_SPEC §10: audio/<lang>/<page>.m4a). Free-tier friendly: paced requests,
- * retries on 429 using the server's retry delay, skips files already made, and stops cleanly on a
- * daily quota so a later run resumes.
+ * Story narration with Gemini TTS (owner, BACKLOG #32, #123): one voice per story language, style for
+ * listeners of all ages, AAC/M4A output (STORY_SPEC §10: audio/<lang>/<page>.m4a).
  *
- * Usage: pnpm story:narrate <folder> [--lang en,fr] [--pages 1-6] [--delay 7000] [--timings-only]
- * Env (.env.local): GEMINI_API_KEY; optional GEMINI_TTS_MODEL, FFMPEG (path to ffmpeg).
+ * Batch mode (default): consecutive pages of one chapter go in ONE request (up to --max-chars). The text
+ * model (separate free quota) then locates where each page starts in the recording, cuts snap to the
+ * nearest pause, and a transcript check compares every page's first and last words with its text; wrong
+ * pages are redone one page per request. (Cutting at the longest pauses alone failed: the voice pauses as
+ * long between sentences as between pages.) --batch page = one request per page.
+ *
+ * Free-tier friendly: paced requests, retries on 429 using the server's retry delay, skips files already
+ * made, reuses downloaded audio, and stops cleanly on a daily quota so a later run resumes.
+ *
+ * Usage: pnpm story:narrate <folder> [--lang en,ar] [--pages 1-13] [--batch chapter|page] [--max-chars 4500]
+ *          [--voice Name] [--voice-test Sulafat,Charon] [--check] [--delay 7000] [--timings-only]
+ *   --check: transcribe existing pages (text model, one request per ~14 pages) and redo, one page per
+ *   request, any page that does not start and end like its text. Runs automatically after each batch.
+ *   --check --dry: only report wrong pages (deletes nothing).
+ *   --resplit --pages A-B: join existing pages A..B and cut them again (no TTS request).
+ * Env (.env.local): GEMINI_API_KEY; optional GEMINI_TTS_MODEL, GEMINI_CHECK_MODEL, FFMPEG (path to ffmpeg).
  */
 import { execFile } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
@@ -21,24 +33,26 @@ const run = promisify(execFile);
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 export const DEFAULT_MODEL = 'gemini-3.8-flash-tts';
 
-/** Voices from the Gemini TTS voice list: Sulafat "Warm" for the narrator, Achird "Friendly" for the guide. */
-export const VOICES = { narrator: 'Sulafat', guide: 'Achird' } as const;
-/** Short style notes (the docs warn long director's notes cause voice drift). */
-export const STYLES = {
-  narrator: 'warm, gentle storyteller for children, unhurried, full of wonder',
-  guide: 'friendly, playful guide smiling while talking to a child',
-} as const;
-
-type Speaker = keyof typeof VOICES;
 type Lang = (typeof languages)[number];
 
-export function ttsRequest(text: string, speaker: Speaker, model = DEFAULT_MODEL, withStyle = true) {
-  const annotations = withStyle ? [{ type: 'speech_metadata', style: STYLES[speaker] }] : [];
+/** One voice per story language (owner, BACKLOG #123); chosen by ear from the voice test. */
+export const VOICE_BY_LANG: Record<Lang, string> = { en: 'Sulafat', fr: 'Sulafat', es: 'Sulafat', ar: 'Sulafat' };
+
+/** Short style notes (the docs warn long director's notes cause voice drift). For ALL ages (owner, #106). */
+export const STYLES = {
+  narrator: 'warm, clear storyteller for listeners of all ages, unhurried, full of wonder',
+  guide: 'friendly, lively guide with a smile, for listeners of all ages',
+  batch: 'warm, clear storyteller for all ages, unhurried; a long pause between paragraphs',
+} as const;
+export type Style = keyof typeof STYLES;
+
+export function ttsRequest(text: string, voice: string, style: Style, model = DEFAULT_MODEL, withStyle = true) {
+  const annotations = withStyle ? [{ type: 'speech_metadata', style: STYLES[style] }] : [];
   return {
     model,
     input: [{ type: 'user_input', content: [{ type: 'text', text, annotations }] }],
     response_format: { type: 'audio' },
-    generation_config: { speech_config: [{ voice: VOICES[speaker] }] },
+    generation_config: { speech_config: [{ voice }] },
   };
 }
 
@@ -80,6 +94,101 @@ export function splitDuration(totalSec: number, imageCount: number): number[] {
   return Array.from({ length: imageCount }, () => each);
 }
 
+/** Groups consecutive page numbers of the same chapter into requests of at most maxChars (≥ 1 page each). */
+export function planBatches(pages: readonly { page: number; chapter: number; chars: number }[], maxChars: number): number[][] {
+  const batches: number[][] = [];
+  let current: number[] = [];
+  let chars = 0;
+  let last: { page: number; chapter: number } | null = null;
+  for (const p of pages) {
+    const breaks = last !== null && (p.chapter !== last.chapter || p.page !== last.page + 1 || chars + p.chars > maxChars);
+    if (breaks && current.length) {
+      batches.push(current);
+      current = [];
+      chars = 0;
+    }
+    current.push(p.page);
+    chars += p.chars;
+    last = p;
+  }
+  if (current.length) batches.push(current);
+  return batches;
+}
+
+export interface Silence {
+  start: number;
+  end: number;
+}
+
+/** Silences from ffmpeg silencedetect output. */
+export function parseSilences(log: string): Silence[] {
+  const out: Silence[] = [];
+  let start: number | null = null;
+  for (const line of log.split(/\r?\n/)) {
+    const s = /silence_start:\s*(-?\d+(?:\.\d+)?)/.exec(line);
+    if (s) start = Math.max(0, Number(s[1]));
+    const e = /silence_end:\s*(\d+(?:\.\d+)?)/.exec(line);
+    if (e && start !== null) {
+      out.push({ start, end: Number(e[1]) });
+      start = null;
+    }
+  }
+  return out;
+}
+
+/** Words for comparing a transcript with the page text: lower case, no accents/diacritics/punctuation. */
+export function normalizeWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/ـ/g, '') // Arabic tatweel
+    .replace(/ة/g, 'ه') // ة → ه
+    .replace(/ى/g, 'ي') // ى → ي
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/** Length of the longest common subsequence of two word lists (order-aware, tolerant of a few errors). */
+export function commonWords(a: readonly string[], b: readonly string[]): number {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) dp[i]![j] = a[i - 1] === b[j - 1] ? dp[i - 1]![j - 1]! + 1 : Math.max(dp[i - 1]![j]!, dp[i]![j - 1]!);
+  return dp[a.length]![b.length]!;
+}
+
+/** The clip begins with the previous page's ending (a sentence that belongs there moved here). */
+export function startsWithTailOf(prev: string, heard: readonly string[]): boolean {
+  const tail = normalizeWords(prev).slice(-8);
+  return tail.length >= 4 && commonWords(tail, heard.slice(0, 35)) >= Math.min(6, tail.length);
+}
+
+/** The clip ends with the next page's opening. */
+export function endsWithHeadOf(next: string, heard: readonly string[]): boolean {
+  const head = normalizeWords(next).slice(0, 8);
+  return head.length >= 4 && commonWords(head, heard.slice(-35)) >= Math.min(6, head.length);
+}
+
+/**
+ * True when a clip's transcript is this page and only this page (owner, #123: a cut one sentence off moves a
+ * neighbour's sentence into the page). The first/last words must match, except where numbers are spoken
+ * differently ("four hundred" vs "400"): then most of the page's words must be there and the clip must not
+ * start with the previous page's last words or end with the next page's first words.
+ */
+export function transcriptMatches(expected: string, transcript: string, prev?: string, next?: string): boolean {
+  const e = normalizeWords(expected);
+  const t = normalizeWords(transcript);
+  if (!e.length || !t.length) return false;
+  const need = Math.min(4, e.length);
+  const coverage = commonWords(e, t) / e.length;
+  const startsLikePrev = prev ? startsWithTailOf(prev, t) : false;
+  const endsLikeNext = next ? endsWithHeadOf(next, t) : false;
+  const startOk = commonWords(e.slice(0, 6), t.slice(0, 9)) >= need || (coverage >= 0.75 && !startsLikePrev);
+  const endOk = commonWords(e.slice(-6), t.slice(-9)) >= need || (coverage >= 0.75 && !endsLikeNext);
+  return coverage >= 0.6 && startOk && endOk && !startsLikePrev && !endsLikeNext;
+}
+
 function parsePages(arg: string | undefined, count: number): number[] {
   if (!arg) return Array.from({ length: count }, (_, i) => i + 1);
   const [a, b] = arg.split('-').map(Number);
@@ -105,13 +214,15 @@ export function rejectsStyle(status: number, body: string): boolean {
   return status === 400 && /speech (metadata|annotations) (is|are) not supported/i.test(body);
 }
 
-async function synthesize(text: string, speaker: Speaker, key: string, model: string): Promise<Buffer | 'daily-quota'> {
+class DailyQuota extends Error {}
+
+async function synthesize(text: string, voice: string, style: Style, key: string, model: string): Promise<Buffer> {
   let withStyle = true;
   for (let attempt = 1; attempt <= 8; attempt++) {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-      body: JSON.stringify(ttsRequest(text, speaker, model, withStyle)),
+      body: JSON.stringify(ttsRequest(text, voice, style, model, withStyle)),
     });
     const body = await res.text();
     if (res.ok) {
@@ -124,7 +235,7 @@ async function synthesize(text: string, speaker: Speaker, key: string, model: st
       continue;
     }
     if (res.status === 429 || res.status >= 500) {
-      if (res.status === 429 && isDailyQuota(body)) return 'daily-quota';
+      if (res.status === 429 && isDailyQuota(body)) throw new DailyQuota(body.slice(0, 200));
       const wait = retryDelaySeconds(body, res.headers.get('retry-after')) ?? Math.min(300, 10 * 2 ** attempt);
       console.log(`  ${res.status}: waiting ${Math.ceil(wait)} s (attempt ${attempt}/8)`);
       await sleep(Math.ceil(wait * 1000) + 500);
@@ -133,6 +244,256 @@ async function synthesize(text: string, speaker: Speaker, key: string, model: st
     throw new Error(`TTS failed (${res.status}): ${body.slice(0, 400)}`);
   }
   throw new Error('TTS kept failing after 8 attempts');
+}
+
+interface Ctx {
+  key: string;
+  model: string;
+  checkModel: string;
+  ffmpeg: string;
+  delayMs: number;
+  maxChars: number;
+}
+
+export const DEFAULT_CHECK_MODEL = 'gemini-3.8-flash';
+const LANGUAGE_NAMES: Record<Lang, string> = { en: 'English', fr: 'French', es: 'Spanish', ar: 'Arabic' };
+
+/**
+ * One JSON request to the text model (its free quota is separate from TTS). `validate` turns the parsed
+ * answer into a result or throws (then it retries). Returns null when the model is unavailable.
+ */
+async function askJson<T>(ctx: Ctx, parts: object[], validate: (answer: unknown) => T, what: string): Promise<T | null> {
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${ctx.checkModel}:generateContent`, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': ctx.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }),
+    });
+    const body = await res.text();
+    if (res.ok) {
+      try {
+        const json = JSON.parse(body) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+        return validate(JSON.parse(json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? ''));
+      } catch (e) {
+        console.log(`  ${what}: unreadable answer (${e instanceof Error ? e.message : e}); attempt ${attempt}/4`);
+        continue;
+      }
+    }
+    if (res.status === 429 && isDailyQuota(body)) {
+      console.log(`  ${what}: daily quota of the text model reached; run again later`);
+      return null;
+    }
+    if (res.status === 429 || res.status >= 500) {
+      await sleep(Math.ceil((retryDelaySeconds(body, res.headers.get('retry-after')) ?? 20) * 1000) + 500);
+      continue;
+    }
+    console.log(`  ${what} failed (${res.status}): ${body.slice(0, 200)}`);
+    return null;
+  }
+  return null;
+}
+
+/** Seconds from a model timestamp: 12.5, "12.5", "0:12.5" or "01:02:03". */
+export function toSeconds(value: unknown): number {
+  if (typeof value === 'number') return value;
+  const parts = String(value).trim().split(':').map(Number);
+  if (parts.some((p) => !Number.isFinite(p))) return Number.NaN;
+  return parts.reduce((acc, p) => acc * 60 + p, 0);
+}
+
+/**
+ * Page spans from the model's page start times (and the end of the last page), each snapped to the nearest
+ * pause so cuts land in silence (owner, #123: cutting at the longest pauses put sentences on the wrong page;
+ * the voice pauses as long between sentences as between pages). Null if the times are not in order.
+ */
+export function snapSpans(starts: readonly number[], end: number, silences: readonly Silence[], total: number, window = 1.5): { from: number; to: number }[] | null {
+  const times = [...starts, end];
+  if (times.some((t) => !Number.isFinite(t)) || times.some((t, i) => i > 0 && t <= times[i - 1]!)) return null;
+  const near = (t: number, edge: 'start' | 'end') =>
+    silences
+      .filter((s) => Math.abs((edge === 'end' ? s.end : s.start) - t) <= window)
+      .sort((a, b) => Math.abs((edge === 'end' ? a.end : a.start) - t) - Math.abs((edge === 'end' ? b.end : b.start) - t))[0];
+  const spans: { from: number; to: number }[] = [];
+  for (let i = 0; i < starts.length; i++) {
+    // A page starts where speech resumes after a pause, and ends shortly into the next pause.
+    const s = starts[i]! < 0.4 ? null : near(starts[i]!, 'end');
+    const from = starts[i]! < 0.4 ? 0 : s ? Math.max(s.start, s.end - 0.25) : Math.max(0, starts[i]! - 0.15);
+    const nextT = i + 1 < starts.length ? starts[i + 1]! : end;
+    const n = i + 1 < starts.length ? near(nextT, 'end') : near(end, 'start');
+    const to = i + 1 < starts.length ? (n ? Math.min(n.end, n.start + 0.3) : nextT - 0.15) : n ? Math.min(total, n.start + 0.3) : Math.min(total, end + 0.3);
+    if (to <= from) return null;
+    spans.push({ from, to });
+  }
+  return spans;
+}
+
+/** Asks the text model where each page starts in a recording, then snaps to pauses. Null if unavailable. */
+async function alignSpans(ctx: Ctx, wav: string, texts: readonly string[], lang: Lang): Promise<{ from: number; to: number }[] | null> {
+  const total = (await parseFile(wav)).format.duration ?? 0;
+  const { stderr } = await run(ctx.ffmpeg, ['-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.2', '-f', 'null', '-']);
+  const silences = parseSilences(stderr);
+  const numbered = texts.map((t, i) => `[${i + 1}] ${t}`).join('\n\n');
+  const prompt = `This ${LANGUAGE_NAMES[lang]} recording (${total.toFixed(1)} s) reads the ${texts.length} numbered passages below in order; it may start with a few extra words before passage 1. For each passage give the time in seconds where its FIRST word starts, and the time where the LAST word of passage ${texts.length} ends. Return JSON {"starts": [seconds, ...] (exactly ${texts.length} numbers), "end": seconds}.\n\n${numbered}`;
+  const data = (await readFile(wav)).toString('base64');
+  return askJson(
+    ctx,
+    [{ text: prompt }, { inline_data: { mime_type: 'audio/wav', data } }],
+    (answer) => {
+      const a = answer as { starts?: unknown[]; end?: unknown };
+      if (!Array.isArray(a.starts) || a.starts.length !== texts.length) throw new Error(`expected ${texts.length} start times`);
+      const spans = snapSpans(a.starts.map(toSeconds), toSeconds(a.end), silences, total);
+      if (!spans) throw new Error('start times out of order');
+      return spans;
+    },
+    'align',
+  );
+}
+
+/**
+ * Transcribes page clips in ONE request to the text model and returns the pages whose audio is not exactly
+ * their own text. Each clip is preceded by a "Clip N:" label and the answer is keyed by N (unlabelled clips
+ * got mixed up). Returns null if the check itself failed (then nothing is deleted).
+ */
+async function checkPages(ctx: Ctx, story: Story, folder: string, lang: Lang, pages: readonly number[]): Promise<number[] | null> {
+  const parts: object[] = [
+    {
+      text: `Below are ${pages.length} audio clips, each after a label "Clip N:". Transcribe each clip verbatim in ${LANGUAGE_NAMES[lang]}. Return JSON {"clips": {"N": "transcript", ...}} with one entry per label: ${pages.join(', ')}.`,
+    },
+  ];
+  for (const n of pages) {
+    parts.push({ text: `Clip ${n}:` });
+    parts.push({ inline_data: { mime_type: 'audio/mp4', data: (await readFile(join(folder, 'audio', lang, `${n}.m4a`))).toString('base64') } });
+  }
+  return askJson(
+    ctx,
+    parts,
+    (answer) => {
+      const clips = (answer as { clips?: Record<string, unknown> }).clips;
+      const missing = pages.filter((n) => typeof clips?.[String(n)] !== 'string');
+      if (!clips || missing.length) throw new Error(`no transcript for clip(s) ${missing.join(', ')}`);
+      const text = (n: number) => story.pages[n - 1]?.text[lang];
+      const bad = new Set<number>();
+      for (const n of pages) {
+        const heard = String(clips[String(n)]);
+        if (transcriptMatches(text(n)!, heard, text(n - 1), text(n + 1))) continue;
+        bad.add(n);
+        // A sentence that moved here is missing from the neighbour: redo that neighbour too.
+        const words = normalizeWords(heard);
+        if (pages.includes(n - 1) && startsWithTailOf(text(n - 1) ?? '', words)) bad.add(n - 1);
+        if (pages.includes(n + 1) && endsWithHeadOf(text(n + 1) ?? '', words)) bad.add(n + 1);
+      }
+      return [...bad].sort((x, y) => x - y);
+    },
+    'check',
+  );
+}
+
+/** Checks pages in groups and regenerates the wrong ones one page per request (no cutting involved). */
+async function checkAndRedo(ctx: Ctx, story: Story, folder: string, lang: Lang, voice: string, pages: readonly number[], dry = false): Promise<number> {
+  let redone = 0;
+  for (let i = 0; i < pages.length; i += 8) {
+    const group = pages.slice(i, i + 8).filter((n) => hasNarration(join(folder, 'audio', lang, `${n}.m4a`)));
+    if (!group.length) continue;
+    const bad = await checkPages(ctx, story, folder, lang, group);
+    if (bad === null) continue;
+    // A real bad cut moves one sentence between two neighbours; many failures at once means the check
+    // itself misread the clips (owner, #123: once it flagged a whole group). Never delete in that case.
+    if (!dry && bad.length > Math.max(2, Math.floor(group.length / 3))) {
+      console.log(`  check ${lang} pages ${group[0]}-${group.at(-1)}: ${bad.length}/${group.length} flagged, which looks like a failed check; nothing deleted`);
+      continue;
+    }
+    console.log(`  check ${lang} pages ${group[0]}-${group.at(-1)}: ${bad.length ? `wrong start/end on ${bad.join(', ')}${dry ? '' : '; redoing one by one'}` : 'all match their text'}`);
+    if (dry) continue;
+    for (const n of bad) {
+      await rm(join(folder, 'audio', lang, `${n}.m4a`), { force: true });
+      redone += await narrateBatch(ctx, story, folder, lang, voice, [n], false);
+    }
+  }
+  return redone;
+}
+
+/** Downloads (or reuses) a recording and returns the path of a clean mono WAV. */
+async function recording(ctx: Ctx, rawPath: string, text: string, voice: string, style: Style): Promise<string> {
+  let audio: Buffer;
+  if (existsSync(rawPath) && statSync(rawPath).size > PLACEHOLDER_MAX_BYTES) {
+    console.log('  reusing downloaded audio');
+    audio = await readFile(rawPath);
+  } else {
+    audio = await synthesize(text, voice, style, ctx.key, ctx.model);
+    await writeFile(rawPath, audio);
+    await sleep(ctx.delayMs);
+  }
+  const wav = rawPath.replace(/\.raw$/, '.wav');
+  await run(ctx.ffmpeg, ['-v', 'error', '-y', ...ffmpegInput(audio, rawPath), '-ac', '1', '-ar', '24000', wav]);
+  return wav;
+}
+
+async function toM4a(ctx: Ctx, wav: string, out: string, span?: { from: number; to: number }) {
+  const cut = span ? ['-ss', span.from.toFixed(3), '-to', span.to.toFixed(3)] : [];
+  await run(ctx.ffmpeg, ['-v', 'error', '-y', '-i', wav, ...cut, '-ac', '1', '-c:a', 'aac', '-b:a', '80k', out]);
+}
+
+/** Cuts a multi-page recording into page files using the text model's page positions. */
+async function splitRecording(ctx: Ctx, story: Story, folder: string, lang: Lang, wav: string, batch: readonly number[]): Promise<boolean> {
+  const spans = await alignSpans(ctx, wav, batch.map((n) => story.pages[n - 1]!.text[lang].trim()), lang);
+  if (!spans) return false;
+  for (const [i, n] of batch.entries()) await toM4a(ctx, wav, join(folder, 'audio', lang, `${n}.m4a`), spans[i]);
+  console.log(`  split into ${batch.length} pages: ${spans.map((s) => (s.to - s.from).toFixed(1)).join(' / ')} s`);
+  return true;
+}
+
+/**
+ * Re-cuts pages that were already made (e.g. a bad earlier split): joins pages from..to back into one
+ * recording, locates the pages again and checks them. No TTS request.
+ */
+async function resplit(ctx: Ctx, story: Story, folder: string, lang: Lang, pages: readonly number[]): Promise<void> {
+  const files = pages.map((n) => join(folder, 'audio', lang, `${n}.m4a`));
+  const missing = pages.filter((_, i) => !hasNarration(files[i]!));
+  if (missing.length) throw new Error(`resplit needs every page; missing ${missing.join(', ')}`);
+  const dir = join(folder, '_wav', lang);
+  await mkdir(dir, { recursive: true });
+  const list = join(dir, 'concat.txt');
+  await writeFile(list, files.map((f) => `file '${f.replace(/\\/g, '/').replace(/'/g, "'\\''")}'`).join('\n'));
+  const wav = join(dir, `resplit-${pages[0]}-${pages.at(-1)}.wav`);
+  await run(ctx.ffmpeg, ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-ac', '1', '-ar', '24000', wav]);
+  console.log(`${lang} re-splitting pages ${pages[0]}-${pages.at(-1)}…`);
+  if (await splitRecording(ctx, story, folder, lang, wav, pages)) {
+    const bad = await checkPages(ctx, story, folder, lang, pages);
+    console.log(bad === null ? '  check unavailable' : bad.length ? `  still wrong: ${bad.join(', ')}` : '  check: all pages match their text');
+  }
+  await rm(list, { force: true });
+  await rm(wav, { force: true });
+}
+
+/** Narrates a group of pages in one request and cuts it into pages at the located page starts. */
+async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, voice: string, batch: number[], check = true): Promise<number> {
+  const tmp = join(folder, '_wav', lang);
+  const label = batch.length === 1 ? `page ${batch[0]}` : `pages ${batch[0]}-${batch.at(-1)}`;
+  const texts = batch.map((n) => story.pages[n - 1]!.text[lang].trim());
+  console.log(`${lang} ${label} (${batch.length === 1 ? 'single' : 'batch'}, ${texts.join(' ').length} chars)…`);
+
+  if (batch.length === 1) {
+    const n = batch[0]!;
+    const style: Style = story.pages[n - 1]!.speaker === 'guide' ? 'guide' : 'narrator';
+    const wav = await recording(ctx, join(tmp, `p${n}.raw`), texts[0]!, voice, style);
+    await toM4a(ctx, wav, join(folder, 'audio', lang, `${n}.m4a`));
+    await rm(join(tmp, `p${n}.raw`), { force: true });
+    await rm(wav, { force: true });
+    return 1;
+  }
+
+  const raw = join(tmp, `b${batch[0]}-${batch.at(-1)}.raw`);
+  const wav = await recording(ctx, raw, texts.join('\n\n'), voice, 'batch');
+  if (!(await splitRecording(ctx, story, folder, lang, wav, batch))) {
+    // Keep the downloaded recording: the next run reuses it (no new TTS request) and tries the split again.
+    console.log(`  ${label}: could not locate the pages yet; recording kept, run again later`);
+    return 0;
+  }
+  await rm(raw, { force: true });
+  await rm(wav, { force: true });
+  // Listen-check by transcript: a cut one sentence off is fixed by redoing those pages singly.
+  if (check) await checkAndRedo(ctx, story, folder, lang, voice, batch);
+  return batch.length;
 }
 
 async function updateTimings(folder: string, story: Story) {
@@ -150,50 +511,90 @@ async function updateTimings(folder: string, story: Story) {
   console.log('Image timings updated from English narration.');
 }
 
-export async function narrateStory(folder: string, opts: { langs: Lang[]; pages?: string; delayMs: number; timingsOnly: boolean }) {
+/** Same page in each language with each candidate voice, into _voicetest/, so the owner can choose by ear. */
+async function voiceTest(ctx: Ctx, story: Story, folder: string, langs: Lang[], voices: string[], page: number) {
+  const dir = join(folder, '_voicetest');
+  await mkdir(dir, { recursive: true });
+  const p = story.pages[page - 1]!;
+  for (const lang of langs) {
+    for (const voice of voices) {
+      const out = join(dir, `${lang}-${voice}-p${page}.m4a`);
+      if (hasNarration(out)) continue;
+      console.log(`voice test: ${lang} ${voice} page ${page}…`);
+      const wav = await recording(ctx, join(dir, `${lang}-${voice}.raw`), p.text[lang], voice, p.speaker === 'guide' ? 'guide' : 'narrator');
+      await toM4a(ctx, wav, out);
+      await rm(join(dir, `${lang}-${voice}.raw`), { force: true });
+      await rm(wav, { force: true });
+    }
+  }
+  console.log(`Voice samples in ${dir}`);
+}
+
+export async function narrateStory(
+  folder: string,
+  opts: {
+    langs: Lang[];
+    pages?: string;
+    delayMs: number;
+    timingsOnly: boolean;
+    batch: 'chapter' | 'page';
+    maxChars: number;
+    voice?: string;
+    voiceTest?: string[];
+    check?: boolean;
+    resplit?: boolean;
+    dry?: boolean;
+  },
+) {
   const story = JSON.parse(await readFile(join(folder, 'story.json'), 'utf8')) as Story;
   if (opts.timingsOnly) return updateTimings(folder, story);
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key) throw new Error('Missing GEMINI_API_KEY in .env.local');
-  const model = process.env.GEMINI_TTS_MODEL?.trim() || DEFAULT_MODEL;
-  const ffmpeg = process.env.FFMPEG?.trim() || 'ffmpeg';
+  const ctx: Ctx = {
+    key,
+    model: process.env.GEMINI_TTS_MODEL?.trim() || DEFAULT_MODEL,
+    checkModel: process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL,
+    ffmpeg: process.env.FFMPEG?.trim() || 'ffmpeg',
+    delayMs: opts.delayMs,
+    maxChars: opts.maxChars,
+  };
   const pages = parsePages(opts.pages, story.pages.length);
   let made = 0;
-  let skipped = 0;
 
-  for (const lang of opts.langs) {
-    await mkdir(join(folder, 'audio', lang), { recursive: true });
-    await mkdir(join(folder, '_wav', lang), { recursive: true });
-    for (const n of pages) {
-      const page = story.pages[n - 1]!;
-      const out = join(folder, 'audio', lang, `${n}.m4a`);
-      if (hasNarration(out)) {
-        skipped++;
-        continue;
-      }
-      const wavPath = join(folder, '_wav', lang, `${n}.wav`);
-      // Reuse audio already downloaded if a previous conversion failed (saves free-tier quota).
-      let audio: Buffer;
-      if (existsSync(wavPath) && statSync(wavPath).size > PLACEHOLDER_MAX_BYTES) {
-        console.log(`${lang} page ${n}: reusing downloaded audio`);
-        audio = await readFile(wavPath);
-      } else {
-        console.log(`${lang} page ${n} (${page.speaker})…`);
-        const result = await synthesize(page.text[lang], page.speaker, key, model);
-        if (result === 'daily-quota') {
-          console.log(`Daily quota reached. Made ${made}, skipped ${skipped}. Run again later to continue.`);
-          return;
-        }
-        audio = result;
-        await writeFile(wavPath, audio);
-      }
-      await run(ffmpeg, ['-v', 'error', '-y', ...ffmpegInput(audio, wavPath), '-ac', '1', '-c:a', 'aac', '-b:a', '80k', out]);
-      await rm(wavPath);
-      made++;
-      await sleep(opts.delayMs);
+  try {
+    if (opts.voiceTest?.length) return await voiceTest(ctx, story, folder, opts.langs, opts.voiceTest, pages[0] ?? 1);
+    if (opts.resplit) {
+      for (const lang of opts.langs) await resplit(ctx, story, folder, lang, pages);
+      if (opts.langs.includes('en')) await updateTimings(folder, story);
+      return;
     }
+    if (opts.check) {
+      for (const lang of opts.langs) {
+        await mkdir(join(folder, '_wav', lang), { recursive: true });
+        made += await checkAndRedo(ctx, story, folder, lang, opts.voice ?? VOICE_BY_LANG[lang], pages, opts.dry);
+      }
+      console.log(`Check done: redid ${made} page(s).`);
+      if (made && opts.langs.includes('en')) await updateTimings(folder, story);
+      return;
+    }
+    for (const lang of opts.langs) {
+      await mkdir(join(folder, 'audio', lang), { recursive: true });
+      await mkdir(join(folder, '_wav', lang), { recursive: true });
+      const voice = opts.voice ?? VOICE_BY_LANG[lang];
+      const missing = pages.filter((n) => !hasNarration(join(folder, 'audio', lang, `${n}.m4a`)));
+      const info = missing.map((n) => ({ page: n, chapter: story.pages[n - 1]!.chapter, chars: story.pages[n - 1]!.text[lang].length }));
+      const batches = opts.batch === 'page' ? missing.map((n) => [n]) : planBatches(info, ctx.maxChars);
+      console.log(`${lang} (${voice}): ${missing.length} page(s) to make in ${batches.length} request(s)`);
+      for (const batch of batches) made += await narrateBatch(ctx, story, folder, lang, voice, batch);
+    }
+  } catch (e) {
+    if (e instanceof DailyQuota) {
+      console.log(`Daily quota reached after ${made} page(s). Run again later to continue (it resumes where it stopped).`);
+      return;
+    }
+    throw e;
   }
-  console.log(`Done: made ${made}, skipped ${skipped}.`);
+  console.log(`Done: made ${made} page(s).`);
   if (opts.langs.includes('en')) await updateTimings(folder, story);
 }
 
@@ -204,13 +605,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     return i >= 0 ? args[i + 1] : undefined;
   };
   const folder = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
-  if (!folder) throw new Error('Usage: story:narrate <folder> [--lang en,fr] [--pages 1-6] [--delay 7000] [--timings-only]');
+  if (!folder) throw new Error('Usage: story:narrate <folder> [--lang en,ar] [--pages 1-13] [--batch chapter|page] [--max-chars 4500] [--voice Name] [--voice-test A,B] [--delay 7000] [--timings-only]');
   const langs = (value('--lang')?.split(',') ?? [...languages]).filter((l): l is Lang => (languages as readonly string[]).includes(l));
   narrateStory(resolve(folder), {
     langs,
     pages: value('--pages'),
     delayMs: Number(value('--delay') ?? 7000),
     timingsOnly: args.includes('--timings-only'),
+    batch: value('--batch') === 'page' ? 'page' : 'chapter',
+    maxChars: Number(value('--max-chars') ?? 4500),
+    voice: value('--voice'),
+    voiceTest: value('--voice-test')?.split(',').filter(Boolean),
+    check: args.includes('--check'),
+    resplit: args.includes('--resplit'),
+    dry: args.includes('--dry'),
   }).catch((e: unknown) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;

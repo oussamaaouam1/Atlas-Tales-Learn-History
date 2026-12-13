@@ -1,17 +1,35 @@
 import { describe, expect, test } from 'vitest';
 
-import { audioFromResponse, ffmpegInput, isDailyQuota, isWav, rejectsStyle, retryDelaySeconds, splitDuration, ttsRequest, VOICES } from './narrateStory';
+import {
+  audioFromResponse,
+  ffmpegInput,
+  isDailyQuota,
+  isWav,
+  parseSilences,
+  planBatches,
+  rejectsStyle,
+  retryDelaySeconds,
+  splitDuration,
+  snapSpans,
+  STYLES,
+  toSeconds,
+  transcriptMatches,
+  normalizeWords,
+  ttsRequest,
+  VOICE_BY_LANG,
+} from './narrateStory';
 
 describe('Gemini TTS narration helpers', () => {
-  test('builds an Interactions request with the speaker voice and a short style note', () => {
-    const body = ttsRequest('Hello, explorer!', 'guide', 'gemini-3.8-flash-tts');
+  test('builds an Interactions request with the chosen voice and a short all-ages style note', () => {
+    const body = ttsRequest('Hello, explorer!', VOICE_BY_LANG.en, 'guide', 'gemini-3.8-flash-tts');
     expect(body.model).toBe('gemini-3.8-flash-tts');
-    expect(body.generation_config.speech_config[0]!.voice).toBe(VOICES.guide);
+    expect(body.generation_config.speech_config[0]!.voice).toBe(VOICE_BY_LANG.en);
     expect(body.input[0]!.content[0]!.text).toBe('Hello, explorer!');
-    expect(body.input[0]!.content[0]!.annotations[0]!.style.length).toBeLessThan(80);
+    expect(body.input[0]!.content[0]!.annotations[0]!.style.length).toBeLessThan(90);
     expect(body.response_format.type).toBe('audio');
+    // The app is for all ages (owner, BACKLOG #106): no "for children" in the style notes.
+    for (const style of Object.values(STYLES)) expect(style).not.toMatch(/child/i);
   });
-
   test('reads the last audio item from the model_output step', () => {
     const json = {
       steps: [
@@ -35,7 +53,7 @@ describe('Gemini TTS narration helpers', () => {
     expect(rejectsStyle(400, '{"message":"Speech metadata is not supported for this model."}')).toBe(true);
     expect(rejectsStyle(400, 'Speech annotations are not supported for model x')).toBe(true);
     expect(rejectsStyle(429, 'Speech metadata is not supported')).toBe(false);
-    expect(ttsRequest('Hi', 'narrator', 'm', false).input[0]!.content[0]!.annotations).toEqual([]);
+    expect(ttsRequest('Hi', 'Sulafat', 'narrator', 'm', false).input[0]!.content[0]!.annotations).toEqual([]);
   });
 
   test('converts WAV or raw 24 kHz PCM', () => {
@@ -52,5 +70,95 @@ describe('Gemini TTS narration helpers', () => {
     expect(splitDuration(20, 1)).toEqual([20]);
     expect(splitDuration(0.4, 1)).toEqual([0.5]);
     expect(splitDuration(10, 0)).toEqual([]);
+  });
+
+  test('groups consecutive pages of one chapter into batches under the character limit', () => {
+    const pages = [
+      { page: 1, chapter: 1, chars: 300 },
+      { page: 2, chapter: 1, chars: 300 },
+      { page: 3, chapter: 1, chars: 300 },
+      { page: 4, chapter: 2, chars: 300 },
+      { page: 6, chapter: 2, chars: 300 },
+      { page: 7, chapter: 2, chars: 5000 },
+    ];
+    expect(planBatches(pages, 650)).toEqual([[1, 2], [3], [4], [6], [7]]);
+    expect(planBatches(pages, 10000)).toEqual([[1, 2, 3], [4], [6, 7]]);
+    expect(planBatches([], 1000)).toEqual([]);
+  });
+
+  test('reads pauses from ffmpeg silencedetect output', () => {
+    const log = [
+      '[silencedetect @ 0x1] silence_start: -0.002',
+      '[silencedetect @ 0x1] silence_end: 0.41 | silence_duration: 0.41',
+      '[silencedetect @ 0x1] silence_start: 10.2',
+      '[silencedetect @ 0x1] silence_end: 11.9 | silence_duration: 1.7',
+    ].join('\n');
+    expect(parseSilences(log)).toEqual([
+      { start: 0, end: 0.41 },
+      { start: 10.2, end: 11.9 },
+    ]);
+  });
+
+  test('reads model timestamps in seconds or clock format', () => {
+    expect(toSeconds(12.5)).toBe(12.5);
+    expect(toSeconds('12.5')).toBe(12.5);
+    expect(toSeconds('1:02.5')).toBe(62.5);
+    expect(toSeconds('01:00:03')).toBe(3603);
+    expect(toSeconds('soon')).toBeNaN();
+  });
+
+  test('snaps located page starts to the nearest pause so cuts land in silence', () => {
+    // Pauses after sentences: page 2 really starts at 10.0 (after the pause 9.4-10.0); the model said 10.4.
+    const silences = [
+      { start: 4, end: 4.5 },
+      { start: 9.4, end: 10.0 },
+      { start: 15, end: 15.6 },
+      { start: 29.6, end: 30 },
+    ];
+    const spans = snapSpans([0.1, 10.4], 29.5, silences, 30);
+    expect(spans).toHaveLength(2);
+    expect(spans![0]!.from).toBe(0);
+    expect(spans![0]!.to).toBeCloseTo(9.7);
+    expect(spans![1]!.from).toBeCloseTo(9.75);
+    expect(spans![1]!.to).toBeCloseTo(29.9);
+    // A recording that starts with extra words: page 1 starts after the first pause.
+    expect(snapSpans([4.6, 10.2], 29.5, silences, 30)![0]!.from).toBeCloseTo(4.25);
+    // Times out of order or missing: no split.
+    expect(snapSpans([5, 3], 29, silences, 30)).toBeNull();
+    expect(snapSpans([0, Number.NaN], 29, silences, 30)).toBeNull();
+  });
+
+  test('normalizes words across languages (accents, Arabic diacritics and letter forms)', () => {
+    expect(normalizeWords('Élan, déjà-vu!')).toEqual(['elan', 'deja', 'vu']);
+    expect(normalizeWords('مرحبًا أيها المستكشف')).toEqual(normalizeWords('مرحبا ايها المستكشف'));
+    expect(normalizeWords('مدرسة')).toEqual(normalizeWords('مدرسه'));
+  });
+
+  test('spots a page whose audio starts with the previous page\'s last sentence (owner, #123)', () => {
+    const page5 =
+      'Baghdad was a city of words. Along one famous street, the market of the booksellers, there were said to be more than a hundred shops selling books and paper. Copyists sat writing all day, poets recited their verses, and people of many faiths and languages met to trade, argue and learn.';
+    const good = page5.replace('more than a hundred', 'more than 100');
+    const shifted = 'And quite confusing if you were looking for the corner shop: there were no corners! ' + page5;
+    const cutShort = page5.replace(', and people of many faiths and languages met to trade, argue and learn.', '.');
+    const page4 = 'Fair for everybody, and quite confusing if you were looking for the corner shop: there were no corners!';
+    expect(transcriptMatches(page5, good, page4)).toBe(true);
+    expect(transcriptMatches(page5, shifted, page4)).toBe(false);
+    // A page cut short shows up on the NEXT page, which then starts with the moved words (the checker
+    // redoes both pages).
+    const page6 = 'The caliph Harun al-Rashid ruled from this city of wonders and sent gifts far and wide.';
+    expect(cutShort).not.toBe(page5);
+    expect(transcriptMatches(page6, 'and people of many faiths and languages met to trade, argue and learn. ' + page6, page5)).toBe(false);
+    expect(transcriptMatches(page5, '', page4)).toBe(false);
+  });
+
+  test('tolerates numbers spoken as words but still catches a neighbour sentence (page 36 case)', () => {
+    const page36 =
+      'Try this: multiply four hundred and ninety-five by seventy-two. Easy with our numbers. Now try it in Roman numerals: CDXCV times LXXII. Good luck! That is why the numbers explained in Baghdad conquered the world.';
+    const prev = 'Merchants soon saw how much easier they were, and little by little they replaced Roman numerals.';
+    const next = 'Many everyday words travelled the same road from Arabic: algebra and algorithm.';
+    const heard = 'Try this: multiply 495 by 72. Easy with our numbers. Now try it in Roman numerals: CDXCV * LXXII. Good luck! That is why the numbers explained in Baghdad conquered the world.';
+    expect(transcriptMatches(page36, heard, prev, next)).toBe(true);
+    expect(transcriptMatches(page36, 'and little by little they replaced Roman numerals. ' + heard, prev, next)).toBe(false);
+    expect(transcriptMatches(page36, heard + ' Many everyday words travelled the same road', prev, next)).toBe(false);
   });
 });
