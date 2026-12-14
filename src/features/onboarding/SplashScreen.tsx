@@ -10,6 +10,7 @@ import { AppText } from '../../components/AppText';
 import { DirectionalIcon } from '../../components/DirectionalIcon';
 import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
+import { playSfx } from '../../services/sound';
 import { tokens } from '../../theme/tokens';
 import { MapBackdrop } from './MapBackdrop';
 import { splashIcons, splashVideo } from './onboardingArt';
@@ -48,6 +49,7 @@ function VideoSplash({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     // Safety net: never get stuck on the splash if the video fails to load or end.
+    playSfx('open');
     const safety = setTimeout(onDone, timing.maxMs);
     return () => clearTimeout(safety);
   }, [onDone, timing.maxMs]);

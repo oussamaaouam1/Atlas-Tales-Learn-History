@@ -11,6 +11,7 @@ export type RootStackParamList = {
   Continent: { continent: Continent };
   StoryCard: { slug: string };
   Reader: { slug: string };
+  TimeTravel: { slug: string; year: number };
   /** language: the story language the reader used; the end screen (quiz, fun fact) speaks it. */
   End: { slug: string; language?: Language };
   /** justEarned: slug of a stamp to print with the stamping animation (from the end screen). */

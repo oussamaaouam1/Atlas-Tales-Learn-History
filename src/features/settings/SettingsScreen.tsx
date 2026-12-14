@@ -11,6 +11,7 @@ import type { RootScreenProps } from '../../navigation/types';
 import { AccountSection } from './AccountSection';
 import { DownloadsSection } from './DownloadsSection';
 import { LanguagePicker } from './LanguagePicker';
+import { SoundSection } from './SoundSection';
 
 /**
  * Settings / parent portal. Phase 1: language switch, with the language guide pointing at the
@@ -33,6 +34,7 @@ export function SettingsScreen({ navigation }: RootScreenProps<'Settings'>) {
             {t('settings.language')}
           </AppText>
           <LanguagePicker selected={language} onSelect={(next) => void setLanguage(next)} />
+          <SoundSection />
           <DownloadsSection onPlay={(slug) => navigation.navigate('Reader', { slug })} />
           <AccountSection />
           {/* Technical install ID on one small line (always left-to-right). */}

@@ -4,6 +4,7 @@ import type { View } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
 import { Easing, runOnJS, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { playSfx } from '../services/sound';
 import { dragProgress, randomTilt, shouldComplete, swipeDirection, tiltForTouch, turnSide } from './pageTurnLogic';
 
 export type Curl = { from: SkImage; to: SkImage | null; dir: 1 | -1; tilt: number };
@@ -77,6 +78,7 @@ export function usePageTurn({ viewRef, sheet, height, rtl, canTurn, change }: Op
   const begin = useCallback(
     (by: 1 | -1, tilt: number = randomTilt()): Promise<void> | null => {
       if (active.current || !canTurn(by)) return null;
+      playSfx('pageTurn');
       if (still || sheet <= 0) {
         change(by);
         return null;

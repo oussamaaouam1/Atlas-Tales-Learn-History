@@ -172,3 +172,11 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - Owner confirmed the passport (booklet, stamps, page turn) on device. Acceptance: stamp on completion (tested, seen on device); streak across days (tested, map chip on device); future-dated story hidden until its date (Mansa Musa: hidden 2026-11-30, live at 2026-12-01 00:00 UTC; New badge for 7 days).
 - Since the last entry: reader glass UI (expo-blur, #122); 7 more stories finished (26 waiting for audio); narration script rebuilt for chapter requests with located page starts and a transcript check (#123), English House of Wisdom 39/40.
 - Next: sound effects (#126) and the "back in time" story transition (#127), then sign-in steps 2/3; Phase 7 (RevenueCat/AdMob) last.
+
+## 2026-12-14 - Sounds and "back in time" transition (#126, #127)
+- Transition: Start on the story card now opens `TimeTravel`: the owner's video (re-encoded to 1280x720, 3.3 MB; original kept in content/_masters-video) plays full screen while a gold year counter, drawn in code, rolls from this year back to the story's `era.yearStart` (ease-out, BC aware), then fades into the reader. Tap anywhere or Skip; 8 s safety; reduce motion goes straight to the reader. The video's sound follows the effects switch.
+- Sounds: `src/services/sound.ts` (switches stored in `atlas.sound`, `playSfx`, `useBackgroundMusic`). Effects: opening, continent whoosh, story card, passport page turn, chapter break, stamp thunk, quiz right/wrong. Music on the map and continent screens only, paused elsewhere (never under narration). Settings > Sounds: Music, Sound effects (en/fr/es/ar).
+- Placeholders: ffmpeg tones in `assets/sounds/placeholder-*`; to replace with royalty-free sounds (owner-approved source).
+- Known limit: on iOS the map music follows the silent switch, but effects played inside the reader use the reader's audio mode (plays in silent mode, needed for narration).
+- Typecheck; 132 app tests, server tests pass.
+- Open: device check (en + ar), choose the real sounds and music.

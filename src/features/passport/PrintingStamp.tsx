@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { AppText } from '../../components/AppText';
+import { playSfx } from '../../services/sound';
 import { tokens } from '../../theme/tokens';
 import { rubberStamp } from './stampArt';
 
@@ -49,6 +50,7 @@ export function PrintingStamp({ width, height, label, onDone, children }: { widt
       ),
     );
     squash.value = withDelay(CONTACT - 40, withSequence(withTiming(0.92, { duration: 90 }), withDelay(hold - 50, withTiming(1, { duration: 160 }))));
+    const thunk = setTimeout(() => playSfx('stamp'), CONTACT);
     ink.value = withDelay(CONTACT - 20, withTiming(1, { duration: 120 }));
     bulge.value = withDelay(
       CONTACT,
@@ -56,6 +58,7 @@ export function PrintingStamp({ width, height, label, onDone, children }: { widt
         if (finished) runOnJS(setDone)(true);
       }),
     );
+    return () => clearTimeout(thunk);
   }, [toolY, toolOpacity, squash, ink, bulge, height, rise]);
 
   useEffect(() => {

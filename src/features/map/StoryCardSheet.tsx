@@ -118,7 +118,7 @@ export function StoryCardSheet({ navigation, route }: RootScreenProps<'StoryCard
                 <View style={styles.flex}>
                   <Button
                     label={resumeChapter ? t('story.continueChapter', { n: formatter.format(resumeChapter) }) : t('story.start')}
-                    onPress={() => navigation.replace('Reader', { slug })}
+                    onPress={() => navigation.replace('TimeTravel', { slug, year: story.era.yearStart })}
                   />
                 </View>
                 <Pressable

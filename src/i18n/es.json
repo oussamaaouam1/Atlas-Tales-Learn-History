@@ -71,6 +71,9 @@
     "continueChapter": "Continuar el capítulo {{n}}"
   },
   "settings": {
+    "sounds": "Sonidos",
+    "music": "Música",
+    "effects": "Efectos de sonido",
     "language": "Idioma",
     "installId": "ID de instalación"
   },

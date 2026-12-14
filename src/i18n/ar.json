@@ -71,6 +71,9 @@
     "continueChapter": "تابع الفصل {{n}}"
   },
   "settings": {
+    "sounds": "الأصوات",
+    "music": "الموسيقى",
+    "effects": "المؤثرات الصوتية",
     "language": "اللغة",
     "installId": "معرّف التثبيت"
   },

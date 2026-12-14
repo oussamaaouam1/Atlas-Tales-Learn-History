@@ -28,6 +28,7 @@ import { useIsPro } from '../../services/pro';
 import { loadLocalPage, loadReaderPrefs, saveLocalPage, saveReaderPrefs } from '../../services/preferences';
 import { estimateNarrationBytes, formatBytes, prefetchPages } from '../offline/offlineLogic';
 import { LanguageDownloadModal } from './LanguageDownloadModal';
+import { playSfx } from '../../services/sound';
 import { tokens } from '../../theme/tokens';
 import { guideExplorer } from '../onboarding/onboardingArt';
 import { ImageSequencer } from './ImageSequencer';
@@ -249,7 +250,10 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
     if (page === null || !story) return;
     const action = afterPage(page, pageCount, chapters);
     if (action.type === 'page') setPage(action.page);
-    else if (action.type === 'chapterBreak') setChapterBreak(action);
+    else if (action.type === 'chapterBreak') {
+      playSfx('chapter');
+      setChapterBreak(action);
+    }
     else {
       void saveLocalPage(slug, null); // finished: start from page 1 next time
       navigation.replace('End', { slug, language: storyLanguage });

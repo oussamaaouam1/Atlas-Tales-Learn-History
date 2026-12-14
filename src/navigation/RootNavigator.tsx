@@ -11,6 +11,7 @@ import { PassportScreen } from '../features/passport/PassportScreen';
 import { PaywallModal } from '../features/paywall/PaywallModal';
 import { EndScreen } from '../features/reader/EndScreen';
 import { ReaderScreen } from '../features/reader/ReaderScreen';
+import { TimeTravelScreen } from '../features/reader/TimeTravelScreen';
 import { SettingsScreen } from '../features/settings/SettingsScreen';
 import { useLanguage } from '../providers/LanguageProvider';
 import { tokens } from '../theme/tokens';
@@ -61,6 +62,7 @@ export function RootNavigator({ onboardingComplete, splashIcon }: { onboardingCo
           options={{ headerShown: false, presentation: 'transparentModal', animation: 'slide_from_bottom', contentStyle: { backgroundColor: 'transparent' } }}
         />
         <Stack.Screen name="Reader" component={ReaderScreen} options={{ title: t('screens.reader'), headerShown: false, animation: 'fade' }} />
+        <Stack.Screen name="TimeTravel" component={TimeTravelScreen} options={{ title: t('screens.reader'), headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="End" component={EndScreen} options={{ title: t('screens.end'), headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="Passport" component={PassportScreen} options={{ title: t('screens.passport'), headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: t('screens.settings') }} />

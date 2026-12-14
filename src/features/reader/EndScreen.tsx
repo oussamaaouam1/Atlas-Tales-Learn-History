@@ -14,6 +14,7 @@ import { RoundButton } from '../../components/RoundButton';
 import type { RootScreenProps } from '../../navigation/types';
 import { ContentLanguage, useLanguage } from '../../providers/LanguageProvider';
 import { useSession } from '../../providers/SessionProvider';
+import { playSfx } from '../../services/sound';
 import { tokens } from '../../theme/tokens';
 import { StampAward } from '../passport/StampAward';
 import { quizMessageKey } from './quizLogic';
@@ -99,6 +100,7 @@ function EndContent({ navigation, route }: RootScreenProps<'End'>) {
     if (answered) return;
     const next = [...answers];
     next[question] = index;
+    playSfx(index === q?.answerIndex ? 'correct' : 'wrong');
     setAnswers(next);
   };
 
