@@ -87,6 +87,15 @@ function sfxPlayer(name: Sfx): AudioPlayer {
   if (!player) {
     player = createAudioPlayer(SFX_FILES[name]);
     player.volume = SFX_VOLUME;
+    // Rewind as soon as an effect ends: Android leaves a finished player parked at its end, where a later
+    // play() is silent (the first flip was heard, the next ones not).
+    const rewind = player;
+    rewind.addListener('playbackStatusUpdate', (status) => {
+      if (status.didJustFinish) {
+        rewind.pause();
+        void rewind.seekTo(0);
+      }
+    });
     players.set(name, player);
   }
   return player;
@@ -107,9 +116,13 @@ export function prepareSounds() {
   }
 }
 
-function playWhenLoaded(player: AudioPlayer) {
+/** fromStart: effects restart from the top; the map music resumes where it paused. */
+function playWhenLoaded(player: AudioPlayer, fromStart = true) {
   const start = () => {
-    if (player.currentTime > 0) void player.seekTo(0).then(() => player.play());
+    if (!fromStart) return player.play();
+    // Tapped again while still playing (quick page flips): restart it from the top.
+    if (player.playing) void player.seekTo(0);
+    else if (player.currentTime > 0.05) void player.seekTo(0).then(() => player.play());
     else player.play();
   };
   if (player.isLoaded) return start();
@@ -150,7 +163,7 @@ export function useBackgroundMusic(active: boolean) {
         music.loop = true;
         music.volume = MUSIC_VOLUME;
       }
-      playWhenLoaded(music);
+      playWhenLoaded(music, false);
     } catch (e) {
       console.warn('[sound] music failed:', e instanceof Error ? e.message : String(e));
     }
