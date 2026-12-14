@@ -5,7 +5,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 /**
  * App sounds (owner, BACKLOG #126): short effects and a gentle music loop on the map. Two switches in
  * Settings (Music, Sound effects), both on by default. Music never plays under narration (the reader has
- * none), and the map follows the phone's silent switch on iOS. The files are placeholders
+ * none). The files are placeholders
  * (assets/sounds/placeholder-*) until the owner picks royalty-free sounds.
  */
 
@@ -82,19 +82,51 @@ export function useSoundSettings(): SoundSettings & { setMusic: (on: boolean) =>
 
 const players = new Map<Sfx, AudioPlayer>();
 
+function sfxPlayer(name: Sfx): AudioPlayer {
+  let player = players.get(name);
+  if (!player) {
+    player = createAudioPlayer(SFX_FILES[name]);
+    player.volume = SFX_VOLUME;
+    players.set(name, player);
+  }
+  return player;
+}
+
+/**
+ * Called once at app start: one audio mode for the whole app (sounds play even with the iOS silent switch,
+ * like the narration; the Settings switches turn them off), the stored switches, and every effect loaded
+ * ahead so the first tap is heard (a sound played before it has loaded is dropped on Android).
+ */
+export function prepareSounds() {
+  void setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
+  void ensureLoaded();
+  try {
+    for (const name of Object.keys(SFX_FILES) as Sfx[]) sfxPlayer(name);
+  } catch (e) {
+    console.warn('[sound] preload failed:', e instanceof Error ? e.message : String(e));
+  }
+}
+
+function playWhenLoaded(player: AudioPlayer) {
+  const start = () => {
+    if (player.currentTime > 0) void player.seekTo(0).then(() => player.play());
+    else player.play();
+  };
+  if (player.isLoaded) return start();
+  const sub = player.addListener('playbackStatusUpdate', (status) => {
+    if (!status.isLoaded) return;
+    sub.remove();
+    start();
+  });
+}
+
 /** Plays a short effect if effects are on. Never throws (a missing sound must not break a tap). */
 export function playSfx(name: Sfx) {
   void ensureLoaded();
   if (!settings.effects) return;
+  if (__DEV__) console.log('[sound] effect:', name);
   try {
-    let player = players.get(name);
-    if (!player) {
-      player = createAudioPlayer(SFX_FILES[name]);
-      player.volume = SFX_VOLUME;
-      players.set(name, player);
-    }
-    void player.seekTo(0);
-    player.play();
+    playWhenLoaded(sfxPlayer(name));
   } catch (e) {
     console.warn('[sound] effect failed:', name, e instanceof Error ? e.message : String(e));
   }
@@ -103,8 +135,7 @@ export function playSfx(name: Sfx) {
 let music: AudioPlayer | null = null;
 
 /**
- * Background music while `active` (the map screens are focused) and the Music switch is on. Uses the
- * ambient audio mode so the iOS silent switch mutes it; the reader switches back for narration.
+ * Background music while `active` (the map screens are focused) and the Music switch is on.
  */
 export function useBackgroundMusic(active: boolean) {
   const { music: musicOn } = useSoundSettings();
@@ -114,13 +145,12 @@ export function useBackgroundMusic(active: boolean) {
       return;
     }
     try {
-      void setAudioModeAsync({ playsInSilentMode: false });
       if (!music) {
         music = createAudioPlayer(MUSIC_FILE);
         music.loop = true;
         music.volume = MUSIC_VOLUME;
       }
-      music.play();
+      playWhenLoaded(music);
     } catch (e) {
       console.warn('[sound] music failed:', e instanceof Error ? e.message : String(e));
     }

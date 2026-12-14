@@ -10,6 +10,7 @@ import { RootNavigator } from './src/navigation/RootNavigator';
 import { LanguageProvider } from './src/providers/LanguageProvider';
 import { SessionProvider } from './src/providers/SessionProvider';
 import { convexClient } from './src/services/convex';
+import { prepareSounds } from './src/services/sound';
 import { useAppFonts } from './src/theme/fonts';
 import { tokens } from './src/theme/tokens';
 
@@ -18,6 +19,7 @@ export default function App() {
   const [boot, setBoot] = useState<BootState | null>(null);
 
   useEffect(() => {
+    prepareSounds();
     void bootstrap().then((state) => {
       if (state) setBoot(state);
     });
