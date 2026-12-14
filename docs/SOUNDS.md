@@ -1,5 +1,7 @@
 # App sounds: shortlist (BACKLOG #126)
 
+**Chosen (2026-12-14):** open = Soft Magic Chime #1, whoosh = Slow Swoosh, card + tap = Bubble Pop 06, page-turn = Flipping Book Page, chapter = Ancient Lyre arpeggio, stamp = Traditional stamp, correct = Correct answer bells, wrong = Wrong Answer 21, music = "Calm Journey" by The Mountain (owner change). Originals in `content/_masters-sounds/`; app files `assets/sounds/sfx-*.m4a`, `music-map.m4a` (trimmed, levelled, AAC).
+
 Source: Pixabay (Content License: free for commercial use, no attribution needed; only selling the file on its own is forbidden, so using it inside the app is fine).
 Pick **one per moment**, download it (free Pixabay account), and drop it in
 `content/_masters-sounds/` named after the moment (e.g. `page-turn.mp3`). I then trim, level and convert each one,

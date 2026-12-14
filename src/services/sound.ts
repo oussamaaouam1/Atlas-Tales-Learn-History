@@ -5,25 +5,24 @@ import { useEffect, useSyncExternalStore } from 'react';
 /**
  * App sounds (owner, BACKLOG #126): short effects and a gentle music loop on the map. Two switches in
  * Settings (Music, Sound effects), both on by default. Music never plays under narration (the reader has
- * none). The files are placeholders
- * (assets/sounds/placeholder-*) until the owner picks royalty-free sounds.
+ * none). Sounds: Pixabay (docs/SOUNDS.md).
  */
 
-export type Sfx = 'open' | 'tap' | 'whoosh' | 'card' | 'pageTurn' | 'chapter' | 'stamp' | 'correct' | 'wrong' | 'sparkle';
+export type Sfx = 'open' | 'tap' | 'whoosh' | 'card' | 'pageTurn' | 'chapter' | 'stamp' | 'correct' | 'wrong';
 
+/** Pixabay sounds chosen by the owner (docs/SOUNDS.md), trimmed, levelled and mono AAC (plays on iOS and Android). */
 const SFX_FILES: Record<Sfx, number> = {
-  open: require('../../assets/sounds/placeholder-sfx-open.m4a') as number,
-  tap: require('../../assets/sounds/placeholder-sfx-tap.m4a') as number,
-  whoosh: require('../../assets/sounds/placeholder-sfx-whoosh.m4a') as number,
-  card: require('../../assets/sounds/placeholder-sfx-card.m4a') as number,
-  pageTurn: require('../../assets/sounds/placeholder-sfx-page-turn.m4a') as number,
-  chapter: require('../../assets/sounds/placeholder-sfx-chapter.m4a') as number,
-  stamp: require('../../assets/sounds/placeholder-sfx-stamp.m4a') as number,
-  correct: require('../../assets/sounds/placeholder-sfx-correct.m4a') as number,
-  wrong: require('../../assets/sounds/placeholder-sfx-wrong.m4a') as number,
-  sparkle: require('../../assets/sounds/placeholder-sfx-sparkle.m4a') as number,
+  open: require('../../assets/sounds/sfx-open.m4a') as number,
+  tap: require('../../assets/sounds/sfx-card.m4a') as number,
+  whoosh: require('../../assets/sounds/sfx-whoosh.m4a') as number,
+  card: require('../../assets/sounds/sfx-card.m4a') as number,
+  pageTurn: require('../../assets/sounds/sfx-page-turn.m4a') as number,
+  chapter: require('../../assets/sounds/sfx-chapter.m4a') as number,
+  stamp: require('../../assets/sounds/sfx-stamp.m4a') as number,
+  correct: require('../../assets/sounds/sfx-correct.m4a') as number,
+  wrong: require('../../assets/sounds/sfx-wrong.m4a') as number,
 };
-const MUSIC_FILE = require('../../assets/sounds/placeholder-music-map.m4a') as number;
+const MUSIC_FILE = require('../../assets/sounds/music-map.m4a') as number; // "Calm Journey", The Mountain (Pixabay)
 
 /** Soft by design (family app): effects well under the narration level, music lower still. */
 export const SFX_VOLUME = 0.55;
