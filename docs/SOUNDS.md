@@ -1,6 +1,6 @@
 # App sounds: shortlist (BACKLOG #126)
 
-**Chosen (2026-12-14):** open = Soft Magic Chime #1, whoosh = Slow Swoosh, card + tap = Bubble Pop 06, page-turn = Flipping Book Page, chapter = Ancient Lyre arpeggio, stamp = Traditional stamp, correct = Correct answer bells, wrong = Wrong Answer 21, music = "Calm Journey" by The Mountain (owner change). Originals in `content/_masters-sounds/`; app files `assets/sounds/sfx-*.m4a`, `music-map.m4a` (trimmed, levelled, AAC).
+**Chosen (2026-12-15, after GPT-6.3-Astra review, BACKLOG #129):** open = Soft Magic Chime #1 · whoosh = Simple Whoosh (DRAGON-STUDIO, 0.55 s) · card + tap = Tap on Wooden Table (one tap, 0.4 s) · page-turn = Flipping Book Page · chapter = Ancient Lyre arpeggio (trimmed to 2.5 s) · stamp = Traditional stamp · correct = Glock, correct answer (1.8 s) · wrong = Marimba note struck (one soft note, 0.4 s; Soft Marimba Mallets was a 32 s roll with no single note) · music = "Calm Journey" by The Mountain (crossfaded loop, 2:12). Originals in `content/_masters-sounds/`; app files `assets/sounds/sfx-*.m4a`, `music-map.m4a` (trimmed, peak -3 dBFS, mono AAC; music -19 LUFS stereo AAC).
 
 Source: Pixabay (Content License: free for commercial use, no attribution needed; only selling the file on its own is forbidden, so using it inside the app is fine).
 Pick **one per moment**, download it (free Pixabay account), and drop it in
