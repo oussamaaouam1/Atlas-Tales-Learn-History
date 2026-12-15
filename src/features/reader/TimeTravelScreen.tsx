@@ -40,7 +40,7 @@ export function TimeTravelScreen({ navigation, route }: RootScreenProps<'TimeTra
 
 function Travel({ toYear, onDone }: { toYear: number; onDone: () => void }) {
   const { t, language } = useLanguage();
-  const { effects } = useSoundSettings();
+  const { videoVolume } = useSoundSettings();
   const fromYear = useMemo(() => new Date().getFullYear(), []);
   const [shown, setShown] = useState(fromYear);
   const yearFormat = useMemo(() => new Intl.NumberFormat(language, { useGrouping: false }), [language]);
@@ -49,10 +49,11 @@ function Travel({ toYear, onDone }: { toYear: number; onDone: () => void }) {
     p.loop = false;
     p.play();
   });
-  // The video's own whoosh is the transition sound; it follows the sound-effects switch.
+  // The video's own whoosh is the transition sound; it follows the sound-effects switch and level.
   useEffect(() => {
-    player.muted = !effects;
-  }, [effects, player]);
+    player.muted = videoVolume === 0;
+    player.volume = videoVolume;
+  }, [videoVolume, player]);
   useEventListener(player, 'playToEnd', onDone);
 
   useEffect(() => {

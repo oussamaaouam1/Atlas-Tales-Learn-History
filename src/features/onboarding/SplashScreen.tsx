@@ -37,17 +37,19 @@ export function SplashScreen({ navigation, route }: RootScreenProps<'Splash'>) {
 function VideoSplash({ onDone }: { onDone: () => void }) {
   const { t } = useLanguage();
   const timing = splashTiming();
-  const { effects } = useSoundSettings();
+  const { videoVolume } = useSoundSettings();
   const player = useVideoPlayer(splashVideo, (p) => {
-    p.muted = !effects;
+    p.muted = videoVolume === 0;
+    p.volume = videoVolume;
     p.loop = false;
     p.play();
   });
 
-  // The opening sound is the video's own soundtrack (owner, #126); it follows the sound-effects switch.
+  // The opening sound is the video's own soundtrack (owner, #126); it follows the sound-effects switch and level.
   useEffect(() => {
-    player.muted = !effects;
-  }, [effects, player]);
+    player.muted = videoVolume === 0;
+    player.volume = videoVolume;
+  }, [videoVolume, player]);
 
   useEventListener(player, 'playToEnd', () => {
     setTimeout(onDone, timing.holdAfterEndMs);

@@ -30,20 +30,44 @@ export const MUSIC_VOLUME = 0.22;
 export interface SoundSettings {
   music: boolean;
   effects: boolean;
+  /** Loudness steps chosen in Settings (owner, BACKLOG #131), LEVEL_MIN..LEVEL_MAX; LEVEL_DEFAULT = the designed mix. */
+  musicLevel: number;
+  effectsLevel: number;
+}
+
+export const LEVEL_MIN = 1;
+export const LEVEL_MAX = 10;
+export const LEVEL_DEFAULT = 5;
+/** The splash and back-in-time videos' own soundtracks count as effects. */
+export const VIDEO_VOLUME = 0.8;
+const DEFAULTS: SoundSettings = { music: true, effects: true, musicLevel: LEVEL_DEFAULT, effectsLevel: LEVEL_DEFAULT };
+
+export function clampLevel(level: unknown): number {
+  return typeof level === 'number' && Number.isFinite(level) ? Math.min(LEVEL_MAX, Math.max(LEVEL_MIN, Math.round(level))) : LEVEL_DEFAULT;
+}
+
+/** Player volume for a base mix volume at a Settings level: the default level keeps the base, each step is a fifth of it. */
+export function volumeAt(base: number, level: number): number {
+  return Math.min(1, (base * clampLevel(level)) / LEVEL_DEFAULT);
 }
 
 const KEY = 'atlas.sound';
-let settings: SoundSettings = { music: true, effects: true };
+let settings: SoundSettings = DEFAULTS;
 const listeners = new Set<() => void>();
 let loaded = false;
 
-/** Reads stored switches; anything missing or unreadable keeps the default (on). */
+/** Reads stored settings; anything missing or unreadable keeps the default (on, designed level). */
 export function parseSoundSettings(raw: string | null): SoundSettings {
   try {
     const value = raw ? (JSON.parse(raw) as Partial<SoundSettings>) : {};
-    return { music: value.music !== false, effects: value.effects !== false };
+    return {
+      music: value.music !== false,
+      effects: value.effects !== false,
+      musicLevel: clampLevel(value.musicLevel),
+      effectsLevel: clampLevel(value.effectsLevel),
+    };
   } catch {
-    return { music: true, effects: true };
+    return DEFAULTS;
   }
 }
 
@@ -55,16 +79,29 @@ async function ensureLoaded() {
   if (loaded) return;
   loaded = true;
   settings = parseSoundSettings(await AsyncStorage.getItem(KEY));
+  applyVolumes();
   emit();
 }
 
 export function setSoundSettings(patch: Partial<SoundSettings>) {
   settings = { ...settings, ...patch };
+  settings.musicLevel = clampLevel(settings.musicLevel);
+  settings.effectsLevel = clampLevel(settings.effectsLevel);
   void AsyncStorage.setItem(KEY, JSON.stringify(settings));
+  applyVolumes();
   emit();
 }
 
-export function useSoundSettings(): SoundSettings & { setMusic: (on: boolean) => void; setEffects: (on: boolean) => void } {
+type SoundControls = {
+  setMusic: (on: boolean) => void;
+  setEffects: (on: boolean) => void;
+  setMusicLevel: (level: number) => void;
+  setEffectsLevel: (level: number) => void;
+  /** Volume for a video's soundtrack at the effects level (0 when effects are off). */
+  videoVolume: number;
+};
+
+export function useSoundSettings(): SoundSettings & SoundControls {
   useEffect(() => {
     void ensureLoaded();
   }, []);
@@ -75,16 +112,30 @@ export function useSoundSettings(): SoundSettings & { setMusic: (on: boolean) =>
     },
     () => settings,
   );
-  return { ...current, setMusic: (music) => setSoundSettings({ music }), setEffects: (effects) => setSoundSettings({ effects }) };
+  return {
+    ...current,
+    setMusic: (music) => setSoundSettings({ music }),
+    setEffects: (effects) => setSoundSettings({ effects }),
+    setMusicLevel: (musicLevel) => setSoundSettings({ musicLevel }),
+    setEffectsLevel: (effectsLevel) => setSoundSettings({ effectsLevel }),
+    videoVolume: current.effects ? volumeAt(VIDEO_VOLUME, current.effectsLevel) : 0,
+  };
+}
+
+/** Pushes the current levels to the loaded players (called when a level changes). */
+function applyVolumes() {
+  for (const player of players.values()) player.volume = volumeAt(SFX_VOLUME, settings.effectsLevel);
+  if (music) music.volume = volumeAt(MUSIC_VOLUME, settings.musicLevel);
 }
 
 const players = new Map<Sfx, AudioPlayer>();
+let music: AudioPlayer | null = null;
 
 function sfxPlayer(name: Sfx): AudioPlayer {
   let player = players.get(name);
   if (!player) {
     player = createAudioPlayer(SFX_FILES[name]);
-    player.volume = SFX_VOLUME;
+    player.volume = volumeAt(SFX_VOLUME, settings.effectsLevel);
     // Rewind as soon as an effect ends: Android leaves a finished player parked at its end, where a later
     // play() is silent (the first flip was heard, the next ones not).
     const rewind = player;
@@ -143,8 +194,6 @@ export function playSfx(name: Sfx) {
   }
 }
 
-let music: AudioPlayer | null = null;
-
 /**
  * Background music while `active` (the map screens are focused) and the Music switch is on.
  */
@@ -159,7 +208,7 @@ export function useBackgroundMusic(active: boolean) {
       if (!music) {
         music = createAudioPlayer(MUSIC_FILE);
         music.loop = true;
-        music.volume = MUSIC_VOLUME;
+        music.volume = volumeAt(MUSIC_VOLUME, settings.musicLevel);
       }
       playWhenLoaded(music, false);
     } catch (e) {

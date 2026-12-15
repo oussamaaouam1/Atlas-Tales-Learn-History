@@ -74,6 +74,9 @@
     "sounds": "Sounds",
     "music": "Music",
     "effects": "Sound effects",
+    "quieter": "Quieter",
+    "louder": "Louder",
+    "level": "Level {{n}} of {{max}}",
     "language": "Language",
     "installId": "Install ID"
   },
