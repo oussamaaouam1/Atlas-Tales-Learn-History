@@ -3,6 +3,7 @@ import {
   chapterMarks,
   chapterMinutes,
   chapterOf,
+  narrationStarted,
   formatClock,
   imageIndexAt,
   imagesForPage,
@@ -152,5 +153,16 @@ describe('line by line', () => {
     expect(sentenceAt(s, 0.5).local).toBeCloseTo(0.5);
     expect(sentenceAt(s, 1).index).toBe(2);
     expect(sentenceAt([], 0.5)).toEqual({ index: 0, local: 0 });
+  });
+});
+
+describe('narrationStarted (Al-Idrisi skip bug)', () => {
+  test('a freshly loaded page counts as started once it plays from the beginning', () => {
+    expect(narrationStarted({ isLoaded: true, playing: true, currentTime: 0.2 })).toBe(true);
+  });
+  test('the previous page\'s finished state (playing stopped at its end) does not count', () => {
+    expect(narrationStarted({ isLoaded: true, playing: false, currentTime: 37 })).toBe(false);
+    expect(narrationStarted({ isLoaded: true, playing: true, currentTime: 36.9 })).toBe(false);
+    expect(narrationStarted({ isLoaded: false, playing: false, currentTime: 0 })).toBe(false);
   });
 });

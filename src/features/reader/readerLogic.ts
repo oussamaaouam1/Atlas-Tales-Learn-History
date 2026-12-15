@@ -161,3 +161,13 @@ export function sentenceAt(sentences: readonly string[], fraction: number): { in
   }
   return { index: sentences.length - 1, local: 1 };
 }
+
+/**
+ * A page's narration counts as started once the player reports it playing near its beginning. Only a
+ * started page may finish: right after the next file is loaded the player can still report the previous
+ * page as "just finished", which used to skip every page up to the chapter break (owner, Al-Idrisi bug).
+ */
+export function narrationStarted(status: { isLoaded: boolean; playing: boolean; currentTime: number }): boolean {
+  return status.isLoaded && status.playing && status.currentTime < START_WINDOW_SEC;
+}
+const START_WINDOW_SEC = 1.5;

@@ -38,6 +38,7 @@ import {
   chapterMarks,
   chapterMinutes,
   chapterOf,
+  narrationStarted,
   imageIndexAt,
   imagesForPage,
   secondsBefore,
@@ -266,12 +267,18 @@ export function ReaderScreen({ navigation, route }: RootScreenProps<'Reader'>) {
 
   // Autoplay: when a page's narration ends, turn the page (§7.2).
   const finishedFor = useRef<string | null>(null);
+  // Armed once this page's own narration has started; a stale "finished" from the previous page is ignored.
+  const started = useRef<string | null>(null);
+  const pageKey = `${page}-${storyLanguage}`;
   useEffect(() => {
-    if (status.didJustFinish && playing && audioUrl && finishedFor.current !== `${page}-${storyLanguage}`) {
-      finishedFor.current = `${page}-${storyLanguage}`;
+    if (started.current !== pageKey && narrationStarted(status)) started.current = pageKey;
+  }, [status, pageKey]);
+  useEffect(() => {
+    if (status.didJustFinish && playing && audioUrl && started.current === pageKey && finishedFor.current !== pageKey) {
+      finishedFor.current = pageKey;
       goNext();
     }
-  }, [status.didJustFinish, playing, audioUrl, page, storyLanguage, goNext]);
+  }, [status.didJustFinish, playing, audioUrl, pageKey, goNext]);
   useEffect(() => {
     finishedFor.current = null;
   }, [page, storyLanguage]);
