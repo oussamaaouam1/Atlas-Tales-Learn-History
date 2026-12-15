@@ -1,7 +1,7 @@
-import Svg, { Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 /** Icons from the design token sheet: 24 grid, 2 pt rounded stroke. Directional ones mirror via DirectionalIcon. */
-export type IconName = 'home' | 'textSize' | 'moon' | 'chapters' | 'play' | 'pause' | 'close' | 'text' | 'wave' | 'check' | 'wrong' | 'bulb' | 'book' | 'download' | 'trash' | 'flame';
+export type IconName = 'home' | 'textSize' | 'moon' | 'chapters' | 'play' | 'pause' | 'close' | 'text' | 'wave' | 'check' | 'wrong' | 'bulb' | 'book' | 'download' | 'trash' | 'flame' | 'globe' | 'speaker' | 'person';
 
 interface IconProps {
   name: IconName;
@@ -50,6 +50,14 @@ export function Icon({ name, size = 24, color }: IconProps) {
       {name === 'trash' && <Path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" {...stroke} />}
       {name === 'flame' && <Path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.4-5 .2 1.8 1 2.8 2 3.2C11 8.6 11 6 12 3z" fill={color} stroke={color} strokeWidth={1.2} strokeLinejoin="round" />}
       {name === 'book' && <Path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10" {...stroke} />}
+      {name === 'globe' && (
+        <>
+          <Circle cx={12} cy={12} r={8.5} {...stroke} />
+          <Path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z" {...stroke} />
+        </>
+      )}
+      {name === 'speaker' && <Path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" {...stroke} />}
+      {name === 'person' && <Path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0" {...stroke} />}
     </Svg>
   );
 }
