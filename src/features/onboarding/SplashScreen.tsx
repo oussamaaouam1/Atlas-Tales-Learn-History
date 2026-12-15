@@ -10,7 +10,7 @@ import { AppText } from '../../components/AppText';
 import { DirectionalIcon } from '../../components/DirectionalIcon';
 import type { RootScreenProps } from '../../navigation/types';
 import { useLanguage } from '../../providers/LanguageProvider';
-import { playSfx } from '../../services/sound';
+import { useSoundSettings } from '../../services/sound';
 import { tokens } from '../../theme/tokens';
 import { MapBackdrop } from './MapBackdrop';
 import { splashIcons, splashVideo } from './onboardingArt';
@@ -37,11 +37,17 @@ export function SplashScreen({ navigation, route }: RootScreenProps<'Splash'>) {
 function VideoSplash({ onDone }: { onDone: () => void }) {
   const { t } = useLanguage();
   const timing = splashTiming();
+  const { effects } = useSoundSettings();
   const player = useVideoPlayer(splashVideo, (p) => {
-    p.muted = true;
+    p.muted = !effects;
     p.loop = false;
     p.play();
   });
+
+  // The opening sound is the video's own soundtrack (owner, #126); it follows the sound-effects switch.
+  useEffect(() => {
+    player.muted = !effects;
+  }, [effects, player]);
 
   useEventListener(player, 'playToEnd', () => {
     setTimeout(onDone, timing.holdAfterEndMs);
@@ -49,7 +55,6 @@ function VideoSplash({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     // Safety net: never get stuck on the splash if the video fails to load or end.
-    playSfx('open');
     const safety = setTimeout(onDone, timing.maxMs);
     return () => clearTimeout(safety);
   }, [onDone, timing.maxMs]);

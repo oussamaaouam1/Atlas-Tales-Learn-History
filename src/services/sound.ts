@@ -8,11 +8,10 @@ import { useEffect, useSyncExternalStore } from 'react';
  * none). Sounds: Pixabay (docs/SOUNDS.md).
  */
 
-export type Sfx = 'open' | 'tap' | 'whoosh' | 'card' | 'pageTurn' | 'chapter' | 'stamp' | 'correct' | 'wrong';
+export type Sfx = 'tap' | 'whoosh' | 'card' | 'pageTurn' | 'chapter' | 'stamp' | 'correct' | 'wrong';
 
 /** Pixabay sounds chosen by the owner (docs/SOUNDS.md), trimmed, levelled and mono AAC (plays on iOS and Android). */
 const SFX_FILES: Record<Sfx, number> = {
-  open: require('../../assets/sounds/sfx-open.m4a') as number,
   tap: require('../../assets/sounds/sfx-card.m4a') as number,
   whoosh: require('../../assets/sounds/sfx-whoosh.m4a') as number,
   card: require('../../assets/sounds/sfx-card.m4a') as number,
