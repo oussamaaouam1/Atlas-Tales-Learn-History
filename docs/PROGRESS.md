@@ -180,3 +180,9 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - Known limit: on iOS the map music follows the silent switch, but effects played inside the reader use the reader's audio mode (plays in silent mode, needed for narration).
 - Typecheck; 132 app tests, server tests pass.
 - Open: device check (en + ar), choose the real sounds and music.
+
+## 2026-12-15 - Sounds v2, Settings spaces, Al-Idrisi live
+- Sounds (#126, #129-#131): owner's Pixabay picks, reviewed by GPT-6.3-Astra; wooden tap, simple whoosh, glock correct, soft marimba wrong, lyre 2.5 s, crossfaded map music. Opening uses the splash video's own (boosted) soundtrack. Settings > Sounds: switches + 10-step levels. Android replay fix (rewind on finish). Packages aligned with SDK 58.1 (expo-doctor 20/20), library check rule (#128).
+- Settings (#132): one space per topic with a tab rail (Language, Sounds, Downloads, Family account).
+- Al-Idrisi (1154) live with the owner's narration in 4 languages (validated, timings from English audio).
+- Open: device check of the Settings layout and sound levels on Android + iPad; email sign-in stays on the Resend test sender (#133).

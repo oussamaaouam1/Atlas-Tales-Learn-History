@@ -25,7 +25,7 @@ Plan (#71/#82): two stories per continent. All story files are LOCAL ONLY in con
 - aotearoa-1300 (Oceania): script + all images + stamp done (stamp registered). Waits for owner audio.
 - house-of-wisdom-830 (Asia): script + all images + stamp done (stamp registered). Waits for owner audio.
 - ibn-battuta-1325 (Africa): script + all images + stamp done (stamp registered). Waits for owner audio.
-- al-idrisi-1154 (Europe): script + all images + stamp done (stamp registered). Optional redraw: the stamp globe shows the Americas (unknown in 1154). Waits for owner audio.
+- al-idrisi-1154 (Europe): LIVE 2026-12-15 (uploaded, released now). Owner narration in en/fr/es/ar (Gemini WAV -> m4a 80k, WAV originals in _raw/audio-wav; owner folder `fe` renamed `fr`), image timings from English audio. Optional redraw: the stamp globe shows the Americas (unknown in 1154).
 - terracotta-army-210bc (Asia, Xi'an): new style (Chinese ink-wash). Script reviewed (facts + 4 languages, backlog #96) + all images + stamp done (stamp registered). Waits for owner audio.
 - tutankhamun-1922 (Africa, Valley of the Kings): new style (1920s art-deco gouache). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
 - leonardo-1452 (Europe, Vinci): new style (Renaissance sepia sketchbook). Script reviewed (facts + 4 languages) + all images + stamp done (stamp registered). Waits for owner audio.
