@@ -40,8 +40,8 @@ export const FLASH_LITE_TTS = 'gemini-3.8-flash-lite-tts';
 
 type Lang = (typeof languages)[number];
 
-/** One voice per story language (owner, BACKLOG #123); chosen by ear from the voice test. */
-export const VOICE_BY_LANG: Record<Lang, string> = { en: 'Sulafat', fr: 'Sulafat', es: 'Sulafat', ar: 'Sulafat' };
+/** One voice per language for every story (owner, #123/#139: GPT-6.3-Astra's picks from the samples, accepted by the owner). */
+export const VOICE_BY_LANG: Record<Lang, string> = { en: 'Sulafat', fr: 'Vindemiatrix', es: 'Achird', ar: 'Gacrux' };
 
 /**
  * Model per language for a NEW story-language (owner, #136): Arabic on 3.8 Flash (better Arabic), the others on
@@ -94,16 +94,16 @@ export class KeyPool {
   }
 }
 
-/** Short style notes (the docs warn long director's notes cause voice drift). For ALL ages (owner, #106). */
-export const STYLES = {
-  narrator: 'warm, clear storyteller for listeners of all ages, unhurried, full of wonder',
-  guide: 'friendly, lively guide with a smile, for listeners of all ages',
-  batch: 'warm, clear storyteller for all ages, unhurried; a long pause between paragraphs',
-} as const;
-export type Style = keyof typeof STYLES;
+/**
+ * One short style note for every request of a story-language (owner, #139, after GPT-6.3-Astra and the docs:
+ * short, reusable notes drift less; the same note for batches, redos and samples keeps retakes matching).
+ */
+export const STORY_STYLE = 'warm, clear storytelling, unhurried, quiet wonder';
+/** The note used before #139; story-languages already recorded with it keep it for their redos. */
+export const LEGACY_STYLE = 'warm, clear storyteller for all ages, unhurried; a long pause between paragraphs';
 
-export function ttsRequest(text: string, voice: string, style: Style, model = DEFAULT_MODEL, withStyle = true) {
-  const annotations = withStyle ? [{ type: 'speech_metadata', style: STYLES[style] }] : [];
+export function ttsRequest(text: string, voice: string, style: string, model = DEFAULT_MODEL, withStyle = true) {
+  const annotations = withStyle ? [{ type: 'speech_metadata', style }] : [];
   return {
     model,
     input: [{ type: 'user_input', content: [{ type: 'text', text, annotations }] }],
@@ -272,7 +272,7 @@ export function rejectsStyle(status: number, body: string): boolean {
 
 class DailyQuota extends Error {}
 
-async function synthesizeWith(text: string, voice: string, style: Style, key: string, model: string): Promise<Buffer> {
+async function synthesizeWith(text: string, voice: string, style: string, key: string, model: string): Promise<Buffer> {
   let withStyle = true;
   for (let attempt = 1; attempt <= 8; attempt++) {
     const res = await fetch(ENDPOINT, {
@@ -287,6 +287,7 @@ async function synthesizeWith(text: string, voice: string, style: Style, key: st
       return Buffer.from(data, 'base64');
     }
     if (withStyle && rejectsStyle(res.status, body)) {
+      console.log('  warning: this model refused the style note; recorded without it (listen to this one)');
       withStyle = false;
       continue;
     }
@@ -303,7 +304,7 @@ async function synthesizeWith(text: string, voice: string, style: Style, key: st
 }
 
 /** One TTS request on the first key that still has quota for the model; DailyQuota when every key is used up. */
-async function synthesize(text: string, voice: string, style: Style, pool: KeyPool, model: string): Promise<Buffer> {
+async function synthesize(text: string, voice: string, style: string, pool: KeyPool, model: string): Promise<Buffer> {
   for (const { key, index } of pool.available(model)) {
     try {
       return await synthesizeWith(text, voice, style, key, model);
@@ -321,6 +322,8 @@ interface Ctx {
   model: string;
   /** Speed of the story-language being recorded (from its lock). */
   tempo: number;
+  /** Style note of the story-language being recorded (from its lock). */
+  style: string;
   checkModel: string;
   ffmpeg: string;
   delayMs: number;
@@ -497,25 +500,68 @@ async function setAside(folder: string, lang: Lang, page: number): Promise<void>
   await rename(join(folder, 'audio', lang, `${page}.m4a`), join(dir, `${page}-${Date.now()}.m4a`));
 }
 
+/** Loudness target for narration: -18 LUFS, true peak at most -1.5 dBTP (owner, #139, GPT-6.3-Astra's mastering advice). */
+export const LOUDNESS_FILTER = 'loudnorm=I=-18:TP=-1.5:LRA=11';
+
+export interface LoudnormMeasure {
+  input_i: string;
+  input_tp: string;
+  input_lra: string;
+  input_thresh: string;
+  target_offset: string;
+}
+
+/** Reads the JSON block ffmpeg's loudnorm prints in its first pass; null if absent or incomplete. */
+export function parseLoudnorm(stderr: string): LoudnormMeasure | null {
+  const match = stderr.match(/\{[^{}]*"input_i"[^{}]*\}/);
+  if (!match) return null;
+  try {
+    const m = JSON.parse(match[0]) as Partial<LoudnormMeasure>;
+    const keys = ['input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset'] as const;
+    if (keys.some((k) => !Number.isFinite(Number(m[k])))) return null;
+    return m as LoudnormMeasure;
+  } catch {
+    return null;
+  }
+}
+
+/** Second loudnorm pass with the measured values, linear (a plain gain, no pumping) whenever the peak allows. */
+export function loudnormSecondPass(m: LoudnormMeasure): string {
+  return `${LOUDNESS_FILTER}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+}
+
+/**
+ * Last step before AAC: a limiter run at 4x the sample rate, so peaks between samples are caught too (a 24 kHz
+ * limiter let them reach +1.9 dBTP after encoding; owner, #139). No effect on audio already below -2 dB.
+ */
+export const PEAK_GUARD = 'aresample=96000,alimiter=limit=0.794:attack=1:release=50:level=false,aresample=24000';
+
 /** Downloads (or reuses) a recording and returns the path of a clean mono WAV. */
-async function recording(ctx: Ctx, rawPath: string, text: string, voice: string, style: Style): Promise<string> {
+async function recording(ctx: Ctx, rawPath: string, text: string, voice: string): Promise<string> {
   let audio: Buffer;
   if (existsSync(rawPath) && statSync(rawPath).size > PLACEHOLDER_MAX_BYTES) {
     console.log('  reusing downloaded audio');
     audio = await readFile(rawPath);
   } else {
-    audio = await synthesize(text, voice, style, ctx.pool, ctx.model);
+    audio = await synthesize(text, voice, ctx.style, ctx.pool, ctx.model);
     await writeFile(rawPath, audio);
     await sleep(ctx.delayMs);
   }
+  const slow = rawPath.replace(/\.raw$/, '-tempo.wav');
+  await run(ctx.ffmpeg, ['-v', 'error', '-y', ...ffmpegInput(audio, rawPath), ...tempoFilter(ctx.tempo), '-ac', '1', '-ar', '24000', slow]);
+  // Same loudness for every recording and language, with headroom for phone speakers (owner, #139).
   const wav = rawPath.replace(/\.raw$/, '.wav');
-  await run(ctx.ffmpeg, ['-v', 'error', '-y', ...ffmpegInput(audio, rawPath), ...tempoFilter(ctx.tempo), '-ac', '1', '-ar', '24000', wav]);
+  const { stderr } = await run(ctx.ffmpeg, ['-hide_banner', '-nostats', '-i', slow, '-af', `${LOUDNESS_FILTER}:print_format=json`, '-f', 'null', '-']);
+  const measured = parseLoudnorm(stderr);
+  await run(ctx.ffmpeg, ['-v', 'error', '-y', '-i', slow, ...(measured ? ['-af', loudnormSecondPass(measured)] : []), '-ac', '1', '-ar', '24000', wav]);
+  if (!measured) console.log('  loudness could not be measured; kept as recorded');
+  await rm(slow, { force: true });
   return wav;
 }
 
 async function toM4a(ctx: Ctx, wav: string, out: string, span?: { from: number; to: number }) {
   const cut = span ? ['-ss', span.from.toFixed(3), '-to', span.to.toFixed(3)] : [];
-  await run(ctx.ffmpeg, ['-v', 'error', '-y', '-i', wav, ...cut, '-ac', '1', '-c:a', 'aac', '-b:a', '80k', out]);
+  await run(ctx.ffmpeg, ['-v', 'error', '-y', '-i', wav, ...cut, '-af', PEAK_GUARD, '-ac', '1', '-c:a', 'aac', '-b:a', '80k', out]);
 }
 
 /** Cuts a multi-page recording into page files using the text model's page positions. */
@@ -563,8 +609,7 @@ async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, 
 
   if (batch.length === 1) {
     const n = batch[0]!;
-    const style: Style = story.pages[n - 1]!.speaker === 'guide' ? 'guide' : 'narrator';
-    const wav = await recording(ctx, join(tmp, `p${n}.raw`), texts[0]!, voice, style);
+    const wav = await recording(ctx, join(tmp, `p${n}.raw`), texts[0]!, voice);
     await toM4a(ctx, wav, join(folder, 'audio', lang, `${n}.m4a`));
     await rm(join(tmp, `p${n}.raw`), { force: true });
     await rm(wav, { force: true });
@@ -572,7 +617,7 @@ async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, 
   }
 
   const raw = join(tmp, `b${batch[0]}-${batch.at(-1)}.raw`);
-  const wav = await recording(ctx, raw, texts.join('\n\n'), voice, 'batch');
+  const wav = await recording(ctx, raw, texts.join('\n\n'), voice);
   if (!(await splitRecording(ctx, story, folder, lang, wav, batch))) {
     // Keep the downloaded recording: the next run reuses it (no new TTS request) and tries the split again.
     console.log(`  ${label}: could not locate the pages yet; recording kept, run again later`);
@@ -606,6 +651,8 @@ export interface NarrationLock {
   voice: string;
   /** Speaking speed; missing in locks written before #137 = normal speed. */
   tempo?: number;
+  /** Style note; missing in locks written before #139 = LEGACY_STYLE. */
+  style?: string;
 }
 
 /**
@@ -614,8 +661,8 @@ export interface NarrationLock {
  */
 export function newLock(lang: Lang, hasRecordedPages: boolean, voice?: string): NarrationLock {
   return hasRecordedPages
-    ? { model: DEFAULT_MODEL, voice: VOICE_BY_LANG[lang], tempo: 1 }
-    : { model: MODEL_BY_LANG[lang], voice: voice ?? VOICE_BY_LANG[lang], tempo: NARRATION_TEMPO };
+    ? { model: DEFAULT_MODEL, voice: 'Sulafat', tempo: 1, style: LEGACY_STYLE }
+    : { model: MODEL_BY_LANG[lang], voice: voice ?? VOICE_BY_LANG[lang], tempo: NARRATION_TEMPO, style: STORY_STYLE };
 }
 
 /** Reads (or creates) audio/<lang>/_narration.json. A different --voice than the lock is refused: it would mix voices. */
@@ -643,11 +690,12 @@ async function voiceTest(ctx: Ctx, story: Story, folder: string, langs: Lang[], 
   for (const lang of langs) {
     ctx.model = MODEL_BY_LANG[lang]; // samples use the model and speed the language will be recorded with
     ctx.tempo = NARRATION_TEMPO;
+    ctx.style = STORY_STYLE;
     for (const voice of voices) {
       const out = join(dir, `${lang}-${voice}-p${page}.m4a`);
       if (hasNarration(out)) continue;
       console.log(`voice test: ${lang} ${voice} page ${page}…`);
-      const wav = await recording(ctx, join(dir, `${lang}-${voice}.raw`), p.text[lang], voice, p.speaker === 'guide' ? 'guide' : 'narrator');
+      const wav = await recording(ctx, join(dir, `${lang}-${voice}.raw`), p.text[lang], voice);
       await toM4a(ctx, wav, out);
       await rm(join(dir, `${lang}-${voice}.raw`), { force: true });
       await rm(wav, { force: true });
@@ -680,6 +728,7 @@ export async function narrateStory(
     pool,
     model: DEFAULT_MODEL,
     tempo: 1,
+    style: STORY_STYLE,
     checkModel: process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL,
     ffmpeg: process.env.FFMPEG?.trim() || 'ffmpeg',
     delayMs: opts.delayMs,
@@ -701,6 +750,7 @@ export async function narrateStory(
         const lock = await narrationLock(folder, lang, opts.voice);
         ctx.model = lock.model;
         ctx.tempo = lock.tempo ?? 1;
+        ctx.style = lock.style ?? LEGACY_STYLE;
         made += await checkAndRedo(ctx, story, folder, lang, lock.voice, pages, opts.dry);
       }
       console.log(`Check done: redid ${made} page(s).`);
@@ -712,6 +762,7 @@ export async function narrateStory(
       const lock = await narrationLock(folder, lang, opts.voice);
       ctx.model = lock.model;
       ctx.tempo = lock.tempo ?? 1;
+      ctx.style = lock.style ?? LEGACY_STYLE;
       const voice = lock.voice;
       const missing = pages.filter((n) => !hasNarration(join(folder, 'audio', lang, `${n}.m4a`)));
       const info = missing.map((n) => ({ page: n, chapter: story.pages[n - 1]!.chapter, chars: story.pages[n - 1]!.text[lang].length }));

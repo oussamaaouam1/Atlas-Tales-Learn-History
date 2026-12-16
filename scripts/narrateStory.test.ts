@@ -19,7 +19,11 @@ import {
   retryDelaySeconds,
   splitDuration,
   snapSpans,
-  STYLES,
+  LEGACY_STYLE,
+  loudnormSecondPass,
+  parseLoudnorm,
+  PEAK_GUARD,
+  STORY_STYLE,
   toSeconds,
   transcriptMatches,
   normalizeWords,
@@ -29,14 +33,14 @@ import {
 
 describe('Gemini TTS narration helpers', () => {
   test('builds an Interactions request with the chosen voice and a short all-ages style note', () => {
-    const body = ttsRequest('Hello, explorer!', VOICE_BY_LANG.en, 'guide', 'gemini-3.8-flash-tts');
+    const body = ttsRequest('Hello, explorer!', VOICE_BY_LANG.en, STORY_STYLE, 'gemini-3.8-flash-tts');
     expect(body.model).toBe('gemini-3.8-flash-tts');
     expect(body.generation_config.speech_config[0]!.voice).toBe(VOICE_BY_LANG.en);
     expect(body.input[0]!.content[0]!.text).toBe('Hello, explorer!');
     expect(body.input[0]!.content[0]!.annotations[0]!.style.length).toBeLessThan(90);
     expect(body.response_format.type).toBe('audio');
     // The app is for all ages (owner, BACKLOG #106): no "for children" in the style notes.
-    for (const style of Object.values(STYLES)) expect(style).not.toMatch(/child/i);
+    for (const style of [STORY_STYLE, LEGACY_STYLE]) expect(style).not.toMatch(/child/i);
   });
   test('reads the last audio item from the model_output step', () => {
     const json = {
@@ -61,7 +65,7 @@ describe('Gemini TTS narration helpers', () => {
     expect(rejectsStyle(400, '{"message":"Speech metadata is not supported for this model."}')).toBe(true);
     expect(rejectsStyle(400, 'Speech annotations are not supported for model x')).toBe(true);
     expect(rejectsStyle(429, 'Speech metadata is not supported')).toBe(false);
-    expect(ttsRequest('Hi', 'Sulafat', 'narrator', 'm', false).input[0]!.content[0]!.annotations).toEqual([]);
+    expect(ttsRequest('Hi', 'Sulafat', STORY_STYLE, 'm', false).input[0]!.content[0]!.annotations).toEqual([]);
   });
 
   test('converts WAV or raw 24 kHz PCM', () => {
@@ -193,9 +197,9 @@ describe('free keys and models (owner, #136)', () => {
     expect([MODEL_BY_LANG.en, MODEL_BY_LANG.fr, MODEL_BY_LANG.es]).toEqual([FLASH_LITE_TTS, FLASH_LITE_TTS, FLASH_LITE_TTS]);
   });
   test('a story-language already recorded keeps the model it was made with', () => {
-    expect(newLock('en', true)).toEqual({ model: FLASH_TTS, voice: 'Sulafat', tempo: 1 });
-    expect(newLock('fr', false, 'Achird')).toEqual({ model: FLASH_LITE_TTS, voice: 'Achird', tempo: NARRATION_TEMPO });
-    expect(newLock('ar', false)).toEqual({ model: FLASH_TTS, voice: 'Sulafat', tempo: NARRATION_TEMPO });
+    expect(newLock('en', true)).toEqual({ model: FLASH_TTS, voice: 'Sulafat', tempo: 1, style: LEGACY_STYLE });
+    expect(newLock('fr', false, 'Achird')).toEqual({ model: FLASH_LITE_TTS, voice: 'Achird', tempo: NARRATION_TEMPO, style: STORY_STYLE });
+    expect(newLock('ar', false)).toEqual({ model: FLASH_TTS, voice: 'Gacrux', tempo: NARRATION_TEMPO, style: STORY_STYLE });
   });
 });
 
@@ -204,5 +208,24 @@ describe('narration speed (owner, #137)', () => {
     expect(NARRATION_TEMPO).toBe(0.85);
     expect(tempoFilter(0.85)).toEqual(['-af', 'atempo=0.85']);
     expect(tempoFilter(1)).toEqual([]);
+  });
+});
+
+describe('voices, style and loudness (owner, #139)', () => {
+  test('one voice per language, as chosen', () => {
+    expect(VOICE_BY_LANG).toEqual({ en: 'Sulafat', fr: 'Vindemiatrix', es: 'Achird', ar: 'Gacrux' });
+  });
+  test('the style note is short and calm', () => {
+    expect(STORY_STYLE).toBe('warm, clear storytelling, unhurried, quiet wonder');
+    expect(STORY_STYLE).not.toMatch(/lively|smile/);
+  });
+  test('reads loudnorm measurements and builds a linear second pass', () => {
+    const stderr = '[Parsed_loudnorm_0 @ 0x1]\n{\n\t"input_i" : "-23.40",\n\t"input_tp" : "-0.20",\n\t"input_lra" : "5.10",\n\t"input_thresh" : "-33.60",\n\t"output_i" : "-18.0",\n\t"target_offset" : "0.30"\n}';
+    const m = parseLoudnorm(stderr.replace(/\\n/g, '\n').replace(/\\t/g, '\t'));
+    expect(m).not.toBeNull();
+    expect(loudnormSecondPass(m!)).toBe('loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=-23.40:measured_TP=-0.20:measured_LRA=5.10:measured_thresh=-33.60:offset=0.30:linear=true');
+    expect(parseLoudnorm('no json here')).toBeNull();
+    // Final peak guard limits at -2 dB on 4x oversampled audio (true peaks), then back to 24 kHz.
+    expect(PEAK_GUARD).toMatch(/^aresample=96000,alimiter=limit=0\.794.*aresample=24000$/);
   });
 });
