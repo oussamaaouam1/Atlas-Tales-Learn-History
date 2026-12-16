@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'vitest';
 
 import {
+  FLASH_LITE_TTS,
+  FLASH_TTS,
+  KeyPool,
+  keysFromEnv,
+  MODEL_BY_LANG,
+  newLock,
   audioFromResponse,
   ffmpegInput,
   isDailyQuota,
@@ -160,5 +166,33 @@ describe('Gemini TTS narration helpers', () => {
     expect(transcriptMatches(page36, heard, prev, next)).toBe(true);
     expect(transcriptMatches(page36, 'and little by little they replaced Roman numerals. ' + heard, prev, next)).toBe(false);
     expect(transcriptMatches(page36, heard + ' Many everyday words travelled the same road', prev, next)).toBe(false);
+  });
+});
+
+describe('free keys and models (owner, #136)', () => {
+  test('keys come in order GEMINI_API_KEY, _2, _3, ignoring blanks and duplicates', () => {
+    expect(keysFromEnv({ GEMINI_API_KEY_2: 'b', OTHER: 'x', GEMINI_API_KEY: 'a', GEMINI_API_KEY_3: ' ', GEMINI_API_KEY_10: 'a' })).toEqual(['a', 'b']);
+    expect(() => new KeyPool([])).toThrow(/GEMINI_API_KEY/);
+  });
+  test('a key out of daily quota is skipped for that model only', () => {
+    const pool = new KeyPool(['k1', 'k2']);
+    pool.spend(0, FLASH_TTS);
+    expect(pool.available(FLASH_TTS).map((k) => k.index)).toEqual([1]);
+    expect(pool.available(FLASH_LITE_TTS).map((k) => k.index)).toEqual([0, 1]);
+    pool.spend(1, FLASH_TTS);
+    expect(pool.available(FLASH_TTS)).toEqual([]);
+  });
+  test('keys never appear in messages', () => {
+    const pool = new KeyPool(['AIzaSECRET1', 'AIzaSECRET2']);
+    expect(pool.redact('failed for AIzaSECRET2 and AIzaSECRET1')).toBe('failed for [key] and [key]');
+  });
+  test('Arabic is recorded on 3.8 Flash; the other languages on 3.8 Flash Lite', () => {
+    expect(MODEL_BY_LANG.ar).toBe(FLASH_TTS);
+    expect([MODEL_BY_LANG.en, MODEL_BY_LANG.fr, MODEL_BY_LANG.es]).toEqual([FLASH_LITE_TTS, FLASH_LITE_TTS, FLASH_LITE_TTS]);
+  });
+  test('a story-language already recorded keeps the model it was made with', () => {
+    expect(newLock('en', true)).toEqual({ model: FLASH_TTS, voice: 'Sulafat' });
+    expect(newLock('fr', false, 'Achird')).toEqual({ model: FLASH_LITE_TTS, voice: 'Achird' });
+    expect(newLock('ar', false)).toEqual({ model: FLASH_TTS, voice: 'Sulafat' });
   });
 });

@@ -17,11 +17,14 @@
  *   request, any page that does not start and end like its text. Runs automatically after each batch.
  *   --check --dry: only report wrong pages (deletes nothing).
  *   --resplit --pages A-B: join existing pages A..B and cut them again (no TTS request).
- * Env (.env.local): GEMINI_API_KEY; optional GEMINI_TTS_MODEL, GEMINI_CHECK_MODEL, FFMPEG (path to ffmpeg).
+ * Env (.env.local): GEMINI_API_KEY (+ GEMINI_API_KEY_2, … rotated on daily quota); optional GEMINI_CHECK_MODEL,
+ *   FFMPEG (path to ffmpeg). Models: MODEL_BY_LANG, locked per story-language in audio/<lang>/_narration.json.
+ * Safe (owner, #136): never deletes a recording (rejected pages go to _rejected/, re-splits back up to
+ *   _backup/), never prints a key.
  */
 import { execFile } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
@@ -32,11 +35,53 @@ import { languages, type Story } from './storySchema';
 const run = promisify(execFile);
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 export const DEFAULT_MODEL = 'gemini-3.8-flash-tts';
+export const FLASH_TTS = 'gemini-3.8-flash-tts';
+export const FLASH_LITE_TTS = 'gemini-3.8-flash-lite-tts';
 
 type Lang = (typeof languages)[number];
 
 /** One voice per story language (owner, BACKLOG #123); chosen by ear from the voice test. */
 export const VOICE_BY_LANG: Record<Lang, string> = { en: 'Sulafat', fr: 'Sulafat', es: 'Sulafat', ar: 'Sulafat' };
+
+/**
+ * Model per language for a NEW story-language (owner, #136): Arabic on 3.8 Flash (better Arabic), the others on
+ * 3.8 Flash Lite so the Flash quota stays for Arabic. 3.1 Flash TTS is not used: it shuts down on 18 Dec 2026
+ * and a later redo could not match its voice. Once a story-language starts, its model and voice are locked.
+ */
+export const MODEL_BY_LANG: Record<Lang, string> = { en: FLASH_LITE_TTS, fr: FLASH_LITE_TTS, es: FLASH_LITE_TTS, ar: FLASH_TTS };
+
+/** Free-plan API keys from the environment: GEMINI_API_KEY first, then GEMINI_API_KEY_2, _3… (duplicates dropped). */
+export function keysFromEnv(env: Record<string, string | undefined>): string[] {
+  const names = Object.keys(env)
+    .filter((n) => /^GEMINI_API_KEY(_\d+)?$/.test(n))
+    .sort((a, b) => Number(a.split('_')[3] ?? 1) - Number(b.split('_')[3] ?? 1));
+  return [...new Set(names.map((n) => env[n]?.trim()).filter((k): k is string => !!k))];
+}
+
+/**
+ * Rotates the free keys (owner, #136). A key whose daily quota for a model is used up is skipped for that model
+ * for the rest of the run; same model on another key = the same voice. Keys are never printed.
+ */
+export class KeyPool {
+  private readonly spent = new Set<string>();
+  constructor(private readonly keys: readonly string[]) {
+    if (!keys.length) throw new Error('Missing GEMINI_API_KEY in .env.local');
+  }
+  get size(): number {
+    return this.keys.length;
+  }
+  /** Keys still usable for a model, in order (index is 0-based; logs say "key 1", "key 2"). */
+  available(model: string): { key: string; index: number }[] {
+    return this.keys.map((key, index) => ({ key, index })).filter((k) => !this.spent.has(`${k.index}:${model}`));
+  }
+  spend(index: number, model: string): void {
+    this.spent.add(`${index}:${model}`);
+  }
+  /** Removes any key from a message before it is shown. */
+  redact(text: string): string {
+    return this.keys.reduce((t, k) => t.split(k).join('[key]'), text);
+  }
+}
 
 /** Short style notes (the docs warn long director's notes cause voice drift). For ALL ages (owner, #106). */
 export const STYLES = {
@@ -216,7 +261,7 @@ export function rejectsStyle(status: number, body: string): boolean {
 
 class DailyQuota extends Error {}
 
-async function synthesize(text: string, voice: string, style: Style, key: string, model: string): Promise<Buffer> {
+async function synthesizeWith(text: string, voice: string, style: Style, key: string, model: string): Promise<Buffer> {
   let withStyle = true;
   for (let attempt = 1; attempt <= 8; attempt++) {
     const res = await fetch(ENDPOINT, {
@@ -246,8 +291,22 @@ async function synthesize(text: string, voice: string, style: Style, key: string
   throw new Error('TTS kept failing after 8 attempts');
 }
 
+/** One TTS request on the first key that still has quota for the model; DailyQuota when every key is used up. */
+async function synthesize(text: string, voice: string, style: Style, pool: KeyPool, model: string): Promise<Buffer> {
+  for (const { key, index } of pool.available(model)) {
+    try {
+      return await synthesizeWith(text, voice, style, key, model);
+    } catch (e) {
+      if (!(e instanceof DailyQuota)) throw e;
+      pool.spend(index, model);
+      console.log(`  key ${index + 1}: daily ${model} quota used up${pool.available(model).length ? '; switching key' : ''}`);
+    }
+  }
+  throw new DailyQuota(`every key has used its daily ${model} quota`);
+}
+
 interface Ctx {
-  key: string;
+  pool: KeyPool;
   model: string;
   checkModel: string;
   ffmpeg: string;
@@ -264,9 +323,14 @@ const LANGUAGE_NAMES: Record<Lang, string> = { en: 'English', fr: 'French', es: 
  */
 async function askJson<T>(ctx: Ctx, parts: object[], validate: (answer: unknown) => T, what: string): Promise<T | null> {
   for (let attempt = 1; attempt <= 4; attempt++) {
+    const slot = ctx.pool.available(ctx.checkModel)[0];
+    if (!slot) {
+      console.log(`  ${what}: daily quota of the text model used up on every key; run again later`);
+      return null;
+    }
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${ctx.checkModel}:generateContent`, {
       method: 'POST',
-      headers: { 'x-goog-api-key': ctx.key, 'Content-Type': 'application/json' },
+      headers: { 'x-goog-api-key': slot.key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }),
     });
     const body = await res.text();
@@ -280,8 +344,9 @@ async function askJson<T>(ctx: Ctx, parts: object[], validate: (answer: unknown)
       }
     }
     if (res.status === 429 && isDailyQuota(body)) {
-      console.log(`  ${what}: daily quota of the text model reached; run again later`);
-      return null;
+      ctx.pool.spend(slot.index, ctx.checkModel);
+      attempt--; // not a failed attempt: try the next key
+      continue;
     }
     if (res.status === 429 || res.status >= 500) {
       await sleep(Math.ceil((retryDelaySeconds(body, res.headers.get('retry-after')) ?? 20) * 1000) + 500);
@@ -405,11 +470,18 @@ async function checkAndRedo(ctx: Ctx, story: Story, folder: string, lang: Lang, 
     console.log(`  check ${lang} pages ${group[0]}-${group.at(-1)}: ${bad.length ? `wrong start/end on ${bad.join(', ')}${dry ? '' : '; redoing one by one'}` : 'all match their text'}`);
     if (dry) continue;
     for (const n of bad) {
-      await rm(join(folder, 'audio', lang, `${n}.m4a`), { force: true });
+      await setAside(folder, lang, n);
       redone += await narrateBatch(ctx, story, folder, lang, voice, [n], false);
     }
   }
   return redone;
+}
+
+/** Moves a rejected page out of the story into _rejected/<lang>/ (never deleted; owner, #136). */
+async function setAside(folder: string, lang: Lang, page: number): Promise<void> {
+  const dir = join(folder, '_rejected', lang);
+  await mkdir(dir, { recursive: true });
+  await rename(join(folder, 'audio', lang, `${page}.m4a`), join(dir, `${page}-${Date.now()}.m4a`));
 }
 
 /** Downloads (or reuses) a recording and returns the path of a clean mono WAV. */
@@ -419,7 +491,7 @@ async function recording(ctx: Ctx, rawPath: string, text: string, voice: string,
     console.log('  reusing downloaded audio');
     audio = await readFile(rawPath);
   } else {
-    audio = await synthesize(text, voice, style, ctx.key, ctx.model);
+    audio = await synthesize(text, voice, style, ctx.pool, ctx.model);
     await writeFile(rawPath, audio);
     await sleep(ctx.delayMs);
   }
@@ -450,6 +522,10 @@ async function resplit(ctx: Ctx, story: Story, folder: string, lang: Lang, pages
   const files = pages.map((n) => join(folder, 'audio', lang, `${n}.m4a`));
   const missing = pages.filter((_, i) => !hasNarration(files[i]!));
   if (missing.length) throw new Error(`resplit needs every page; missing ${missing.join(', ')}`);
+  // Re-cutting overwrites the pages: keep a copy first (owner, #136).
+  const backup = join(folder, '_backup', `${lang}-${Date.now()}`);
+  await mkdir(backup, { recursive: true });
+  for (const f of files) await copyFile(f, join(backup, f.split(/[\\/]/).pop()!));
   const dir = join(folder, '_wav', lang);
   await mkdir(dir, { recursive: true });
   const list = join(dir, 'concat.txt');
@@ -511,12 +587,44 @@ async function updateTimings(folder: string, story: Story) {
   console.log('Image timings updated from English narration.');
 }
 
+/** Model and voice a story-language is recorded with; written once, reused for every page and redo. */
+export interface NarrationLock {
+  model: string;
+  voice: string;
+}
+
+/**
+ * The lock for a new story-language: pages already recorded before locks existed were made with 3.8 Flash
+ * and the default voice; otherwise the language's model and the chosen voice.
+ */
+export function newLock(lang: Lang, hasRecordedPages: boolean, voice?: string): NarrationLock {
+  return hasRecordedPages ? { model: DEFAULT_MODEL, voice: VOICE_BY_LANG[lang] } : { model: MODEL_BY_LANG[lang], voice: voice ?? VOICE_BY_LANG[lang] };
+}
+
+/** Reads (or creates) audio/<lang>/_narration.json. A different --voice than the lock is refused: it would mix voices. */
+async function narrationLock(folder: string, lang: Lang, voice?: string): Promise<NarrationLock> {
+  const dir = join(folder, 'audio', lang);
+  await mkdir(dir, { recursive: true });
+  const file = join(dir, '_narration.json');
+  if (existsSync(file)) {
+    const lock = JSON.parse(await readFile(file, 'utf8')) as NarrationLock;
+    if (voice && voice !== lock.voice) throw new Error(`${lang} is already recorded with ${lock.voice} (${lock.model}); a different voice would mix voices in one story`);
+    return lock;
+  }
+  const recorded = (await readdir(dir)).some((f) => f.endsWith('.m4a') && hasNarration(join(dir, f)));
+  const lock = newLock(lang, recorded, voice);
+  await writeFile(file, JSON.stringify(lock, null, 2) + '\n');
+  console.log(`${lang}: locked to ${lock.voice} on ${lock.model}`);
+  return lock;
+}
+
 /** Same page in each language with each candidate voice, into _voicetest/, so the owner can choose by ear. */
 async function voiceTest(ctx: Ctx, story: Story, folder: string, langs: Lang[], voices: string[], page: number) {
   const dir = join(folder, '_voicetest');
   await mkdir(dir, { recursive: true });
   const p = story.pages[page - 1]!;
   for (const lang of langs) {
+    ctx.model = MODEL_BY_LANG[lang]; // samples use the model the language will be recorded with
     for (const voice of voices) {
       const out = join(dir, `${lang}-${voice}-p${page}.m4a`);
       if (hasNarration(out)) continue;
@@ -548,11 +656,11 @@ export async function narrateStory(
 ) {
   const story = JSON.parse(await readFile(join(folder, 'story.json'), 'utf8')) as Story;
   if (opts.timingsOnly) return updateTimings(folder, story);
-  const key = process.env.GEMINI_API_KEY?.trim();
-  if (!key) throw new Error('Missing GEMINI_API_KEY in .env.local');
+  const pool = new KeyPool(keysFromEnv(process.env));
+  console.log(`${pool.size} API key(s)`);
   const ctx: Ctx = {
-    key,
-    model: process.env.GEMINI_TTS_MODEL?.trim() || DEFAULT_MODEL,
+    pool,
+    model: DEFAULT_MODEL,
     checkModel: process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL,
     ffmpeg: process.env.FFMPEG?.trim() || 'ffmpeg',
     delayMs: opts.delayMs,
@@ -571,20 +679,23 @@ export async function narrateStory(
     if (opts.check) {
       for (const lang of opts.langs) {
         await mkdir(join(folder, '_wav', lang), { recursive: true });
-        made += await checkAndRedo(ctx, story, folder, lang, opts.voice ?? VOICE_BY_LANG[lang], pages, opts.dry);
+        const lock = await narrationLock(folder, lang, opts.voice);
+        ctx.model = lock.model;
+        made += await checkAndRedo(ctx, story, folder, lang, lock.voice, pages, opts.dry);
       }
       console.log(`Check done: redid ${made} page(s).`);
       if (made && opts.langs.includes('en')) await updateTimings(folder, story);
       return;
     }
     for (const lang of opts.langs) {
-      await mkdir(join(folder, 'audio', lang), { recursive: true });
       await mkdir(join(folder, '_wav', lang), { recursive: true });
-      const voice = opts.voice ?? VOICE_BY_LANG[lang];
+      const lock = await narrationLock(folder, lang, opts.voice);
+      ctx.model = lock.model;
+      const voice = lock.voice;
       const missing = pages.filter((n) => !hasNarration(join(folder, 'audio', lang, `${n}.m4a`)));
       const info = missing.map((n) => ({ page: n, chapter: story.pages[n - 1]!.chapter, chars: story.pages[n - 1]!.text[lang].length }));
       const batches = opts.batch === 'page' ? missing.map((n) => [n]) : planBatches(info, ctx.maxChars);
-      console.log(`${lang} (${voice}): ${missing.length} page(s) to make in ${batches.length} request(s)`);
+      console.log(`${lang} (${voice}, ${lock.model}): ${missing.length} page(s) to make in ${batches.length} request(s)`);
       for (const batch of batches) made += await narrateBatch(ctx, story, folder, lang, voice, batch);
     }
   } catch (e) {
@@ -592,7 +703,7 @@ export async function narrateStory(
       console.log(`Daily quota reached after ${made} page(s). Run again later to continue (it resumes where it stopped).`);
       return;
     }
-    throw e;
+    throw new Error(pool.redact(e instanceof Error ? e.message : String(e)));
   }
   console.log(`Done: made ${made} page(s).`);
   if (opts.langs.includes('en')) await updateTimings(folder, story);
