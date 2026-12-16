@@ -6,7 +6,9 @@ import {
   KeyPool,
   keysFromEnv,
   MODEL_BY_LANG,
+  NARRATION_TEMPO,
   newLock,
+  tempoFilter,
   audioFromResponse,
   ffmpegInput,
   isDailyQuota,
@@ -191,8 +193,16 @@ describe('free keys and models (owner, #136)', () => {
     expect([MODEL_BY_LANG.en, MODEL_BY_LANG.fr, MODEL_BY_LANG.es]).toEqual([FLASH_LITE_TTS, FLASH_LITE_TTS, FLASH_LITE_TTS]);
   });
   test('a story-language already recorded keeps the model it was made with', () => {
-    expect(newLock('en', true)).toEqual({ model: FLASH_TTS, voice: 'Sulafat' });
-    expect(newLock('fr', false, 'Achird')).toEqual({ model: FLASH_LITE_TTS, voice: 'Achird' });
-    expect(newLock('ar', false)).toEqual({ model: FLASH_TTS, voice: 'Sulafat' });
+    expect(newLock('en', true)).toEqual({ model: FLASH_TTS, voice: 'Sulafat', tempo: 1 });
+    expect(newLock('fr', false, 'Achird')).toEqual({ model: FLASH_LITE_TTS, voice: 'Achird', tempo: NARRATION_TEMPO });
+    expect(newLock('ar', false)).toEqual({ model: FLASH_TTS, voice: 'Sulafat', tempo: NARRATION_TEMPO });
+  });
+});
+
+describe('narration speed (owner, #137)', () => {
+  test('new recordings are slowed to 85% with the pitch kept (atempo); normal speed adds no filter', () => {
+    expect(NARRATION_TEMPO).toBe(0.85);
+    expect(tempoFilter(0.85)).toEqual(['-af', 'atempo=0.85']);
+    expect(tempoFilter(1)).toEqual([]);
   });
 });

@@ -48,6 +48,17 @@ export const VOICE_BY_LANG: Record<Lang, string> = { en: 'Sulafat', fr: 'Sulafat
  * 3.8 Flash Lite so the Flash quota stays for Arabic. 3.1 Flash TTS is not used: it shuts down on 18 Dec 2026
  * and a later redo could not match its voice. Once a story-language starts, its model and voice are locked.
  */
+/**
+ * Speaking speed for new recordings (owner, #137: voices were a little hurried; 85% chosen by ear). Applied
+ * once, to the downloaded recording before it is cut into pages (pitch unchanged), so re-cuts never slow twice.
+ */
+export const NARRATION_TEMPO = 0.85;
+
+/** ffmpeg filter for a speed (none at normal speed). */
+export function tempoFilter(tempo: number): string[] {
+  return tempo === 1 ? [] : ['-af', `atempo=${tempo}`];
+}
+
 export const MODEL_BY_LANG: Record<Lang, string> = { en: FLASH_LITE_TTS, fr: FLASH_LITE_TTS, es: FLASH_LITE_TTS, ar: FLASH_TTS };
 
 /** Free-plan API keys from the environment: GEMINI_API_KEY first, then GEMINI_API_KEY_2, _3… (duplicates dropped). */
@@ -308,6 +319,8 @@ async function synthesize(text: string, voice: string, style: Style, pool: KeyPo
 interface Ctx {
   pool: KeyPool;
   model: string;
+  /** Speed of the story-language being recorded (from its lock). */
+  tempo: number;
   checkModel: string;
   ffmpeg: string;
   delayMs: number;
@@ -496,7 +509,7 @@ async function recording(ctx: Ctx, rawPath: string, text: string, voice: string,
     await sleep(ctx.delayMs);
   }
   const wav = rawPath.replace(/\.raw$/, '.wav');
-  await run(ctx.ffmpeg, ['-v', 'error', '-y', ...ffmpegInput(audio, rawPath), '-ac', '1', '-ar', '24000', wav]);
+  await run(ctx.ffmpeg, ['-v', 'error', '-y', ...ffmpegInput(audio, rawPath), ...tempoFilter(ctx.tempo), '-ac', '1', '-ar', '24000', wav]);
   return wav;
 }
 
@@ -591,6 +604,8 @@ async function updateTimings(folder: string, story: Story) {
 export interface NarrationLock {
   model: string;
   voice: string;
+  /** Speaking speed; missing in locks written before #137 = normal speed. */
+  tempo?: number;
 }
 
 /**
@@ -598,7 +613,9 @@ export interface NarrationLock {
  * and the default voice; otherwise the language's model and the chosen voice.
  */
 export function newLock(lang: Lang, hasRecordedPages: boolean, voice?: string): NarrationLock {
-  return hasRecordedPages ? { model: DEFAULT_MODEL, voice: VOICE_BY_LANG[lang] } : { model: MODEL_BY_LANG[lang], voice: voice ?? VOICE_BY_LANG[lang] };
+  return hasRecordedPages
+    ? { model: DEFAULT_MODEL, voice: VOICE_BY_LANG[lang], tempo: 1 }
+    : { model: MODEL_BY_LANG[lang], voice: voice ?? VOICE_BY_LANG[lang], tempo: NARRATION_TEMPO };
 }
 
 /** Reads (or creates) audio/<lang>/_narration.json. A different --voice than the lock is refused: it would mix voices. */
@@ -614,7 +631,7 @@ async function narrationLock(folder: string, lang: Lang, voice?: string): Promis
   const recorded = (await readdir(dir)).some((f) => f.endsWith('.m4a') && hasNarration(join(dir, f)));
   const lock = newLock(lang, recorded, voice);
   await writeFile(file, JSON.stringify(lock, null, 2) + '\n');
-  console.log(`${lang}: locked to ${lock.voice} on ${lock.model}`);
+  console.log(`${lang}: locked to ${lock.voice} on ${lock.model} at ${Math.round((lock.tempo ?? 1) * 100)}% speed`);
   return lock;
 }
 
@@ -624,7 +641,8 @@ async function voiceTest(ctx: Ctx, story: Story, folder: string, langs: Lang[], 
   await mkdir(dir, { recursive: true });
   const p = story.pages[page - 1]!;
   for (const lang of langs) {
-    ctx.model = MODEL_BY_LANG[lang]; // samples use the model the language will be recorded with
+    ctx.model = MODEL_BY_LANG[lang]; // samples use the model and speed the language will be recorded with
+    ctx.tempo = NARRATION_TEMPO;
     for (const voice of voices) {
       const out = join(dir, `${lang}-${voice}-p${page}.m4a`);
       if (hasNarration(out)) continue;
@@ -661,6 +679,7 @@ export async function narrateStory(
   const ctx: Ctx = {
     pool,
     model: DEFAULT_MODEL,
+    tempo: 1,
     checkModel: process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL,
     ffmpeg: process.env.FFMPEG?.trim() || 'ffmpeg',
     delayMs: opts.delayMs,
@@ -681,6 +700,7 @@ export async function narrateStory(
         await mkdir(join(folder, '_wav', lang), { recursive: true });
         const lock = await narrationLock(folder, lang, opts.voice);
         ctx.model = lock.model;
+        ctx.tempo = lock.tempo ?? 1;
         made += await checkAndRedo(ctx, story, folder, lang, lock.voice, pages, opts.dry);
       }
       console.log(`Check done: redid ${made} page(s).`);
@@ -691,6 +711,7 @@ export async function narrateStory(
       await mkdir(join(folder, '_wav', lang), { recursive: true });
       const lock = await narrationLock(folder, lang, opts.voice);
       ctx.model = lock.model;
+      ctx.tempo = lock.tempo ?? 1;
       const voice = lock.voice;
       const missing = pages.filter((n) => !hasNarration(join(folder, 'audio', lang, `${n}.m4a`)));
       const info = missing.map((n) => ({ page: n, chapter: story.pages[n - 1]!.chapter, chars: story.pages[n - 1]!.text[lang].length }));
