@@ -8,6 +8,8 @@ import {
   MODEL_BY_LANG,
   NARRATION_TEMPO,
   newLock,
+  endsWithLastWords,
+  parsePageList,
   tempoFilter,
   audioFromResponse,
   ffmpegInput,
@@ -132,7 +134,7 @@ describe('Gemini TTS narration helpers', () => {
     expect(spans![0]!.from).toBe(0);
     expect(spans![0]!.to).toBeCloseTo(9.7);
     expect(spans![1]!.from).toBeCloseTo(9.75);
-    expect(spans![1]!.to).toBeCloseTo(29.9);
+    expect(spans![1]!.to).toBe(30); // last page: to the real end of the audio (Astra, Zheng He FR p27)
     // A recording that starts with extra words: page 1 starts after the first pause.
     expect(snapSpans([4.6, 10.2], 29.5, silences, 30)![0]!.from).toBeCloseTo(4.25);
     // Times out of order or missing: no split.
@@ -225,7 +227,31 @@ describe('voices, style and loudness (owner, #139)', () => {
     expect(m).not.toBeNull();
     expect(loudnormSecondPass(m!)).toBe('loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=-23.40:measured_TP=-0.20:measured_LRA=5.10:measured_thresh=-33.60:offset=0.30:linear=true');
     expect(parseLoudnorm('no json here')).toBeNull();
-    // Final peak guard limits at -2 dB on 4x oversampled audio (true peaks), then back to 24 kHz.
-    expect(PEAK_GUARD).toMatch(/^aresample=96000,alimiter=limit=0\.794.*aresample=24000$/);
+    // Final peak guard limits at -2.5 dB on 4x oversampled audio (true peaks), then back to 24 kHz.
+    expect(PEAK_GUARD).toMatch(/^aresample=96000,alimiter=limit=0\.75.*aresample=24000$/);
+  });
+});
+
+describe('cut endings (Astra, Zheng He FR page 27)', () => {
+  const page27 = "Alors la flotte leva l'ancre et, poussée par la mousson, met le cap à l'ouest.";
+  test('a page missing its final words fails, even when most of the text is there', () => {
+    expect(transcriptMatches(page27, "Alors la flotte leva l'ancre et, poussée par la mousson, met le cap")).toBe(false);
+    expect(endsWithLastWords(normalizeWords(page27), normalizeWords('poussée par la mousson, met le cap'))).toBe(false);
+  });
+  test('the complete page still passes', () => {
+    expect(transcriptMatches(page27, "Alors la flotte leva l'ancre et poussée par la mousson met le cap à l'ouest")).toBe(true);
+  });
+  test('a page ending with a number keeps the number-tolerant rule', () => {
+    expect(endsWithLastWords(normalizeWords('Il arriva en 1405'), normalizeWords('il arriva en mille quatre cent cinq'))).toBe(true);
+  });
+  test('the last page of a batch runs to the real end of the audio', () => {
+    // Model says speech ends at 19.0 s, a pause at 18.6-19.4 s; the audio really ends at 21.0 s.
+    const spans = snapSpans([0, 10], 19.0, [{ start: 9.6, end: 10.1 }, { start: 18.6, end: 19.4 }], 21.0)!;
+    expect(spans.at(-1)!.to).toBe(21.0);
+  });
+  test('redo page lists', () => {
+    expect(parsePageList('27', 40)).toEqual([27]);
+    expect(parsePageList('30,25-27', 40)).toEqual([25, 26, 27, 30]);
+    expect(parsePageList('39-45', 40)).toEqual([39, 40]);
   });
 });

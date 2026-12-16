@@ -12,7 +12,7 @@
  * made, reuses downloaded audio, and stops cleanly on a daily quota so a later run resumes.
  *
  * Usage: pnpm story:narrate <folder> [--lang en,ar] [--pages 1-13] [--batch chapter|page] [--max-chars 4500]
- *          [--voice Name] [--voice-test Sulafat,Charon] [--check] [--delay 7000] [--timings-only]
+ *          [--voice Name] [--voice-test Sulafat,Charon] [--check] [--redo 27,30] [--delay 7000] [--timings-only]
  *   --check: transcribe existing pages (text model, one request per ~14 pages) and redo, one page per
  *   request, any page that does not start and end like its text. Runs automatically after each batch.
  *   --check --dry: only report wrong pages (deletes nothing).
@@ -242,7 +242,24 @@ export function transcriptMatches(expected: string, transcript: string, prev?: s
   const endsLikeNext = next ? endsWithHeadOf(next, t) : false;
   const startOk = commonWords(e.slice(0, 6), t.slice(0, 9)) >= need || (coverage >= 0.75 && !startsLikePrev);
   const endOk = commonWords(e.slice(-6), t.slice(-9)) >= need || (coverage >= 0.75 && !endsLikeNext);
-  return coverage >= 0.6 && startOk && endOk && !startsLikePrev && !endsLikeNext;
+  return coverage >= 0.6 && startOk && endOk && endsWithLastWords(e, t) && !startsLikePrev && !endsLikeNext;
+}
+
+/**
+ * The page's very last words must be heard at the very end (Astra, Zheng He FR p27: "met le cap" without
+ * "à l'ouest" passed the looser end test). At least 2 of the last 3 words within the last 5 heard. A page
+ * ending with a number is exempt (numbers are spoken as words, so the transcript may write them out).
+ */
+export function endsWithLastWords(expected: readonly string[], heard: readonly string[]): boolean {
+  const tail = expected.slice(-3);
+  if (tail.some((w) => /\d/.test(w))) return true;
+  return commonWords(tail, heard.slice(-5)) >= Math.min(2, tail.length);
+}
+
+/** "27", "27,30" or "25-27,30" → page numbers within the story. */
+export function parsePageList(arg: string, count: number): number[] {
+  const pages = arg.split(',').flatMap((part) => parsePages(part.trim(), count));
+  return [...new Set(pages)].sort((a, b) => a - b);
 }
 
 function parsePages(arg: string | undefined, count: number): number[] {
@@ -400,8 +417,10 @@ export function snapSpans(starts: readonly number[], end: number, silences: read
     const s = starts[i]! < 0.4 ? null : near(starts[i]!, 'end');
     const from = starts[i]! < 0.4 ? 0 : s ? Math.max(s.start, s.end - 0.25) : Math.max(0, starts[i]! - 0.15);
     const nextT = i + 1 < starts.length ? starts[i + 1]! : end;
-    const n = i + 1 < starts.length ? near(nextT, 'end') : near(end, 'start');
-    const to = i + 1 < starts.length ? (n ? Math.min(n.end, n.start + 0.3) : nextT - 0.15) : n ? Math.min(total, n.start + 0.3) : Math.min(total, end + 0.3);
+    const n = i + 1 < starts.length ? near(nextT, 'end') : null;
+    // The last page keeps everything to the real end of the audio (Astra: a pause before the final words
+    // was taken for the end, cutting "à l'ouest").
+    const to = i + 1 < starts.length ? (n ? Math.min(n.end, n.start + 0.3) : nextT - 0.15) : total;
     if (to <= from) return null;
     spans.push({ from, to });
   }
@@ -470,17 +489,22 @@ async function checkPages(ctx: Ctx, story: Story, folder: string, lang: Lang, pa
 }
 
 /** Checks pages in groups and regenerates the wrong ones one page per request (no cutting involved). */
-async function checkAndRedo(ctx: Ctx, story: Story, folder: string, lang: Lang, voice: string, pages: readonly number[], dry = false): Promise<number> {
+async function checkAndRedo(ctx: Ctx, story: Story, folder: string, lang: Lang, voice: string, pages: readonly number[], dry = false): Promise<{ redone: number; verified: boolean }> {
   let redone = 0;
+  let verified = true;
   for (let i = 0; i < pages.length; i += 8) {
     const group = pages.slice(i, i + 8).filter((n) => hasNarration(join(folder, 'audio', lang, `${n}.m4a`)));
     if (!group.length) continue;
     const bad = await checkPages(ctx, story, folder, lang, group);
-    if (bad === null) continue;
+    if (bad === null) {
+      verified = false;
+      continue;
+    }
     // A real bad cut moves one sentence between two neighbours; many failures at once means the check
     // itself misread the clips (owner, #123: once it flagged a whole group). Never delete in that case.
     if (!dry && bad.length > Math.max(2, Math.floor(group.length / 3))) {
       console.log(`  check ${lang} pages ${group[0]}-${group.at(-1)}: ${bad.length}/${group.length} flagged, which looks like a failed check; nothing deleted`);
+      verified = false;
       continue;
     }
     console.log(`  check ${lang} pages ${group[0]}-${group.at(-1)}: ${bad.length ? `wrong start/end on ${bad.join(', ')}${dry ? '' : '; redoing one by one'}` : 'all match their text'}`);
@@ -490,7 +514,36 @@ async function checkAndRedo(ctx: Ctx, story: Story, folder: string, lang: Lang, 
       redone += await narrateBatch(ctx, story, folder, lang, voice, [n], false);
     }
   }
-  return redone;
+  return { redone, verified };
+}
+
+/**
+ * Targeted replacement (Astra, #142): for each page, archive the current clip to _rejected/, record the page
+ * alone with the locked voice, model, speed and style, and check it (including its last words). The new
+ * recording is kept in _wav/<lang> unless the check confirms it.
+ */
+async function redoPages(ctx: Ctx, story: Story, folder: string, lang: Lang, voice: string, pages: readonly number[]): Promise<number> {
+  const tmp = join(folder, '_wav', lang);
+  await mkdir(tmp, { recursive: true });
+  let made = 0;
+  for (const n of pages) {
+    const file = join(folder, 'audio', lang, `${n}.m4a`);
+    if (existsSync(file)) await setAside(folder, lang, n);
+    console.log(`${lang} page ${n}: redo (previous clip archived in _rejected/${lang})…`);
+    const raw = join(tmp, `redo-p${n}.raw`);
+    const wav = await recording(ctx, raw, story.pages[n - 1]!.text[lang].trim(), voice);
+    await toM4a(ctx, wav, file);
+    await rm(wav, { force: true });
+    made++;
+    const bad = await checkPages(ctx, story, folder, lang, [n]);
+    if (bad === null) console.log(`  page ${n}: check unavailable; recording kept in _wav/${lang}; listen or run --check later`);
+    else if (bad.length) console.log(`  page ${n}: still does not match its text; listen to it (previous version in _rejected/${lang}); recording kept`);
+    else {
+      console.log(`  page ${n}: matches its text, including its last words`);
+      await rm(raw, { force: true });
+    }
+  }
+  return made;
 }
 
 /** Moves a rejected page out of the story into _rejected/<lang>/ (never deleted; owner, #136). */
@@ -532,9 +585,9 @@ export function loudnormSecondPass(m: LoudnormMeasure): string {
 
 /**
  * Last step before AAC: a limiter run at 4x the sample rate, so peaks between samples are caught too (a 24 kHz
- * limiter let them reach +1.9 dBTP after encoding; owner, #139). No effect on audio already below -2 dB.
+ * limiter let them reach +1.9 dBTP after encoding; owner, #139). Limit -2.5 dB: AAC can still add about 1 dB (pages at -1.4 dBTP with -2 dB). No effect on quieter audio.
  */
-export const PEAK_GUARD = 'aresample=96000,alimiter=limit=0.794:attack=1:release=50:level=false,aresample=24000';
+export const PEAK_GUARD = 'aresample=96000,alimiter=limit=0.75:attack=1:release=50:level=false,aresample=24000';
 
 /** Downloads (or reuses) a recording and returns the path of a clean mono WAV. */
 async function recording(ctx: Ctx, rawPath: string, text: string, voice: string): Promise<string> {
@@ -623,10 +676,12 @@ async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, 
     console.log(`  ${label}: could not locate the pages yet; recording kept, run again later`);
     return 0;
   }
-  await rm(raw, { force: true });
-  await rm(wav, { force: true });
   // Listen-check by transcript: a cut one sentence off is fixed by redoing those pages singly.
-  if (check) await checkAndRedo(ctx, story, folder, lang, voice, batch);
+  // The batch recording is kept until the check confirms the pages (Astra): it can be re-cut without a new request.
+  const verified = check ? (await checkAndRedo(ctx, story, folder, lang, voice, batch)).verified : false;
+  await rm(wav, { force: true });
+  if (verified) await rm(raw, { force: true });
+  else console.log(`  ${label}: recording kept in _wav/${lang} until the pages are confirmed`);
   return batch.length;
 }
 
@@ -718,6 +773,8 @@ export async function narrateStory(
     check?: boolean;
     resplit?: boolean;
     dry?: boolean;
+    /** Pages to replace even though they exist, e.g. "27" or "27,30" or "25-27". */
+    redo?: string;
   },
 ) {
   const story = JSON.parse(await readFile(join(folder, 'story.json'), 'utf8')) as Story;
@@ -744,6 +801,18 @@ export async function narrateStory(
       if (opts.langs.includes('en')) await updateTimings(folder, story);
       return;
     }
+    if (opts.redo) {
+      for (const lang of opts.langs) {
+        const lock = await narrationLock(folder, lang, opts.voice);
+        ctx.model = lock.model;
+        ctx.tempo = lock.tempo ?? 1;
+        ctx.style = lock.style ?? LEGACY_STYLE;
+        made += await redoPages(ctx, story, folder, lang, lock.voice, parsePageList(opts.redo, story.pages.length));
+      }
+      console.log(`Redo done: ${made} page(s).`);
+      if (made && opts.langs.includes('en')) await updateTimings(folder, story);
+      return;
+    }
     if (opts.check) {
       for (const lang of opts.langs) {
         await mkdir(join(folder, '_wav', lang), { recursive: true });
@@ -751,7 +820,7 @@ export async function narrateStory(
         ctx.model = lock.model;
         ctx.tempo = lock.tempo ?? 1;
         ctx.style = lock.style ?? LEGACY_STYLE;
-        made += await checkAndRedo(ctx, story, folder, lang, lock.voice, pages, opts.dry);
+        made += (await checkAndRedo(ctx, story, folder, lang, lock.voice, pages, opts.dry)).redone;
       }
       console.log(`Check done: redid ${made} page(s).`);
       if (made && opts.langs.includes('en')) await updateTimings(folder, story);
@@ -802,6 +871,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     check: args.includes('--check'),
     resplit: args.includes('--resplit'),
     dry: args.includes('--dry'),
+    redo: value('--redo'),
   }).catch((e: unknown) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;
