@@ -294,6 +294,10 @@ describe('offline cuts (TTS-only, #146)', () => {
       batches: [{ recording: 'b14-20', pages: [14, 15, 16], starts: [0, 41.2, 80] }],
     });
   });
+  test('an end stops the last listed page early (later pages re-recorded)', () => {
+    expect(parseCuts({ lang: 'ar', batches: [{ recording: 'b14-20', pages: [14, 15], starts: [0, 40], end: 81.5 }] }, 40).batches[0]!.end).toBe(81.5);
+    expect(() => parseCuts({ lang: 'ar', batches: [{ recording: 'b14-20', pages: [14, 15], starts: [0, 40], end: 30 }] }, 40)).toThrow(/end/);
+  });
   test('without starts a batch is only prepared for review', () => {
     expect(parseCuts({ lang: 'fr', batches: [{ recording: 'b1-3', pages: [1, 2, 3] }] }, 40).batches[0]).toEqual({ recording: 'b1-3', pages: [1, 2, 3] });
     expect(parseCuts({ lang: 'fr', batches: [{ recording: 'b1-3', pages: [1, 2, 3], starts: [] }] }, 40).batches[0]!.starts).toBeUndefined();

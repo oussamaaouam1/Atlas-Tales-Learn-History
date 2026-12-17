@@ -478,6 +478,8 @@ export interface CutPlan {
   pages: number[];
   /** Omit (or leave empty) to only prepare the WAV and list its pauses. */
   starts?: number[];
+  /** Where the last listed page ends (e.g. the next page's start, when later pages are re-recorded); default: the real end. */
+  end?: number;
 }
 
 /** Reads a cuts file: {"lang": "ar", "batches": [{"recording": "b14-20", "pages": [14, …], "starts": [0, 41.2, …]}]}. */
@@ -486,7 +488,7 @@ export function parseCuts(json: unknown, pageCount: number): { lang: Lang; batch
   if (typeof j?.lang !== 'string' || !(languages as readonly string[]).includes(j.lang)) throw new Error('cuts: "lang" must be en, fr, es or ar');
   if (!Array.isArray(j.batches) || !j.batches.length) throw new Error('cuts: "batches" must be a non-empty list');
   const batches = j.batches.map((b: unknown, i): CutPlan => {
-    const { recording, pages, starts } = (b ?? {}) as { recording?: unknown; pages?: unknown; starts?: unknown };
+    const { recording, pages, starts, end } = (b ?? {}) as { recording?: unknown; pages?: unknown; starts?: unknown; end?: unknown };
     const where = `cuts batch ${i + 1}`;
     if (typeof recording !== 'string' || !/^[\w-]+$/.test(recording)) throw new Error(`${where}: "recording" must be a file name like "b14-20"`);
     if (!Array.isArray(pages) || !pages.length || pages.some((n) => !Number.isInteger(n) || n < 1 || n > pageCount))
@@ -496,7 +498,10 @@ export function parseCuts(json: unknown, pageCount: number): { lang: Lang; batch
     if (!Array.isArray(starts) || starts.length !== pages.length) throw new Error(`${where}: "starts" needs one time per page (${pages.length})`);
     const secs = starts.map(toSeconds);
     if (secs.some((t, k) => !Number.isFinite(t) || t < 0 || (k > 0 && t <= secs[k - 1]!))) throw new Error(`${where}: "starts" must be increasing times in seconds`);
-    return { recording, pages, starts: secs };
+    if (end === undefined) return { recording, pages, starts: secs };
+    const endSec = toSeconds(end);
+    if (!Number.isFinite(endSec) || endSec <= secs.at(-1)!) throw new Error(`${where}: "end" must come after the last start`);
+    return { recording, pages, starts: secs, end: endSec };
   });
   return { lang: j.lang as Lang, batches };
 }
@@ -798,7 +803,10 @@ async function cutOffline(ctx: Ctx, story: Story, folder: string, cutsFile: stri
       console.log(`  pauses: ${formatPauses(silences)}`);
       continue;
     }
-    const spans = snapSpans(b.starts, total, silences, total);
+    // An explicit end is snapped like a page start: the cut lands shortly into the pause before it.
+    const p = b.end === undefined ? undefined : silences.filter((x) => Math.abs(x.end - b.end!) <= 1.5).sort((x, y) => Math.abs(x.end - b.end!) - Math.abs(y.end - b.end!))[0];
+    const last = b.end === undefined ? total : Math.min(total, p ? Math.min(p.end, p.start + 0.3) : b.end - 0.15);
+    const spans = snapSpans(b.starts, last, silences, last);
     if (!spans) throw new Error(`${lang} ${b.recording}: starts do not fit the recording (${total.toFixed(1)} s)`);
     const files = b.pages.map((n) => join(folder, 'audio', lang, `${n}.m4a`));
     const existing = files.filter((f) => hasNarration(f));
