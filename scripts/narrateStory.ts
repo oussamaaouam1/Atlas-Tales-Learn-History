@@ -659,6 +659,8 @@ async function redoPages(ctx: Ctx, story: Story, folder: string, lang: Lang, voi
     if (existsSync(file)) await setAside(folder, lang, n);
     console.log(`${lang} page ${n}: redo (previous clip archived in _rejected/${lang})…`);
     const raw = join(tmp, `redo-p${n}.raw`);
+    // A redo always makes a fresh request (Astra, #149: the earlier take was silently reused); keep the old take.
+    if (existsSync(raw)) await rename(raw, join(tmp, `redo-p${n}-${Date.now()}.raw`));
     const wav = await recording(ctx, raw, story.pages[n - 1]!.text[lang].trim(), voice);
     await toM4a(ctx, wav, file);
     await rm(wav, { force: true });
