@@ -12,12 +12,13 @@
  * made, reuses downloaded audio, and stops cleanly on a daily quota so a later run resumes.
  *
  * Usage: pnpm story:narrate <folder> [--lang en,ar] [--pages 1-13] [--batch chapter|page] [--max-chars 4500]
- *          [--voice Name] [--voice-test Sulafat,Charon] [--check] [--redo 27,30] [--delay 7000] [--timings-only]
+ *          [--voice Name] [--voice-test Sulafat,Charon] [--check] [--redo 27,30] [--delay 7000] [--timings-only] [--check-fallback]
  *   --check: transcribe existing pages (text model, one request per ~14 pages) and redo, one page per
  *   request, any page that does not start and end like its text. Runs automatically after each batch.
  *   --check --dry: only report wrong pages (deletes nothing).
  *   --resplit --pages A-B: join existing pages A..B and cut them again (no TTS request).
  * Env (.env.local): GEMINI_API_KEY (+ GEMINI_API_KEY_2, … rotated on daily quota); optional GEMINI_CHECK_MODEL,
+ *   (--check-fallback: also use FALLBACK_CHECK_MODEL when it is used up on every key),
  *   FFMPEG (path to ffmpeg). Models: MODEL_BY_LANG, locked per story-language in audio/<lang>/_narration.json.
  * Safe (owner, #136): never deletes a recording (rejected pages go to _rejected/, re-splits back up to
  *   _backup/), never prints a key.
@@ -351,13 +352,28 @@ interface Ctx {
   tempo: number;
   /** Style note of the story-language being recorded (from its lock). */
   style: string;
-  checkModel: string;
+  /** Text models for transcripts and alignment, in order: the next one is used when every key has used the previous. */
+  checkModels: readonly string[];
   ffmpeg: string;
   delayMs: number;
   maxChars: number;
 }
 
 export const DEFAULT_CHECK_MODEL = 'gemini-3.8-flash';
+/**
+ * Backup text model with its own free quota, used with --check-fallback once the main one is used up on every key
+ * (#145: GPT-6.3-Astra found it catches the FR 27 / ES 28 cut pages and passes good Arabic pages).
+ */
+export const FALLBACK_CHECK_MODEL = 'gemini-3.5-flash-lite';
+
+/** First (model, key) that still has quota, models in order of preference; null when all are used up. */
+export function checkSlot(pool: KeyPool, models: readonly string[]): { model: string; key: string; index: number } | null {
+  for (const model of models) {
+    const slot = pool.available(model)[0];
+    if (slot) return { model, ...slot };
+  }
+  return null;
+}
 const LANGUAGE_NAMES: Record<Lang, string> = { en: 'English', fr: 'French', es: 'Spanish', ar: 'Arabic' };
 
 /**
@@ -366,12 +382,13 @@ const LANGUAGE_NAMES: Record<Lang, string> = { en: 'English', fr: 'French', es: 
  */
 async function askJson<T>(ctx: Ctx, parts: object[], validate: (answer: unknown) => T, what: string): Promise<T | null> {
   for (let attempt = 1; attempt <= 4; attempt++) {
-    const slot = ctx.pool.available(ctx.checkModel)[0];
+    const slot = checkSlot(ctx.pool, ctx.checkModels);
     if (!slot) {
-      console.log(`  ${what}: daily quota of the text model used up on every key; run again later`);
+      console.log(`  ${what}: daily quota of the text model(s) used up on every key; run again later`);
       return null;
     }
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${ctx.checkModel}:generateContent`, {
+    if (slot.model !== ctx.checkModels[0]) console.log(`  ${what}: using backup text model ${slot.model}`);
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${slot.model}:generateContent`, {
       method: 'POST',
       headers: { 'x-goog-api-key': slot.key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }),
@@ -387,7 +404,7 @@ async function askJson<T>(ctx: Ctx, parts: object[], validate: (answer: unknown)
       }
     }
     if (res.status === 429 && isDailyQuota(body)) {
-      ctx.pool.spend(slot.index, ctx.checkModel);
+      ctx.pool.spend(slot.index, slot.model);
       attempt--; // not a failed attempt: try the next key
       continue;
     }
@@ -788,6 +805,8 @@ export async function narrateStory(
     dry?: boolean;
     /** Pages to replace even though they exist, e.g. "27" or "27,30" or "25-27". */
     redo?: string;
+    /** Also use FALLBACK_CHECK_MODEL when the main text model is used up. */
+    checkFallback?: boolean;
   },
 ) {
   const story = JSON.parse(await readFile(join(folder, 'story.json'), 'utf8')) as Story;
@@ -799,7 +818,7 @@ export async function narrateStory(
     model: DEFAULT_MODEL,
     tempo: 1,
     style: STORY_STYLE,
-    checkModel: process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL,
+    checkModels: [process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL, ...(opts.checkFallback ? [FALLBACK_CHECK_MODEL] : [])],
     ffmpeg: process.env.FFMPEG?.trim() || 'ffmpeg',
     delayMs: opts.delayMs,
     maxChars: opts.maxChars,
@@ -885,6 +904,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     resplit: args.includes('--resplit'),
     dry: args.includes('--dry'),
     redo: value('--redo'),
+    checkFallback: args.includes('--check-fallback'),
   }).catch((e: unknown) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;

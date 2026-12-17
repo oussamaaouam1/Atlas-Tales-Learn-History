@@ -4,6 +4,9 @@ import {
   FLASH_LITE_TTS,
   FLASH_TTS,
   KeyPool,
+  checkSlot,
+  DEFAULT_CHECK_MODEL,
+  FALLBACK_CHECK_MODEL,
   keysFromEnv,
   MODEL_BY_LANG,
   NARRATION_TEMPO,
@@ -190,6 +193,19 @@ describe('free keys and models (owner, #136)', () => {
     expect(pool.available(FLASH_LITE_TTS).map((k) => k.index)).toEqual([0, 1]);
     pool.spend(1, FLASH_TTS);
     expect(pool.available(FLASH_TTS)).toEqual([]);
+  });
+  test('the backup text model is used only when the main one is used up on every key', () => {
+    const pool = new KeyPool(['k1', 'k2']);
+    const models = [DEFAULT_CHECK_MODEL, FALLBACK_CHECK_MODEL];
+    expect(checkSlot(pool, models)).toEqual({ model: DEFAULT_CHECK_MODEL, key: 'k1', index: 0 });
+    pool.spend(0, DEFAULT_CHECK_MODEL);
+    expect(checkSlot(pool, models)).toEqual({ model: DEFAULT_CHECK_MODEL, key: 'k2', index: 1 });
+    pool.spend(1, DEFAULT_CHECK_MODEL);
+    expect(checkSlot(pool, models)).toEqual({ model: FALLBACK_CHECK_MODEL, key: 'k1', index: 0 });
+    expect(checkSlot(pool, [DEFAULT_CHECK_MODEL])).toBeNull();
+    pool.spend(0, FALLBACK_CHECK_MODEL);
+    pool.spend(1, FALLBACK_CHECK_MODEL);
+    expect(checkSlot(pool, models)).toBeNull();
   });
   test('keys never appear in messages', () => {
     const pool = new KeyPool(['AIzaSECRET1', 'AIzaSECRET2']);
