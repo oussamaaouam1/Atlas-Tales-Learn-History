@@ -242,7 +242,7 @@ export function transcriptMatches(expected: string, transcript: string, prev?: s
   const endsLikeNext = next ? endsWithHeadOf(next, t) : false;
   const startOk = commonWords(e.slice(0, 6), t.slice(0, 9)) >= need || (coverage >= 0.75 && !startsLikePrev);
   const endOk = commonWords(e.slice(-6), t.slice(-9)) >= need || (coverage >= 0.75 && !endsLikeNext);
-  return coverage >= 0.6 && startOk && endOk && endsWithLastWords(e, t) && !startsLikePrev && !endsLikeNext;
+  return coverage >= 0.6 && startOk && endOk && startsWithFirstWords(e, t) && endsWithLastWords(e, t) && !startsLikePrev && !endsLikeNext;
 }
 
 /**
@@ -250,6 +250,16 @@ export function transcriptMatches(expected: string, transcript: string, prev?: s
  * "à l'ouest" passed the looser end test). At least 2 of the last 3 words within the last 5 heard. A page
  * ending with a number is exempt (numbers are spoken as words, so the transcript may write them out).
  */
+/**
+ * The page's first words must be heard at the very start (Astra, Zheng He ES p28 lost "En el cuarto viaje" and
+ * passed). At least 2 of the first 3 words within the first 5 heard; a page starting with a number is exempt.
+ */
+export function startsWithFirstWords(expected: readonly string[], heard: readonly string[]): boolean {
+  const head = expected.slice(0, 3);
+  if (head.some((w) => /\d/.test(w))) return true;
+  return commonWords(head, heard.slice(0, 5)) >= Math.min(2, head.length);
+}
+
 export function endsWithLastWords(expected: readonly string[], heard: readonly string[]): boolean {
   const tail = expected.slice(-3);
   if (tail.some((w) => /\d/.test(w))) return true;
@@ -414,8 +424,10 @@ export function snapSpans(starts: readonly number[], end: number, silences: read
   const spans: { from: number; to: number }[] = [];
   for (let i = 0; i < starts.length; i++) {
     // A page starts where speech resumes after a pause, and ends shortly into the next pause.
-    const s = starts[i]! < 0.4 ? null : near(starts[i]!, 'end');
-    const from = starts[i]! < 0.4 ? 0 : s ? Math.max(s.start, s.end - 0.25) : Math.max(0, starts[i]! - 0.15);
+    // The first page starts at the very beginning of the audio (Astra, Zheng He ES p28: a late located start
+    // cut "En el cuarto viaje"), mirroring the last page running to the real end.
+    const s = i === 0 ? null : near(starts[i]!, 'end');
+    const from = i === 0 ? 0 : s ? Math.max(s.start, s.end - 0.25) : Math.max(0, starts[i]! - 0.15);
     const nextT = i + 1 < starts.length ? starts[i + 1]! : end;
     const n = i + 1 < starts.length ? near(nextT, 'end') : null;
     // The last page keeps everything to the real end of the audio (Astra: a pause before the final words
@@ -678,10 +690,11 @@ async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, 
   }
   // Listen-check by transcript: a cut one sentence off is fixed by redoing those pages singly.
   // The batch recording is kept until the check confirms the pages (Astra): it can be re-cut without a new request.
+  // Batch recordings are always kept (Astra: the automatic check once accepted a cut page and its recording
+  // was gone). Kept for review and re-cutting without a new request; delete _wav/<lang>/b*.raw after listening.
   const verified = check ? (await checkAndRedo(ctx, story, folder, lang, voice, batch)).verified : false;
   await rm(wav, { force: true });
-  if (verified) await rm(raw, { force: true });
-  else console.log(`  ${label}: recording kept in _wav/${lang} until the pages are confirmed`);
+  console.log(`  ${label}: ${verified ? 'checks passed' : 'not fully verified'}; recording kept in _wav/${lang} for review`);
   return batch.length;
 }
 

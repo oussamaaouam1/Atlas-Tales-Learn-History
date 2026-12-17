@@ -9,6 +9,7 @@ import {
   NARRATION_TEMPO,
   newLock,
   endsWithLastWords,
+  startsWithFirstWords,
   parsePageList,
   tempoFilter,
   audioFromResponse,
@@ -135,8 +136,8 @@ describe('Gemini TTS narration helpers', () => {
     expect(spans![0]!.to).toBeCloseTo(9.7);
     expect(spans![1]!.from).toBeCloseTo(9.75);
     expect(spans![1]!.to).toBe(30); // last page: to the real end of the audio (Astra, Zheng He FR p27)
-    // A recording that starts with extra words: page 1 starts after the first pause.
-    expect(snapSpans([4.6, 10.2], 29.5, silences, 30)![0]!.from).toBeCloseTo(4.25);
+    // The first page always starts at 0, even when the model locates it late (Astra, Zheng He ES p28).
+    expect(snapSpans([4.6, 10.2], 29.5, silences, 30)![0]!.from).toBe(0);
     // Times out of order or missing: no split.
     expect(snapSpans([5, 3], 29, silences, 30)).toBeNull();
     expect(snapSpans([0, Number.NaN], 29, silences, 30)).toBeNull();
@@ -253,5 +254,17 @@ describe('cut endings (Astra, Zheng He FR page 27)', () => {
     expect(parsePageList('27', 40)).toEqual([27]);
     expect(parsePageList('30,25-27', 40)).toEqual([25, 26, 27, 30]);
     expect(parsePageList('39-45', 40)).toEqual([39, 40]);
+  });
+});
+
+describe('cut openings (Astra, Zheng He ES page 28)', () => {
+  const page28 = 'En el cuarto viaje, la flota llegó más lejos que nunca.';
+  test('a page missing its first words fails', () => {
+    expect(transcriptMatches(page28, 'la flota llegó más lejos que nunca')).toBe(false);
+    expect(startsWithFirstWords(normalizeWords(page28), normalizeWords('viaje la flota llegó'))).toBe(false);
+  });
+  test('the complete page passes; a page starting with a number is exempt', () => {
+    expect(transcriptMatches(page28, 'En el cuarto viaje la flota llegó más lejos que nunca')).toBe(true);
+    expect(startsWithFirstWords(normalizeWords('1405: la flota zarpa'), normalizeWords('mil cuatrocientos cinco la flota zarpa'))).toBe(true);
   });
 });
