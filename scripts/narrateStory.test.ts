@@ -209,6 +209,15 @@ describe('free keys and models (owner, #136)', () => {
     pool.spend(1, FALLBACK_CHECK_MODEL);
     expect(checkSlot(pool, models)).toBeNull();
   });
+  test('keys take turns request by request, skipping a key out of quota', () => {
+    const pool = new KeyPool(['k1', 'k2']);
+    const first = () => pool.inTurn(FLASH_TTS)[0]!.index;
+    expect([first(), first(), first()]).toEqual([0, 1, 0]);
+    expect(pool.inTurn(FLASH_TTS).map((k) => k.index)).toEqual([1, 0]);
+    expect(pool.inTurn(FLASH_LITE_TTS)[0]!.index).toBe(0);
+    pool.spend(0, FLASH_TTS);
+    expect([first(), first()]).toEqual([1, 1]);
+  });
   test('keys never appear in messages', () => {
     const pool = new KeyPool(['AIzaSECRET1', 'AIzaSECRET2']);
     expect(pool.redact('failed for AIzaSECRET2 and AIzaSECRET1')).toBe('failed for [key] and [key]');

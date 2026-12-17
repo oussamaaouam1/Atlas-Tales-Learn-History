@@ -90,6 +90,17 @@ export class KeyPool {
   available(model: string): { key: string; index: number }[] {
     return this.keys.map((key, index) => ({ key, index })).filter((k) => !this.spent.has(`${k.index}:${model}`));
   }
+  private readonly turns = new Map<string, number>();
+  /**
+   * Keys to try for the next request, taking turns (owner, #147: use both keys, not key 2 only once key 1 is
+   * used up). Each call starts one key further on; keys out of daily quota are skipped.
+   */
+  inTurn(model: string): { key: string; index: number }[] {
+    const turn = this.turns.get(model) ?? 0;
+    this.turns.set(model, turn + 1);
+    const start = turn % this.keys.length;
+    return this.available(model).sort((a, b) => ((a.index - start + this.keys.length) % this.keys.length) - ((b.index - start + this.keys.length) % this.keys.length));
+  }
   spend(index: number, model: string): void {
     this.spent.add(`${index}:${model}`);
   }
@@ -337,8 +348,9 @@ async function synthesizeWith(text: string, voice: string, style: string, key: s
 
 /** One TTS request on the first key that still has quota for the model; DailyQuota when every key is used up. */
 async function synthesize(text: string, voice: string, style: string, pool: KeyPool, model: string): Promise<Buffer> {
-  for (const { key, index } of pool.available(model)) {
+  for (const { key, index } of pool.inTurn(model)) {
     try {
+      console.log(`  key ${index + 1}`);
       return await synthesizeWith(text, voice, style, key, model);
     } catch (e) {
       if (!(e instanceof DailyQuota)) throw e;
@@ -375,7 +387,7 @@ export const FALLBACK_CHECK_MODEL = 'gemini-3.5-flash-lite';
 /** First (model, key) that still has quota, models in order of preference; null when all are used up. */
 export function checkSlot(pool: KeyPool, models: readonly string[]): { model: string; key: string; index: number } | null {
   for (const model of models) {
-    const slot = pool.available(model)[0];
+    const slot = pool.inTurn(model)[0];
     if (slot) return { model, ...slot };
   }
   return null;
