@@ -13,6 +13,7 @@
  *
  * Usage: pnpm story:narrate <folder> [--lang en,ar] [--pages 1-13] [--batch chapter|page] [--max-chars 4500]
  *          [--voice Name] [--voice-test Sulafat,Charon] [--check] [--redo 27,30] [--delay 7000] [--timings-only] [--check-fallback]
+ *          [--tts-only] [--cuts cuts.json]
  *   --check: transcribe existing pages (text model, one request per ~14 pages) and redo, one page per
  *   request, any page that does not start and end like its text. Runs automatically after each batch.
  *   --check --dry: only report wrong pages (deletes nothing).
@@ -20,13 +21,16 @@
  * Env (.env.local): GEMINI_API_KEY (+ GEMINI_API_KEY_2, … rotated on daily quota); optional GEMINI_CHECK_MODEL,
  *   (--check-fallback: also use FALLBACK_CHECK_MODEL when it is used up on every key),
  *   FFMPEG (path to ffmpeg). Models: MODEL_BY_LANG, locked per story-language in audio/<lang>/_narration.json.
+ * --tts-only (owner, #146): Gemini only records. No transcript/alignment request, no automatic retake; batch
+ *   recordings are kept as _wav/<lang>/b<A>-<B>.wav (pauses listed) for review, single pages are made directly.
+ * --cuts cuts.json: cut kept recordings offline at reviewed page starts, snapped to pauses (see parseCuts).
  * Safe (owner, #136): never deletes a recording (rejected pages go to _rejected/, re-splits back up to
  *   _backup/), never prints a key.
  */
 import { execFile } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { parseFile } from 'music-metadata';
@@ -354,6 +358,8 @@ interface Ctx {
   style: string;
   /** Text models for transcripts and alignment, in order: the next one is used when every key has used the previous. */
   checkModels: readonly string[];
+  /** Owner (#146): Gemini only records; no transcript or alignment request ever, no automatic retake. */
+  ttsOnly: boolean;
   ffmpeg: string;
   delayMs: number;
   maxChars: number;
@@ -381,6 +387,10 @@ const LANGUAGE_NAMES: Record<Lang, string> = { en: 'English', fr: 'French', es: 
  * answer into a result or throws (then it retries). Returns null when the model is unavailable.
  */
 async function askJson<T>(ctx: Ctx, parts: object[], validate: (answer: unknown) => T, what: string): Promise<T | null> {
+  if (ctx.ttsOnly) {
+    console.log(`  ${what}: skipped (TTS-only: no text-model request)`);
+    return null;
+  }
   for (let attempt = 1; attempt <= 4; attempt++) {
     const slot = checkSlot(ctx.pool, ctx.checkModels);
     if (!slot) {
@@ -456,11 +466,45 @@ export function snapSpans(starts: readonly number[], end: number, silences: read
   return spans;
 }
 
-/** Asks the text model where each page starts in a recording, then snaps to pauses. Null if unavailable. */
-async function alignSpans(ctx: Ctx, wav: string, texts: readonly string[], lang: Lang): Promise<{ from: number; to: number }[] | null> {
+async function pauses(ctx: Ctx, wav: string): Promise<{ total: number; silences: Silence[] }> {
   const total = (await parseFile(wav)).format.duration ?? 0;
   const { stderr } = await run(ctx.ffmpeg, ['-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.2', '-f', 'null', '-']);
-  const silences = parseSilences(stderr);
+  return { total, silences: parseSilences(stderr) };
+}
+
+/** One recording to cut offline (#146): its pages and where each starts, in seconds of _wav/<lang>/<recording>.wav. */
+export interface CutPlan {
+  recording: string;
+  pages: number[];
+  /** Omit (or leave empty) to only prepare the WAV and list its pauses. */
+  starts?: number[];
+}
+
+/** Reads a cuts file: {"lang": "ar", "batches": [{"recording": "b14-20", "pages": [14, …], "starts": [0, 41.2, …]}]}. */
+export function parseCuts(json: unknown, pageCount: number): { lang: Lang; batches: CutPlan[] } {
+  const j = json as { lang?: unknown; batches?: unknown };
+  if (typeof j?.lang !== 'string' || !(languages as readonly string[]).includes(j.lang)) throw new Error('cuts: "lang" must be en, fr, es or ar');
+  if (!Array.isArray(j.batches) || !j.batches.length) throw new Error('cuts: "batches" must be a non-empty list');
+  const batches = j.batches.map((b: unknown, i): CutPlan => {
+    const { recording, pages, starts } = (b ?? {}) as { recording?: unknown; pages?: unknown; starts?: unknown };
+    const where = `cuts batch ${i + 1}`;
+    if (typeof recording !== 'string' || !/^[\w-]+$/.test(recording)) throw new Error(`${where}: "recording" must be a file name like "b14-20"`);
+    if (!Array.isArray(pages) || !pages.length || pages.some((n) => !Number.isInteger(n) || n < 1 || n > pageCount))
+      throw new Error(`${where}: "pages" must be page numbers 1-${pageCount}`);
+    if (pages.some((n, k) => k > 0 && n !== pages[k - 1] + 1)) throw new Error(`${where}: "pages" must be consecutive`);
+    if (starts === undefined || (Array.isArray(starts) && !starts.length)) return { recording, pages };
+    if (!Array.isArray(starts) || starts.length !== pages.length) throw new Error(`${where}: "starts" needs one time per page (${pages.length})`);
+    const secs = starts.map(toSeconds);
+    if (secs.some((t, k) => !Number.isFinite(t) || t < 0 || (k > 0 && t <= secs[k - 1]!))) throw new Error(`${where}: "starts" must be increasing times in seconds`);
+    return { recording, pages, starts: secs };
+  });
+  return { lang: j.lang as Lang, batches };
+}
+
+/** Asks the text model where each page starts in a recording, then snaps to pauses. Null if unavailable. */
+async function alignSpans(ctx: Ctx, wav: string, texts: readonly string[], lang: Lang): Promise<{ from: number; to: number }[] | null> {
+  if (ctx.ttsOnly) return null;
+  const { total, silences } = await pauses(ctx, wav);
   const numbered = texts.map((t, i) => `[${i + 1}] ${t}`).join('\n\n');
   const prompt = `This ${LANGUAGE_NAMES[lang]} recording (${total.toFixed(1)} s) reads the ${texts.length} numbered passages below in order; it may start with a few extra words before passage 1. For each passage give the time in seconds where its FIRST word starts, and the time where the LAST word of passage ${texts.length} ends. Return JSON {"starts": [seconds, ...] (exactly ${texts.length} numbers), "end": seconds}.\n\n${numbered}`;
   const data = (await readFile(wav)).toString('base64');
@@ -519,6 +563,7 @@ async function checkPages(ctx: Ctx, story: Story, folder: string, lang: Lang, pa
 
 /** Checks pages in groups and regenerates the wrong ones one page per request (no cutting involved). */
 async function checkAndRedo(ctx: Ctx, story: Story, folder: string, lang: Lang, voice: string, pages: readonly number[], dry = false): Promise<{ redone: number; verified: boolean }> {
+  if (ctx.ttsOnly) return { redone: 0, verified: false };
   let redone = 0;
   let verified = true;
   for (let i = 0; i < pages.length; i += 8) {
@@ -564,6 +609,10 @@ async function redoPages(ctx: Ctx, story: Story, folder: string, lang: Lang, voi
     await toM4a(ctx, wav, file);
     await rm(wav, { force: true });
     made++;
+    if (ctx.ttsOnly) {
+      console.log(`  page ${n}: recorded; not checked (TTS-only); recording kept in _wav/${lang} for review`);
+      continue;
+    }
     const bad = await checkPages(ctx, story, folder, lang, [n]);
     if (bad === null) console.log(`  page ${n}: check unavailable; recording kept in _wav/${lang}; listen or run --check later`);
     else if (bad.length) console.log(`  page ${n}: still does not match its text; listen to it (previous version in _rejected/${lang}); recording kept`);
@@ -693,13 +742,20 @@ async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, 
     const n = batch[0]!;
     const wav = await recording(ctx, join(tmp, `p${n}.raw`), texts[0]!, voice);
     await toM4a(ctx, wav, join(folder, 'audio', lang, `${n}.m4a`));
-    await rm(join(tmp, `p${n}.raw`), { force: true });
+    if (!ctx.ttsOnly) await rm(join(tmp, `p${n}.raw`), { force: true });
     await rm(wav, { force: true });
+    if (ctx.ttsOnly) console.log(`  page ${n}: recorded; not checked (TTS-only); recording kept in _wav/${lang}`);
     return 1;
   }
 
   const raw = join(tmp, `b${batch[0]}-${batch.at(-1)}.raw`);
   const wav = await recording(ctx, raw, texts.join('\n\n'), voice);
+  if (ctx.ttsOnly) {
+    const { total, silences } = await pauses(ctx, wav);
+    console.log(`  ${label}: recorded (${total.toFixed(1)} s); not cut (TTS-only). Review _wav/${lang}/${basename(wav)}, then cut with --cuts`);
+    console.log(`  pauses: ${formatPauses(silences)}`);
+    return 0;
+  }
   if (!(await splitRecording(ctx, story, folder, lang, wav, batch))) {
     // Keep the downloaded recording: the next run reuses it (no new TTS request) and tries the split again.
     console.log(`  ${label}: could not locate the pages yet; recording kept, run again later`);
@@ -713,6 +769,54 @@ async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, 
   await rm(wav, { force: true });
   console.log(`  ${label}: ${verified ? 'checks passed' : 'not fully verified'}; recording kept in _wav/${lang} for review`);
   return batch.length;
+}
+
+/**
+ * Offline cutting (#146): cuts kept batch recordings at the given page starts, snapped to pauses (first page
+ * from 0, last page to the real end). No API request. A batch without starts only prepares its WAV and lists
+ * the pauses. Pages being replaced are backed up to _backup/ first.
+ */
+async function cutOffline(ctx: Ctx, story: Story, folder: string, cutsFile: string): Promise<number> {
+  const plan = parseCuts(JSON.parse(await readFile(cutsFile, 'utf8')), story.pages.length);
+  const lang = plan.lang;
+  const lock = await narrationLock(folder, lang);
+  ctx.model = lock.model;
+  ctx.tempo = lock.tempo ?? 1;
+  ctx.style = lock.style ?? LEGACY_STYLE;
+  let made = 0;
+  for (const b of plan.batches) {
+    const dir = join(folder, '_wav', lang);
+    const raw = join(dir, `${b.recording}.raw`);
+    let wav = join(dir, `${b.recording}.wav`);
+    if (!existsSync(wav)) {
+      if (!existsSync(raw) || statSync(raw).size <= PLACEHOLDER_MAX_BYTES) throw new Error(`${lang} ${b.recording}: no recording in _wav/${lang} (never records in --cuts mode)`);
+      wav = await recording(ctx, raw, '', lock.voice); // reuses the raw file; no request
+    }
+    const { total, silences } = await pauses(ctx, wav);
+    if (!b.starts) {
+      console.log(`${lang} ${b.recording}: ${total.toFixed(1)} s, ready at _wav/${lang}/${b.recording}.wav`);
+      console.log(`  pauses: ${formatPauses(silences)}`);
+      continue;
+    }
+    const spans = snapSpans(b.starts, total, silences, total);
+    if (!spans) throw new Error(`${lang} ${b.recording}: starts do not fit the recording (${total.toFixed(1)} s)`);
+    const files = b.pages.map((n) => join(folder, 'audio', lang, `${n}.m4a`));
+    const existing = files.filter((f) => hasNarration(f));
+    if (existing.length) {
+      const backup = join(folder, '_backup', `${lang}-${Date.now()}`);
+      await mkdir(backup, { recursive: true });
+      for (const f of existing) await copyFile(f, join(backup, basename(f)));
+    }
+    for (const [i, file] of files.entries()) await toM4a(ctx, wav, file, spans[i]);
+    console.log(`${lang} ${b.recording}: cut pages ${b.pages[0]}-${b.pages.at(-1)}: ${spans.map((s) => `${s.from.toFixed(2)}–${s.to.toFixed(2)}`).join(' / ')} s`);
+    made += b.pages.length;
+  }
+  return made;
+}
+
+/** Pauses for a human or reviewer to pick page starts: "12.31–13.05, …" (where speech stops and resumes). */
+export function formatPauses(silences: readonly Silence[]): string {
+  return silences.length ? silences.map((p) => `${p.start.toFixed(2)}–${p.end.toFixed(2)}`).join(', ') : 'none found';
 }
 
 async function updateTimings(folder: string, story: Story) {
@@ -807,6 +911,10 @@ export async function narrateStory(
     redo?: string;
     /** Also use FALLBACK_CHECK_MODEL when the main text model is used up. */
     checkFallback?: boolean;
+    /** Owner (#146): Gemini only records; no text-model request, no automatic retake, recordings kept. */
+    ttsOnly?: boolean;
+    /** Cut kept recordings at given page starts (JSON file); no API request. */
+    cuts?: string;
   },
 ) {
   const story = JSON.parse(await readFile(join(folder, 'story.json'), 'utf8')) as Story;
@@ -819,6 +927,7 @@ export async function narrateStory(
     tempo: 1,
     style: STORY_STYLE,
     checkModels: [process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL, ...(opts.checkFallback ? [FALLBACK_CHECK_MODEL] : [])],
+    ttsOnly: Boolean(opts.ttsOnly || opts.cuts),
     ffmpeg: process.env.FFMPEG?.trim() || 'ffmpeg',
     delayMs: opts.delayMs,
     maxChars: opts.maxChars,
@@ -827,6 +936,13 @@ export async function narrateStory(
   let made = 0;
 
   try {
+    if (opts.cuts) {
+      made = await cutOffline(ctx, story, folder, resolve(opts.cuts));
+      console.log(`Cut ${made} page(s); no API request.`);
+      if (made) await updateTimings(folder, story);
+      return;
+    }
+    if (ctx.ttsOnly && (opts.check || opts.resplit)) throw new Error('--check and --resplit use the text model; not available with --tts-only (use --cuts)');
     if (opts.voiceTest?.length) return await voiceTest(ctx, story, folder, opts.langs, opts.voiceTest, pages[0] ?? 1);
     if (opts.resplit) {
       for (const lang of opts.langs) await resplit(ctx, story, folder, lang, pages);
@@ -905,6 +1021,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     dry: args.includes('--dry'),
     redo: value('--redo'),
     checkFallback: args.includes('--check-fallback'),
+    ttsOnly: args.includes('--tts-only'),
+    cuts: value('--cuts'),
   }).catch((e: unknown) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;

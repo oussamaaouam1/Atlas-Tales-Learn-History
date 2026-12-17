@@ -4,6 +4,8 @@ import {
   FLASH_LITE_TTS,
   FLASH_TTS,
   KeyPool,
+  parseCuts,
+  formatPauses,
   checkSlot,
   DEFAULT_CHECK_MODEL,
   FALLBACK_CHECK_MODEL,
@@ -282,5 +284,33 @@ describe('cut openings (Astra, Zheng He ES page 28)', () => {
   test('the complete page passes; a page starting with a number is exempt', () => {
     expect(transcriptMatches(page28, 'En el cuarto viaje la flota llegó más lejos que nunca')).toBe(true);
     expect(startsWithFirstWords(normalizeWords('1405: la flota zarpa'), normalizeWords('mil cuatrocientos cinco la flota zarpa'))).toBe(true);
+  });
+});
+
+describe('offline cuts (TTS-only, #146)', () => {
+  test('a cuts file names a kept recording, its consecutive pages and one start per page', () => {
+    expect(parseCuts({ lang: 'ar', batches: [{ recording: 'b14-20', pages: [14, 15, 16], starts: [0, '0:41.2', 80] }] }, 40)).toEqual({
+      lang: 'ar',
+      batches: [{ recording: 'b14-20', pages: [14, 15, 16], starts: [0, 41.2, 80] }],
+    });
+  });
+  test('without starts a batch is only prepared for review', () => {
+    expect(parseCuts({ lang: 'fr', batches: [{ recording: 'b1-3', pages: [1, 2, 3] }] }, 40).batches[0]).toEqual({ recording: 'b1-3', pages: [1, 2, 3] });
+    expect(parseCuts({ lang: 'fr', batches: [{ recording: 'b1-3', pages: [1, 2, 3], starts: [] }] }, 40).batches[0]!.starts).toBeUndefined();
+  });
+  test('bad cuts files are refused before anything is cut', () => {
+    const one = (b: object, lang = 'ar') => () => parseCuts({ lang, batches: [b] }, 40);
+    expect(one({ recording: 'b1-2', pages: [1, 2] }, 'de')).toThrow(/lang/);
+    expect(() => parseCuts({ lang: 'ar', batches: [] }, 40)).toThrow(/batches/);
+    expect(one({ recording: '../x', pages: [1] })).toThrow(/recording/);
+    expect(one({ recording: 'b1-2', pages: [1, 3] })).toThrow(/consecutive/);
+    expect(one({ recording: 'b40-41', pages: [40, 41] })).toThrow(/page numbers/);
+    expect(one({ recording: 'b1-2', pages: [1, 2], starts: [0] })).toThrow(/one time per page/);
+    expect(one({ recording: 'b1-2', pages: [1, 2], starts: [5, 3] })).toThrow(/increasing/);
+    expect(one({ recording: 'b1-2', pages: [1, 2], starts: [0, 'soon'] })).toThrow(/increasing/);
+  });
+  test('pauses are listed for the reviewer', () => {
+    expect(formatPauses([{ start: 12.314, end: 13.05 }, { start: 40, end: 41.2 }])).toBe('12.31–13.05, 40.00–41.20');
+    expect(formatPauses([])).toBe('none found');
   });
 });
