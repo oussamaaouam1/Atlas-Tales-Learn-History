@@ -13,7 +13,8 @@
  *
  * Usage: pnpm story:narrate <folder> [--lang en,ar] [--pages 1-13] [--batch chapter|page] [--max-chars 4500]
  *          [--voice Name] [--voice-test Sulafat,Charon] [--check] [--redo 27,30] [--delay 7000] [--timings-only] [--check-fallback]
- *          [--tts-only] [--cuts cuts.json]
+ *          [--tts-only] [--cuts cuts.json] [--start-key 2]
+ *   Keys alternate per request and the rotation carries over between runs (content/_key-turns.json).
  *   --check: transcribe existing pages (text model, one request per ~14 pages) and redo, one page per
  *   request, any page that does not start and end like its text. Runs automatically after each batch.
  *   --check --dry: only report wrong pages (deletes nothing).
@@ -80,8 +81,20 @@ export function keysFromEnv(env: Record<string, string | undefined>): string[] {
  */
 export class KeyPool {
   private readonly spent = new Set<string>();
-  constructor(private readonly keys: readonly string[]) {
+  private readonly turns = new Map<string, number>();
+  /** `turns`: where each model's rotation stopped last run (Astra, #148: separate CLI runs all began at key 1). */
+  constructor(private readonly keys: readonly string[], turns: Record<string, number> = {}) {
     if (!keys.length) throw new Error('Missing GEMINI_API_KEY in .env.local');
+    for (const [model, turn] of Object.entries(turns)) if (Number.isInteger(turn) && turn >= 0) this.turns.set(model, turn);
+  }
+  /** Rotation state to save between runs (turn counters only; never keys). */
+  turnState(): Record<string, number> {
+    return Object.fromEntries(this.turns);
+  }
+  /** --start-key N: every model's next request starts on key N (1-based). */
+  startAt(keyNumber: number, models: readonly string[]): void {
+    if (!Number.isInteger(keyNumber) || keyNumber < 1 || keyNumber > this.keys.length) throw new Error(`--start-key must be 1-${this.keys.length}`);
+    for (const m of models) this.turns.set(m, keyNumber - 1);
   }
   get size(): number {
     return this.keys.length;
@@ -90,7 +103,6 @@ export class KeyPool {
   available(model: string): { key: string; index: number }[] {
     return this.keys.map((key, index) => ({ key, index })).filter((k) => !this.spent.has(`${k.index}:${model}`));
   }
-  private readonly turns = new Map<string, number>();
   /**
    * Keys to try for the next request, taking turns (owner, #147: use both keys, not key 2 only once key 1 is
    * used up). Each call starts one key further on; keys out of daily quota are skipped.
@@ -315,6 +327,22 @@ export function rejectsStyle(status: number, body: string): boolean {
 
 class DailyQuota extends Error {}
 
+/** The error message from a Gemini error body (JSON {"error": {"message"}} or plain text), one line, short. */
+export function errorMessage(body: string): string {
+  let text = body;
+  try {
+    text = (JSON.parse(body) as { error?: { message?: string } }).error?.message ?? body;
+  } catch {
+    // plain text body
+  }
+  return text.replace(/\s+/g, ' ').trim().slice(0, 180);
+}
+
+/** Proof line for a daily limit (owner, #148): status, model, key number, UTC time and the API's own words. */
+export function quotaLine(model: string, keyIndex: number, at: Date, message: string): string {
+  return `HTTP 429 daily limit: ${model}, key ${keyIndex + 1}, ${at.toISOString().replace(/\.\d+Z$/, 'Z')}: ${message}`;
+}
+
 async function synthesizeWith(text: string, voice: string, style: string, key: string, model: string): Promise<Buffer> {
   let withStyle = true;
   for (let attempt = 1; attempt <= 8; attempt++) {
@@ -335,7 +363,7 @@ async function synthesizeWith(text: string, voice: string, style: string, key: s
       continue;
     }
     if (res.status === 429 || res.status >= 500) {
-      if (res.status === 429 && isDailyQuota(body)) throw new DailyQuota(body.slice(0, 200));
+      if (res.status === 429 && isDailyQuota(body)) throw new DailyQuota(errorMessage(body));
       const wait = retryDelaySeconds(body, res.headers.get('retry-after')) ?? Math.min(300, 10 * 2 ** attempt);
       console.log(`  ${res.status}: waiting ${Math.ceil(wait)} s (attempt ${attempt}/8)`);
       await sleep(Math.ceil(wait * 1000) + 500);
@@ -348,17 +376,25 @@ async function synthesizeWith(text: string, voice: string, style: string, key: s
 
 /** One TTS request on the first key that still has quota for the model; DailyQuota when every key is used up. */
 async function synthesize(text: string, voice: string, style: string, pool: KeyPool, model: string): Promise<Buffer> {
-  for (const { key, index } of pool.inTurn(model)) {
+  const order = pool.inTurn(model);
+  await saveTurns(pool);
+  for (const { key, index } of order) {
     try {
       console.log(`  key ${index + 1}`);
       return await synthesizeWith(text, voice, style, key, model);
     } catch (e) {
       if (!(e instanceof DailyQuota)) throw e;
       pool.spend(index, model);
-      console.log(`  key ${index + 1}: daily ${model} quota used up${pool.available(model).length ? '; switching key' : ''}`);
+      console.log(`  ${pool.redact(quotaLine(model, index, new Date(), e.message))}${pool.available(model).length ? '; switching key' : ''}`);
     }
   }
   throw new DailyQuota(`every key has used its daily ${model} quota`);
+}
+
+/** Where key rotation is kept between runs: content/_key-turns.json (git-ignored; turn counters only). */
+let turnsFile: string | null = null;
+async function saveTurns(pool: KeyPool): Promise<void> {
+  if (turnsFile) await writeFile(turnsFile, JSON.stringify(pool.turnState(), null, 2));
 }
 
 interface Ctx {
@@ -426,6 +462,7 @@ async function askJson<T>(ctx: Ctx, parts: object[], validate: (answer: unknown)
       }
     }
     if (res.status === 429 && isDailyQuota(body)) {
+      console.log(`  ${ctx.pool.redact(quotaLine(slot.model, slot.index, new Date(), errorMessage(body)))}`);
       ctx.pool.spend(slot.index, slot.model);
       attempt--; // not a failed attempt: try the next key
       continue;
@@ -935,11 +972,16 @@ export async function narrateStory(
     ttsOnly?: boolean;
     /** Cut kept recordings at given page starts (JSON file); no API request. */
     cuts?: string;
+    /** Next request starts on this key (1-based); otherwise rotation continues from the last run. */
+    startKey?: number;
   },
 ) {
   const story = JSON.parse(await readFile(join(folder, 'story.json'), 'utf8')) as Story;
   if (opts.timingsOnly) return updateTimings(folder, story);
-  const pool = new KeyPool(keysFromEnv(process.env));
+  turnsFile = join(folder, '..', '_key-turns.json');
+  const saved = existsSync(turnsFile) ? (JSON.parse(await readFile(turnsFile, 'utf8')) as Record<string, number>) : {};
+  const pool = new KeyPool(keysFromEnv(process.env), saved);
+  if (opts.startKey !== undefined) pool.startAt(opts.startKey, [FLASH_TTS, FLASH_LITE_TTS, DEFAULT_CHECK_MODEL, FALLBACK_CHECK_MODEL]);
   console.log(`${pool.size} API key(s)`);
   const ctx: Ctx = {
     pool,
@@ -1043,6 +1085,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     checkFallback: args.includes('--check-fallback'),
     ttsOnly: args.includes('--tts-only'),
     cuts: value('--cuts'),
+    startKey: value('--start-key') === undefined ? undefined : Number(value('--start-key')),
   }).catch((e: unknown) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;

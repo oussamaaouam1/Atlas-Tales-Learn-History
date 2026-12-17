@@ -4,6 +4,8 @@ import {
   FLASH_LITE_TTS,
   FLASH_TTS,
   KeyPool,
+  errorMessage,
+  quotaLine,
   parseCuts,
   formatPauses,
   checkSlot,
@@ -217,6 +219,23 @@ describe('free keys and models (owner, #136)', () => {
     expect(pool.inTurn(FLASH_LITE_TTS)[0]!.index).toBe(0);
     pool.spend(0, FLASH_TTS);
     expect([first(), first()]).toEqual([1, 1]);
+  });
+  test('key rotation carries over between runs, and --start-key picks the next key', () => {
+    const a = new KeyPool(['k1', 'k2']);
+    a.inTurn(FLASH_TTS);
+    const b = new KeyPool(['k1', 'k2'], a.turnState());
+    expect(b.inTurn(FLASH_TTS)[0]!.index).toBe(1);
+    const c = new KeyPool(['k1', 'k2'], { [FLASH_TTS]: -1 });
+    expect(c.inTurn(FLASH_TTS)[0]!.index).toBe(0);
+    c.startAt(2, [FLASH_TTS, FLASH_LITE_TTS]);
+    expect([c.inTurn(FLASH_TTS)[0]!.index, c.inTurn(FLASH_LITE_TTS)[0]!.index]).toEqual([1, 1]);
+    expect(() => c.startAt(3, [FLASH_TTS])).toThrow(/start-key/);
+  });
+  test('a daily limit is reported with status, model, key, time and the API message', () => {
+    const body = JSON.stringify({ error: { code: 429, message: 'You exceeded your current quota,\n please check your plan.' } });
+    expect(errorMessage(body)).toBe('You exceeded your current quota, please check your plan.');
+    expect(errorMessage('plain text')).toBe('plain text');
+    expect(quotaLine(FLASH_TTS, 1, new Date('2026-12-17T14:02:11.123Z'), 'quota')).toBe(`HTTP 429 daily limit: ${FLASH_TTS}, key 2, 2026-12-17T14:02:11Z: quota`);
   });
   test('keys never appear in messages', () => {
     const pool = new KeyPool(['AIzaSECRET1', 'AIzaSECRET2']);
