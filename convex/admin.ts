@@ -1,5 +1,5 @@
 ﻿import { ConvexError, v } from 'convex/values';
-import { mutation, env } from './_generated/server';
+import { mutation, query, env } from './_generated/server';
 import { internal } from './_generated/api';
 import { storyFields, pageFields, imageFields } from './contentValidators';
 import { MAX_STORY_PAGES } from './stories';
@@ -46,6 +46,20 @@ export const upsertStory = mutation({
     await ctx.db.insert('releases', { storyId, date: new Date(story.releaseAt).toISOString().slice(0, 10) });
     if (!data.available && story.status === 'published') await ctx.scheduler.runAt(story.releaseAt, internal.stories.release, { storyId });
     return storyId;
+  },
+});
+
+/**
+ * Release dates of an existing story (owner, BACKLOG #48/#154): a re-upload without --release keeps them,
+ * so replacing a live story's audio does not make it "new" again. Admin only (works for unreleased stories).
+ */
+export const storyRelease = query({
+  args: { adminKey: v.string(), slug: v.string() },
+  returns: v.union(v.null(), v.object({ releaseAt: v.number(), proEarlyAccessAt: v.number() })),
+  handler: async (ctx, { adminKey, slug }) => {
+    if (!env.CONVEX_ADMIN_KEY || adminKey !== env.CONVEX_ADMIN_KEY) throw new ConvexError('Unauthorized admin');
+    const story = await ctx.db.query('stories').withIndex('by_slug', q => q.eq('slug', slug)).unique();
+    return story ? { releaseAt: story.releaseAt, proEarlyAccessAt: story.proEarlyAccessAt } : null;
   },
 });
 

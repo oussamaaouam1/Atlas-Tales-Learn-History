@@ -12,12 +12,24 @@ import { languages } from './storySchema';
 import { imageNumbers, r2Key, staleKeys, versionedUrl } from './r2Layout';
 setDefaultResultOrder('ipv4first');
 function required(name: string) { const value = process.env[name]?.trim(); if (!value) throw new Error(`Missing ${name}`); return value; }
+/**
+ * Release dates for an upload: --release wins (Pro early access 3 days before); otherwise a story already
+ * uploaded keeps its dates (BACKLOG #48/#154: re-uploading Zheng He reset it to "today"); a new story is today.
+ */
+export function releaseDates(chosen: number | null, existing: { releaseAt: number; proEarlyAccessAt: number } | null, now: number): { releaseAt: number; proEarlyAccessAt: number; kept: boolean } {
+  if (chosen !== null) return { releaseAt: chosen, proEarlyAccessAt: chosen - 3 * 86400000, kept: false };
+  if (existing) return { ...existing, kept: true };
+  return { releaseAt: now, proEarlyAccessAt: now - 3 * 86400000, kept: false };
+}
 export async function uploadStory(folder: string, release?: string, options: { test?: boolean } = {}) {
   const story = await validateStory(folder, options);
-  const releaseAt = release ? Date.parse(`${release}T00:00:00Z`) : Date.now();
-  if (release && (!/^\d{4}-\d{2}-\d{2}$/.test(release) || !Number.isFinite(releaseAt) || new Date(releaseAt).toISOString().slice(0, 10) !== release)) throw new Error('Release must be a valid YYYY-MM-DD');
+  const chosen = release ? Date.parse(`${release}T00:00:00Z`) : null;
+  if (release && (!/^\d{4}-\d{2}-\d{2}$/.test(release) || !Number.isFinite(chosen) || new Date(chosen!).toISOString().slice(0, 10) !== release)) throw new Error('Release must be a valid YYYY-MM-DD');
   const adminKey = required('CONVEX_ADMIN_KEY');
   const client = new ConvexHttpClient(required('EXPO_PUBLIC_CONVEX_URL'));
+  const dates = releaseDates(chosen, await client.query(api.admin.storyRelease, { adminKey, slug: story.id }), Date.now());
+  if (!release) console.log(`Release: ${new Date(dates.releaseAt).toISOString().slice(0, 10)} (${dates.kept ? 'kept from the live story' : 'today, new story'})`);
+  const { releaseAt, proEarlyAccessAt } = dates;
   const base = required('R2_PUBLIC_URL').replace(/\/$/, '');
   if (!base.startsWith('https://')) throw new Error('R2_PUBLIC_URL must use HTTPS');
   const bucket = required('R2_BUCKET_NAME');
@@ -50,7 +62,7 @@ export async function uploadStory(folder: string, release?: string, options: { t
     slug: story.id, title: story.title, hook: story.hook, keyTakeaway: story.keyTakeaway, era: story.era, location: story.location,
     coverImageUrl: urls['cover.webp']!, chapters: story.chapters, didYouKnow: story.didYouKnow, quiz: story.quiz, sources: story.sources,
     durationSec: pages.reduce((sum, p) => sum + p.audio[story.masterLanguage].durationSec, 0), pageCount: pages.length,
-    releaseAt, proEarlyAccessAt: releaseAt - 3 * 86400000, status: 'published',
+    releaseAt, proEarlyAccessAt, status: 'published',
   }, pages, images: story.images.map(im => ({ page: im.page, order: im.order, url: urls[`images/${im.id}.webp`]!, type: im.type, shot: im.shot, durationSec: im.durationSec })) });
   console.log(`Uploaded ${story.id}: ${storyId} (${pages.length} pages, ${story.images.length} images)`);
   // After Convex points at the new files, remove this story's old objects (e.g. the former hash folders).

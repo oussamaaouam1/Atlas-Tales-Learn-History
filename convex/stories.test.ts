@@ -36,6 +36,14 @@ describe('content access and uploads', () => {
     await expect(t.mutation(api.admin.upsertStory, invalid)).rejects.toThrow();
     expect((await t.query(api.stories.getStory, { slug: 'placeholder-test' }))?.pages).toHaveLength(32);
   });
+  test('the uploader can read a story\'s release dates with the admin key only', async () => {
+    vi.stubEnv('CONVEX_ADMIN_KEY', 'test-admin');
+    const t = convexTest(schema, modules);
+    expect(await t.query(api.admin.storyRelease, { adminKey: 'test-admin', slug: 'placeholder-test' })).toBeNull();
+    await t.mutation(api.admin.upsertStory, payload(1000000000000));
+    expect(await t.query(api.admin.storyRelease, { adminKey: 'test-admin', slug: 'placeholder-test' })).toEqual({ releaseAt: 1000000000000, proEarlyAccessAt: 1000000000000 - 259200000 });
+    await expect(t.query(api.admin.storyRelease, { adminKey: 'wrong', slug: 'placeholder-test' })).rejects.toThrow('Unauthorized');
+  });
   test('removing a story deletes it and its pages, images and releases; admin key required', async () => {
     vi.stubEnv('CONVEX_ADMIN_KEY', 'test-admin');
     const t = convexTest(schema, modules);
