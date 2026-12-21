@@ -248,7 +248,7 @@ describe('free keys and models (owner, #136)', () => {
   test('a story-language already recorded keeps the model it was made with', () => {
     expect(newLock('en', true)).toEqual({ model: FLASH_TTS, voice: 'Sulafat', tempo: 1, style: LEGACY_STYLE });
     expect(newLock('fr', false, 'Achird')).toEqual({ model: FLASH_LITE_TTS, voice: 'Achird', tempo: NARRATION_TEMPO, style: STORY_STYLE });
-    expect(newLock('ar', false)).toEqual({ model: FLASH_TTS, voice: 'Gacrux', tempo: NARRATION_TEMPO, style: STORY_STYLE });
+    expect(newLock('ar', false)).toEqual({ model: FLASH_TTS, voice: 'Schedar', tempo: NARRATION_TEMPO, style: STORY_STYLE });
   });
 });
 
@@ -262,7 +262,7 @@ describe('narration speed (owner, #137)', () => {
 
 describe('voices, style and loudness (owner, #139)', () => {
   test('one voice per language, as chosen', () => {
-    expect(VOICE_BY_LANG).toEqual({ en: 'Sulafat', fr: 'Vindemiatrix', es: 'Achird', ar: 'Gacrux' });
+    expect(VOICE_BY_LANG).toEqual({ en: 'Sulafat', fr: 'Vindemiatrix', es: 'Achird', ar: 'Schedar' });
   });
   test('the style note is short and calm', () => {
     expect(STORY_STYLE).toBe('warm, clear storytelling, unhurried, quiet wonder');
