@@ -47,8 +47,8 @@ export const FLASH_LITE_TTS = 'gemini-3.8-flash-lite-tts';
 type Lang = (typeof languages)[number];
 
 /** One voice per language for every story (owner, #123/#139: GPT-6.3-Astra's picks from the samples, accepted by the owner). */
-export const VOICE_BY_LANG: Record<Lang, string> = { en: 'Sulafat', fr: 'Vindemiatrix', es: 'Achird', ar: 'Schedar' };
 /** Arabic is a male voice in new stories (owner, #155; Astra chose Schedar, backup Charon). Zheng He and Mansa Musa keep Gacrux via their locks. */
+export const VOICE_BY_LANG: Record<Lang, string> = { en: 'Sulafat', fr: 'Vindemiatrix', es: 'Achird', ar: 'Schedar' };
 
 /**
  * Model per language for a NEW story-language (owner, #136): Arabic on 3.8 Flash (better Arabic), the others on
