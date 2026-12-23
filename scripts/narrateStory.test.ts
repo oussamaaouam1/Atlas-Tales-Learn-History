@@ -4,6 +4,8 @@ import {
   FLASH_LITE_TTS,
   FLASH_TTS,
   KeyPool,
+  parseSpoken,
+  spokenText,
   errorMessage,
   quotaLine,
   parseCuts,
@@ -344,5 +346,21 @@ describe('offline cuts (TTS-only, #146)', () => {
   test('pauses are listed for the reviewer', () => {
     expect(formatPauses([{ start: 12.314, end: 13.05 }, { start: 40, end: 41.2 }])).toBe('12.31–13.05, 40.00–41.20');
     expect(formatPauses([])).toBe('none found');
+  });
+});
+
+describe('spoken text overrides (#159)', () => {
+  const story = { pages: [{ text: { en: ' One ', fr: 'Un', es: 'Uno', ar: 'واحد' } }, { text: { en: 'CDXCV times LXXII', fr: 'CDXCV fois LXXII', es: 'x', ar: 'y' } }] } as unknown as Parameters<typeof spokenText>[0];
+  test('a page listed in _spoken.json is narrated with its spoken words; others keep the page text', () => {
+    const spoken = parseSpoken({ fr: { '2': 'C, D, X, C, V fois L, X, X, I, I' } }, 2);
+    expect(spokenText(story, spoken, 2, 'fr')).toBe('C, D, X, C, V fois L, X, X, I, I');
+    expect(spokenText(story, spoken, 2, 'en')).toBe('CDXCV times LXXII');
+    expect(spokenText(story, spoken, 1, 'en')).toBe('One');
+  });
+  test('bad _spoken.json files are refused', () => {
+    expect(() => parseSpoken([], 2)).toThrow(/object/);
+    expect(() => parseSpoken({ de: {} }, 2)).toThrow(/unknown language/);
+    expect(() => parseSpoken({ fr: { '3': 'x' } }, 2)).toThrow(/page "3"/);
+    expect(() => parseSpoken({ fr: { '1': ' ' } }, 2)).toThrow(/empty/);
   });
 });

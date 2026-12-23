@@ -24,6 +24,7 @@
  *   FFMPEG (path to ffmpeg). Models: MODEL_BY_LANG, locked per story-language in audio/<lang>/_narration.json.
  * --tts-only (owner, #146): Gemini only records. No transcript/alignment request, no automatic retake; batch
  *   recordings are kept as _wav/<lang>/b<A>-<B>.wav (pauses listed) for review, single pages are made directly.
+ * _spoken.json (optional, #159): {"fr": {"36": "…"}} narrates those words instead of the page text.
  * --cuts cuts.json: cut kept recordings offline at reviewed page starts, snapped to pauses (see parseCuts).
  * Safe (owner, #136): never deletes a recording (rejected pages go to _rejected/, re-splits back up to
  *   _backup/), never prints a key.
@@ -409,6 +410,8 @@ interface Ctx {
   checkModels: readonly string[];
   /** Owner (#146): Gemini only records; no transcript or alignment request ever, no automatic retake. */
   ttsOnly: boolean;
+  /** What the narrator reads where it differs from the page text (_spoken.json, #159). */
+  spoken: Spoken;
   ffmpeg: string;
   delayMs: number;
   maxChars: number;
@@ -520,6 +523,34 @@ async function pauses(ctx: Ctx, wav: string): Promise<{ total: number; silences:
   const total = (await parseFile(wav)).format.duration ?? 0;
   const { stderr } = await run(ctx.ffmpeg, ['-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.2', '-f', 'null', '-']);
   return { total, silences: parseSilences(stderr) };
+}
+
+/** Per language and page, the words to speak instead of the displayed text (e.g. Roman numerals spelled out). */
+export type Spoken = Partial<Record<Lang, Record<string, string>>>;
+
+/**
+ * Reads <story>/_spoken.json (Astra/owner, #159: TTS has no pronunciation control, so "LXXII" is fixed in the
+ * words sent to it; the page text readers see is unchanged): {"fr": {"36": "…"}}.
+ */
+export function parseSpoken(json: unknown, pageCount: number): Spoken {
+  if (typeof json !== 'object' || json === null || Array.isArray(json)) throw new Error('_spoken.json must be an object of languages');
+  const out: Spoken = {};
+  for (const [lang, pages] of Object.entries(json)) {
+    if (!(languages as readonly string[]).includes(lang)) throw new Error(`_spoken.json: unknown language "${lang}"`);
+    if (typeof pages !== 'object' || pages === null || Array.isArray(pages)) throw new Error(`_spoken.json ${lang}: expected {"page": "text"}`);
+    for (const [page, text] of Object.entries(pages as Record<string, unknown>)) {
+      const n = Number(page);
+      if (!Number.isInteger(n) || n < 1 || n > pageCount) throw new Error(`_spoken.json ${lang}: page "${page}" is not 1-${pageCount}`);
+      if (typeof text !== 'string' || !text.trim()) throw new Error(`_spoken.json ${lang} page ${page}: text is empty`);
+    }
+    out[lang as Lang] = pages as Record<string, string>;
+  }
+  return out;
+}
+
+/** The words to narrate for a page: the _spoken.json version if any, else the page text. */
+export function spokenText(story: Story, spoken: Spoken, page: number, lang: Lang): string {
+  return (spoken[lang]?.[String(page)] ?? story.pages[page - 1]!.text[lang]).trim();
 }
 
 /** One recording to cut offline (#146): its pages and where each starts, in seconds of _wav/<lang>/<recording>.wav. */
@@ -662,7 +693,7 @@ async function redoPages(ctx: Ctx, story: Story, folder: string, lang: Lang, voi
     const raw = join(tmp, `redo-p${n}.raw`);
     // A redo always makes a fresh request (Astra, #149: the earlier take was silently reused); keep the old take.
     if (existsSync(raw)) await rename(raw, join(tmp, `redo-p${n}-${Date.now()}.raw`));
-    const wav = await recording(ctx, raw, story.pages[n - 1]!.text[lang].trim(), voice);
+    const wav = await recording(ctx, raw, spokenText(story, ctx.spoken, n, lang), voice);
     await toM4a(ctx, wav, file);
     await rm(wav, { force: true });
     made++;
@@ -792,7 +823,7 @@ async function resplit(ctx: Ctx, story: Story, folder: string, lang: Lang, pages
 async function narrateBatch(ctx: Ctx, story: Story, folder: string, lang: Lang, voice: string, batch: number[], check = true): Promise<number> {
   const tmp = join(folder, '_wav', lang);
   const label = batch.length === 1 ? `page ${batch[0]}` : `pages ${batch[0]}-${batch.at(-1)}`;
-  const texts = batch.map((n) => story.pages[n - 1]!.text[lang].trim());
+  const texts = batch.map((n) => spokenText(story, ctx.spoken, n, lang));
   console.log(`${lang} ${label} (${batch.length === 1 ? 'single' : 'batch'}, ${texts.join(' ').length} chars)…`);
 
   if (batch.length === 1) {
@@ -993,6 +1024,7 @@ export async function narrateStory(
     style: STORY_STYLE,
     checkModels: [process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_CHECK_MODEL, ...(opts.checkFallback ? [FALLBACK_CHECK_MODEL] : [])],
     ttsOnly: Boolean(opts.ttsOnly || opts.cuts),
+    spoken: existsSync(join(folder, '_spoken.json')) ? parseSpoken(JSON.parse(await readFile(join(folder, '_spoken.json'), 'utf8')), story.pages.length) : {},
     ffmpeg: process.env.FFMPEG?.trim() || 'ffmpeg',
     delayMs: opts.delayMs,
     maxChars: opts.maxChars,
