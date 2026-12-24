@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { usePaginatedQuery, useQuery } from 'convex/react';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -15,6 +15,9 @@ import { useSession } from '../../providers/SessionProvider';
 import { localDate } from '../../services/localDate';
 import { useIsPro } from '../../services/pro';
 import { storyBadge } from './storyBadge';
+import { CoverPin } from './CoverPin';
+import { pinRing } from './mapHighlights';
+import { StoryCarousel } from './StoryCarousel';
 import { tokens } from '../../theme/tokens';
 import { continentAt, groupNearby, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
 import { OCEAN, WorldMap } from './WorldMap';
@@ -39,6 +42,7 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
   const { installToken } = useSession();
   const isPro = useIsPro();
   const passport = useQuery(api.engagement.passport, installToken ? { installToken } : 'skip');
+  const continueSlug = useQuery(api.progress.continueReading, installToken ? { installToken } : 'skip');
   const streak = useQuery(api.engagement.streak, installToken ? { installToken, localDate: localDate() } : 'skip');
   const completed = useMemo(() => new Set(passport?.stamps.map((s) => s.slug)), [passport]);
   const stories = useMemo(() => continent ? results.filter(s => continentAt(s.location.lat, s.location.lng) === continent) : [], [results, continent]);
@@ -55,7 +59,7 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
   const groups = groupNearby(stories.map(story => {
     const p = storyPoint(continent!, story.location.lat, story.location.lng);
     return { x: p.x * canvasWidth, y: p.y * canvasHeight, item: story };
-  }), 44);
+  }), 52);
   const panX = useSharedValue(0);
   const panY = useSharedValue(0);
   const scale = useSharedValue(1);
@@ -107,20 +111,15 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
             {zoom > 0 && (continent ? (
               <>
                 <Image source={continentArt[continent]} style={StyleSheet.absoluteFill} contentFit="fill" accessibilityIgnoresInvertColors />
-                {groups.map(group => {
-                  const isSelected = group.items.some(s => s.slug === selected);
+                {groups.map((group, i) => {
                   const single = group.items[0]!;
-                  const badge = storyBadge(single, Date.now(), { completed: completed.has(single.slug), isPro });
-                  const isNew = group.items.some(s => storyBadge(s, Date.now(), { completed: completed.has(s.slug), isPro }) === 'new');
-                  return <Pressable key={single.slug} accessibilityRole="button" accessibilityLabel={group.items.length > 1 ? t('map.storyCount', { count: group.items.length }) : single.title[language]}
-                    onPress={() => group.items.length > 1 ? setChoices(group.items) : selectStory(single)}
-                    style={[styles.pin, { start: group.x - 22, top: group.y - 40 }, isNew && styles.newPin, group.items.length === 1 && badge === 'completed' && styles.donePin, isSelected && styles.selectedPin]}>
-                    <AppText bold align="center" color={group.items.length === 1 && badge === 'completed' ? 'textOnPrimary' : 'text'}>{group.items.length > 1 ? group.items.length : badge === 'completed' ? '✓' : isNew ? '★' : '◆'}</AppText>
-                    <View style={styles.pinPoint} />
-                    <View style={styles.pinLabel}>
-                      <AppText variant="caption" bold numberOfLines={1}>{single.location.name}</AppText>
-                    </View>
-                  </Pressable>;
+                  const ring = pinRing(storyBadge(single, Date.now(), { completed: completed.has(single.slug), isPro }), single.slug === continueSlug);
+                  const isSelected = group.items.some(s => s.slug === selected);
+                  return <CoverPin key={single.slug} x={group.x} y={group.y} size={isSelected ? 54 : 46} coverUrl={single.coverImageUrl} ring={ring}
+                    count={group.items.length} delay={i * 60}
+                    title={group.items.length > 1 ? t('map.storyCount', { count: group.items.length }) : single.title[language]}
+                    caption={group.items.length > 1 ? undefined : single.location.name}
+                    onPress={() => group.items.length > 1 ? setChoices(group.items) : selectStory(single)} />;
                 })}
               </>
             ) : (
@@ -132,6 +131,7 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
                 onStories={(group) => (group.length > 1 ? setChoices(group) : selectStory(group[0]!))}
                 completed={completed}
                 isPro={isPro}
+                continueSlug={continueSlug}
               />
             ))}
           </Animated.View>
@@ -163,19 +163,11 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
           {status === 'LoadingFirstPage' && <ActivityIndicator color={tokens.color.primary} accessibilityLabel={t('common.loading')} />}
           {status === 'Exhausted' && stories.length === 0 && <AppText color="textMuted">{t('map.empty')}</AppText>}
           {showMore && <Pressable accessibilityRole="button" style={styles.chip} onPress={() => loadMore(100)}><AppText>{t('map.more')}</AppText></Pressable>}
-          {stories.length > 0 && <View style={styles.label}><AppText variant="caption" bold>★ {t('map.new')}   ◆ {t('map.storyPin')}</AppText></View>}
         </View>
       )}
-      <Modal visible={choices.length > 0} transparent animationType="fade" onRequestClose={() => setChoices([])}>
-        <View style={styles.scrim}>
-          <View style={styles.picker}>
-            <Pressable style={styles.chip} accessibilityRole="button" onPress={() => setChoices([])}><AppText>{t('common.close')}</AppText></Pressable>
-            <ScrollView>
-              {choices.map((story, index) => <Pressable key={story.slug} style={styles.chip} accessibilityRole="button" onPress={() => selectStory(story)}><AppText bold>{new Intl.NumberFormat(language).format(index + 1)}. {story.title[language]}</AppText></Pressable>)}
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
+      {choices.length > 0 && (
+        <StoryCarousel stories={choices} completed={completed} isPro={isPro} continueSlug={continueSlug} onSelect={selectStory} onClose={() => setChoices([])} />
+      )}
     </SafeAreaView>
   );
 }
@@ -192,15 +184,6 @@ const styles = StyleSheet.create({
   settings: { backgroundColor: tokens.color.primary },
   stage: { flex: 1, justifyContent: 'center', alignItems: 'center', overflow: 'hidden', direction: 'ltr' },
   canvas: { position: 'relative', direction: 'ltr' },
-  label: { backgroundColor: '#FFF', borderRadius: 22, paddingHorizontal: 8, paddingVertical: 3, ...tokens.shadow.card },
   footer: { position: 'absolute', bottom: 6, start: 0, end: 0, alignItems: 'center' },
-  pin: { position: 'absolute', width: 44, height: 44, borderRadius: 22, borderWidth: 3, borderColor: tokens.color.text, backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center', ...tokens.shadow.card },
-  pinPoint: { position: 'absolute', bottom: -6, height: 8, width: 8, borderRadius: 2, backgroundColor: tokens.color.text, transform: [{ rotate: '45deg' }] },
-  donePin: { backgroundColor: tokens.color.success, borderColor: '#FFF' },
   streak: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  newPin: { backgroundColor: tokens.color.secondary, borderColor: '#FFF' },
-  pinLabel: { position: 'absolute', top: 47, minWidth: 60, maxWidth: 130, alignItems: 'center', backgroundColor: '#FFF', paddingHorizontal: 7, borderRadius: 14 },
-  selectedPin: { borderColor: tokens.color.primary, transform: [{ scale: 1.16 }] },
-  scrim: { flex: 1, backgroundColor: tokens.color.overlay, alignItems: 'center', justifyContent: 'center', padding: 16 },
-  picker: { backgroundColor: '#FFF', borderRadius: 24, padding: 12, width: '85%', maxWidth: 440, maxHeight: '90%' },
 });

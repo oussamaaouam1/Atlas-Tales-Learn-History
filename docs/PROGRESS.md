@@ -186,3 +186,4 @@ Phase 0 closed (iOS pending). Note: the phone needed Private DNS (`dns.google`) 
 - Settings (#132): one space per topic with a tab rail (Language, Sounds, Downloads, Family account).
 - Al-Idrisi (1154) live with the owner's narration in 4 languages (validated, timings from English audio).
 - Open: device check of the Settings layout and sound levels on Android + iPad; email sign-in stays on the Resend test sender (#133).
+- 2026-12-25 Map redesign, BACKLOG #160 steps 1-3. The world map shows a story count per continent and only 2-3 highlighted cover pins: the story being read, early access, and the newest releases. Inside a continent, every story is a round cover pin with a coloured ring. Stories at one spot open a swipeable card row instead of a list of titles. New query `progress.continueReading`. Typecheck passes; tests pass (142 app, 110 server). Open: device check in en and ar on Android and iPad.

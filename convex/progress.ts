@@ -34,6 +34,29 @@ export const get = query({
 });
 
 /**
+ * The story this install was reading most recently and has not finished (map redesign, BACKLOG #160:
+ * the world map highlights it). Null when there is none or it is no longer available.
+ */
+export const continueReading = query({
+  args: { installToken: v.string() },
+  returns: v.union(v.null(), v.string()),
+  handler: async (ctx, args) => {
+    const owner = await requireOwner(ctx, args.installToken);
+    // One row per story read; the library is small, so a bounded scan of this owner's rows is enough.
+    const rows = await ctx.db
+      .query('storyProgress')
+      .withIndex('by_ownerKey_and_storyId', (q) => q.eq('ownerKey', owner.ownerKey))
+      .take(500);
+    const open = rows.filter((r) => r.completedAtMs === undefined).sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+    for (const row of open.slice(0, 5)) {
+      const story = await ctx.db.get('stories', row.storyId);
+      if (story && story.status === 'published' && story.available) return story.slug;
+    }
+    return null;
+  },
+});
+
+/**
  * Saves the current page (called at each page, §7.2). maxPageReached never goes backwards.
  * `localDate` (the phone's calendar date) counts the day for the streak (§7.4); optional for older app builds.
  */

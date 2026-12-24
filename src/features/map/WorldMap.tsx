@@ -10,7 +10,6 @@ import Animated, {
   withRepeat,
   withSequence,
   withTiming,
-  ZoomIn,
   type SharedValue,
 } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -19,10 +18,12 @@ import type { Doc } from '../../../convex/_generated/dataModel';
 import { AppText } from '../../components/AppText';
 import { useLanguage } from '../../providers/LanguageProvider';
 import { tokens } from '../../theme/tokens';
-import { storyBadge, type StoryBadge } from './storyBadge';
+import { storyBadge } from './storyBadge';
+import { CoverPin } from './CoverPin';
+import { pinRing, worldHighlights } from './mapHighlights';
 import { worldTileArt, worldTileFit } from './continentArt';
 import { continentAt, continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
-import { continentPinColor, fanOffsets, worldLayout, type WorldLayout } from './worldLayout';
+import { worldLayout, type WorldLayout } from './worldLayout';
 
 type Story = Doc<'stories'>;
 type Point = { x: number; y: number };
@@ -40,10 +41,15 @@ interface WorldMapProps {
   /** Slugs with a passport stamp (pin shows a check). */
   completed?: ReadonlySet<string>;
   isPro?: boolean;
+  /** The story being read (highlighted with a blue ring). */
+  continueSlug?: string | null;
 }
 
+const NO_STORIES: ReadonlySet<string> = new Set();
+const PIN_SIZE = 40;
+
 /** Illustrated world (owner choice): painted continents, living ocean, story pins. Never mirrored. */
-export function WorldMap({ width, height, stories, onContinent, onStories, completed, isPro = false }: WorldMapProps) {
+export function WorldMap({ width, height, stories, onContinent, onStories, completed = NO_STORIES, isPro = false, continueSlug }: WorldMapProps) {
   const { t, language } = useLanguage();
   const layout = useMemo(() => worldLayout(width, height), [width, height]);
 
@@ -53,11 +59,14 @@ export function WorldMap({ width, height, stories, onContinent, onStories, compl
     return result;
   }, [stories]);
 
-  const groups = groupNearby(
-    stories.map((story) => ({ ...layout.story(story.location.lat, story.location.lng), item: story })),
-    30,
-  );
   const now = Date.now();
+  // Only a few stories are pins on the world map (BACKLOG #160); the rest wait inside their continent.
+  const highlights = worldHighlights(stories, now, { completed, isPro, continueSlug });
+  const groups = groupNearby(
+    highlights.map((story) => ({ ...layout.story(story.location.lat, story.location.lng), item: story })),
+    PIN_SIZE,
+  );
+  const count = new Intl.NumberFormat(language);
 
   return (
     <View style={{ width, height }}>
@@ -84,6 +93,11 @@ export function WorldMap({ width, height, stories, onContinent, onStories, compl
                 <AppText variant="caption" bold>
                   {t(`map.${key}`)}
                 </AppText>
+                {counts[key] > 0 && (
+                  <View style={styles.count}>
+                    <AppText variant="caption" bold color="textOnPrimary">{count.format(counts[key])}</AppText>
+                  </View>
+                )}
               </View>
             </Pressable>
           </BouncyTile>
@@ -92,26 +106,24 @@ export function WorldMap({ width, height, stories, onContinent, onStories, compl
 
       <CloudLayer layout={layout} width={width} />
 
-      {/* One location pin per story, coloured by continent; stories at one place fan out. */}
-      {groups.flatMap((group) => {
-        const offsets = fanOffsets(group.items.length);
-        return group.items.map((story, i) => {
-          const color = continentPinColor[continentAt(story.location.lat, story.location.lng)];
-          const badge = storyBadge(story, now, { completed: completed?.has(story.slug) ?? false, isPro });
-          const offset = offsets[i]!;
-          return (
-            <LocationPin
-              key={story.slug}
-              x={group.x + offset.x}
-              y={group.y + offset.y}
-              color={color}
-              badge={badge}
-              delay={i * 90}
-              label={story.title[language]}
-              onPress={() => onStories([story])}
-            />
-          );
-        });
+      {/* Highlighted stories only: reading, early access, new (BACKLOG #160). Several at one spot open the cards. */}
+      {groups.map((group, i) => {
+        const first = group.items[0]!;
+        const ring = pinRing(storyBadge(first, now, { completed: completed.has(first.slug), isPro }), first.slug === continueSlug);
+        return (
+          <CoverPin
+            key={first.slug}
+            x={group.x}
+            y={group.y}
+            size={PIN_SIZE}
+            coverUrl={first.coverImageUrl}
+            ring={ring}
+            count={group.items.length}
+            title={group.items.length > 1 ? t('map.storyCount', { count: group.items.length }) : first.title[language]}
+            delay={i * 120}
+            onPress={() => onStories(group.items)}
+          />
+        );
       })}
     </View>
   );
@@ -152,48 +164,6 @@ function BouncyTile({ index, rect, children }: { index: number; rect: { x: numbe
   return (
     <Animated.View style={[styles.abs, { start: rect.x, top: rect.y, width: rect.width, height: rect.height }, style]}>
       {children}
-    </Animated.View>
-  );
-}
-
-const PIN_W = 26;
-const PIN_H = 34;
-
-/** Classic map pin (teardrop) anchored at its tip, in the continent's colour: star = new, check = completed, diamond = early access. */
-function LocationPin(props: { x: number; y: number; color: string; badge: StoryBadge; delay: number; label: string; onPress: () => void }) {
-  const { x, y, color, badge, delay, label, onPress } = props;
-  const still = useReducedMotion();
-  return (
-    <Animated.View
-      entering={still ? undefined : ZoomIn.delay(400 + delay).springify().damping(9)}
-      style={[styles.abs, { start: x - PIN_W / 2, top: y - PIN_H, width: PIN_W, height: PIN_H }]}
-    >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        onPress={onPress}
-        hitSlop={8}
-        style={({ pressed }) => [styles.pinShadow, pressed && styles.pressed]}
-      >
-        <Svg width={PIN_W} height={PIN_H} viewBox="0 0 26 34">
-          <Path
-            d="M13 1C6.4 1 1.2 6.1 1.2 12.6C1.2 21.4 13 33 13 33S24.8 21.4 24.8 12.6C24.8 6.1 19.6 1 13 1Z"
-            fill={color}
-            stroke="#FFFFFF"
-            strokeWidth={2}
-            strokeLinejoin="round"
-          />
-          {badge === 'new' ? (
-            <Path d="M13 6.2l1.9 3.9 4.3.6-3.1 3 .7 4.2-3.8-2-3.8 2 .7-4.2-3.1-3 4.3-.6z" fill="#FFFFFF" />
-          ) : badge === 'completed' ? (
-            <Path d="M8.4 12.8l3.2 3.2 6-6.4" stroke="#FFFFFF" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          ) : badge === 'early' ? (
-            <Path d="M13 7.6l4.6 5-4.6 5-4.6-5z" fill="#FFFFFF" />
-          ) : (
-            <Circle cx={13} cy={12.6} r={4.4} fill="#FFFFFF" />
-          )}
-        </Svg>
-      </Pressable>
     </Animated.View>
   );
 }
@@ -318,8 +288,7 @@ const styles = StyleSheet.create({
     minHeight: 30,
     ...tokens.shadow.card,
   },
-  pressed: { transform: [{ scale: 0.92 }] },
-  pinShadow: { shadowColor: '#14213D', shadowOpacity: 0.3, shadowRadius: 3, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
+  count: { minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.primary },
   abs: { position: 'absolute' },
   origin: { start: 0, top: 0 },
 });

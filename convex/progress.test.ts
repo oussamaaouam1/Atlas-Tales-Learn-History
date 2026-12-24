@@ -38,6 +38,15 @@ const args = { installToken: TOKEN, slug: 'reader-test' };
 afterEach(() => vi.unstubAllEnvs());
 
 describe('reading progress', () => {
+  test('continue reading: the last unfinished story, none once it is finished', async () => {
+    const t = await setup();
+    expect(await t.query(api.progress.continueReading, { installToken: TOKEN })).toBeNull();
+    await t.mutation(api.progress.save, { ...args, page: 3 });
+    expect(await t.query(api.progress.continueReading, { installToken: TOKEN })).toBe('reader-test');
+    await t.mutation(api.progress.complete, args);
+    expect(await t.query(api.progress.continueReading, { installToken: TOKEN })).toBeNull();
+  });
+
   test('a story never opened has no progress', async () => {
     const t = await setup();
     expect(await t.query(api.progress.get, args)).toBeNull();
