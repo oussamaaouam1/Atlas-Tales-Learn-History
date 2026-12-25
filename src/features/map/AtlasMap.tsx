@@ -17,6 +17,7 @@ import { storyBadge } from './storyBadge';
 import { CoverPin } from './CoverPin';
 import { pinRing } from './mapHighlights';
 import { StoryCarousel } from './StoryCarousel';
+import { StreakChip } from './StreakChip';
 import { tokens } from '../../theme/tokens';
 import { groupNearby, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
 import { OCEAN, WorldMap } from './WorldMap';
@@ -160,12 +161,7 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
             <View style={styles.chip}><AppText variant="title" bold>{continent ? t(`map.${continent}`) : t('map.explore')}</AppText></View>
           </View>
           <View style={styles.actions}>
-            {streak && (
-              <View accessible style={[styles.chip, styles.streak]} accessibilityLabel={streak.currentDays > 0 ? t('map.streak', { count: streak.currentDays }) : t('map.streakNone')}>
-                <Icon name="flame" size={18} color={streak.currentDays > 0 ? tokens.color.secondary : tokens.color.textMuted} />
-                {streak.currentDays > 0 && <AppText bold>{new Intl.NumberFormat(language).format(streak.currentDays)}</AppText>}
-              </View>
-            )}
+            {streak && <StreakChip days={streak.currentDays} />}
             <Pressable style={[styles.chip, styles.passport]} accessibilityRole="button" onPress={openPassport}><AppText bold>{t('map.openPassport')}</AppText></Pressable>
             {openSettings && <Pressable style={[styles.chip, styles.settings]} accessibilityRole="button" onPress={openSettings}><AppText bold color="textOnPrimary">{t('map.openSettings')}</AppText></Pressable>}
           </View>
@@ -198,5 +194,4 @@ const styles = StyleSheet.create({
   stage: { flex: 1, justifyContent: 'center', alignItems: 'center', overflow: 'hidden', direction: 'ltr' },
   canvas: { position: 'relative', direction: 'ltr' },
   footer: { position: 'absolute', bottom: 6, start: 0, end: 0, alignItems: 'center' },
-  streak: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, minWidth: 44 },
 });
