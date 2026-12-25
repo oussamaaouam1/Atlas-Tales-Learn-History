@@ -76,8 +76,9 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
   return (
     <View style={{ width, height }}>
       {/* Ocean decoration under the land: routes and compass. */}
-      <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width={width} height={height} viewBox={`0 0 ${worldWidth} ${worldHeight}`} preserveAspectRatio="none">
-        <Path d="M235 145 Q356 112 444 184 M334 306 Q414 406 533 342 M613 261 Q698 302 798 320" fill="none" stroke="#EAF9FF" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 8" />
+      <Svg pointerEvents="none" style={[styles.abs, { start: layout.origin.x, top: layout.origin.y }]}
+        width={worldWidth * layout.s} height={worldHeight * layout.s} viewBox={`0 0 ${worldWidth} ${worldHeight}`}>
+        <Path d="M198 130 Q316 139 440 184 M254 295 Q411 412 582 315 M603 274 Q715 388 857 291" fill="none" stroke="#EAF9FF" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 8" />
       </Svg>
       <Compass at={layout.ocean({ x: 103, y: 382 })} size={48 * layout.s} />
 
@@ -206,10 +207,10 @@ const CLOUDS = [
   { y: 410, width: 82, duration: 80_000, offset: 0.8 },
 ];
 const WAVES: Point[] = [
-  { x: 90, y: 300 }, { x: 150, y: 385 }, { x: 60, y: 440 }, { x: 680, y: 300 },
-  { x: 700, y: 385 }, { x: 205, y: 470 }, { x: 770, y: 470 }, { x: 905, y: 475 },
+  { x: 90, y: 300 }, { x: 86, y: 345 }, { x: 60, y: 440 }, { x: 700, y: 300 },
+  { x: 725, y: 385 }, { x: 145, y: 468 }, { x: 770, y: 470 }, { x: 944, y: 315 },
 ];
-const BOAT_ROUTE: [Point, Point] = [{ x: 318, y: 118 }, { x: 366, y: 184 }];
+const BOAT_ROUTE: [Point, Point] = [{ x: 301, y: 132 }, { x: 296, y: 203 }];
 
 /** Waves and the boat sail on the ocean, under the continents. */
 function OceanLife({ layout }: { layout: WorldLayout }) {
@@ -231,7 +232,7 @@ function CloudLayer({ layout, width }: { layout: WorldLayout; width: number }) {
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {CLOUDS.map((cloud) => (
-        <Cloud key={cloud.y} y={cloud.y * layout.sy} size={cloud.width * layout.s} span={width} duration={cloud.duration} offset={cloud.offset} still={still} />
+        <Cloud key={cloud.y} y={layout.origin.y + cloud.y * layout.s} size={cloud.width * layout.s} span={width} duration={cloud.duration} offset={cloud.offset} still={still} />
       ))}
     </View>
   );
