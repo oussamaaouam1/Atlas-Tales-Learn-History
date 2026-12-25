@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { usePaginatedQuery, useQuery } from 'convex/react';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
@@ -19,9 +18,11 @@ import { CoverPin } from './CoverPin';
 import { pinRing } from './mapHighlights';
 import { StoryCarousel } from './StoryCarousel';
 import { tokens } from '../../theme/tokens';
-import { continentAt, groupNearby, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
+import { groupNearby, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
 import { OCEAN, WorldMap } from './WorldMap';
-import { continentArt, continentAspect } from './continentArt';
+import { continentAspect } from './continentArt';
+import { continentProgress } from './continentProgress';
+import { PaintedContinent } from './PaintedContinent';
 
 type Story = Doc<'stories'>;
 type Props = {
@@ -45,8 +46,13 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
   const continueSlug = useQuery(api.progress.continueReading, installToken ? { installToken } : 'skip');
   const streak = useQuery(api.engagement.streak, installToken ? { installToken, localDate: localDate() } : 'skip');
   const completed = useMemo(() => new Set(passport?.stamps.map((s) => s.slug)), [passport]);
-  const stories = useMemo(() => continent ? results.filter(s => continentAt(s.location.lat, s.location.lng) === continent) : [], [results, continent]);
-  const showMore = status === 'CanLoadMore';
+  // Story totals must include every released page at both zoom levels.
+  useEffect(() => {
+    if (status === 'CanLoadMore') loadMore(100);
+  }, [loadMore, status]);
+  const stamps = status === 'Exhausted' && passport ? completed : undefined;
+  const regions = useMemo(() => continentProgress(results, stamps), [results, stamps]);
+  const stories = continent ? regions[continent].stories : [];
   const frame = continent
     ? { width: worldHeight * continentAspect[continent], height: worldHeight }
     : { width: worldWidth, height: worldHeight };
@@ -110,7 +116,7 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
           <Animated.View style={[styles.canvas, { width: canvasWidth, height: canvasHeight }, animated]}>
             {zoom > 0 && (continent ? (
               <>
-                <Image source={continentArt[continent]} style={StyleSheet.absoluteFill} contentFit="fill" accessibilityIgnoresInvertColors />
+                <PaintedContinent key={continent} continent={continent} progress={regions[continent].progress} />
                 {groups.map((group, i) => {
                   const single = group.items[0]!;
                   const ring = pinRing(storyBadge(single, Date.now(), { completed: completed.has(single.slug), isPro }), single.slug === continueSlug);
@@ -127,6 +133,7 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
                 width={canvasWidth}
                 height={canvasHeight}
                 stories={results}
+                regions={regions}
                 onContinent={openContinent}
                 onStories={(group) => (group.length > 1 ? setChoices(group) : selectStory(group[0]!))}
                 completed={completed}
@@ -160,9 +167,8 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
       </View>
       {continent && (
         <View style={styles.footer}>
-          {status === 'LoadingFirstPage' && <ActivityIndicator color={tokens.color.primary} accessibilityLabel={t('common.loading')} />}
+          {status !== 'Exhausted' && <ActivityIndicator color={tokens.color.primary} accessibilityLabel={t('common.loading')} />}
           {status === 'Exhausted' && stories.length === 0 && <AppText color="textMuted">{t('map.empty')}</AppText>}
-          {showMore && <Pressable accessibilityRole="button" style={styles.chip} onPress={() => loadMore(100)}><AppText>{t('map.more')}</AppText></Pressable>}
         </View>
       )}
       {choices.length > 0 && (

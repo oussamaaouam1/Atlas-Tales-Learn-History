@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -21,8 +20,9 @@ import { tokens } from '../../theme/tokens';
 import { storyBadge } from './storyBadge';
 import { CoverPin } from './CoverPin';
 import { pinRing, worldHighlights } from './mapHighlights';
-import { worldTileArt, worldTileFit } from './continentArt';
-import { continentAt, continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
+import type { ContinentProgress } from './continentProgress';
+import { PaintedContinent } from './PaintedContinent';
+import { continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
 import { worldLayout, type WorldLayout } from './worldLayout';
 
 type Story = Doc<'stories'>;
@@ -36,6 +36,7 @@ interface WorldMapProps {
   width: number;
   height: number;
   stories: readonly Story[];
+  regions: ContinentProgress<Story>;
   onContinent: (continent: Continent) => void;
   onStories: (stories: Story[]) => void;
   /** Slugs with a passport stamp (pin shows a check). */
@@ -49,15 +50,9 @@ const NO_STORIES: ReadonlySet<string> = new Set();
 const PIN_SIZE = 40;
 
 /** Illustrated world (owner choice): painted continents, living ocean, story pins. Never mirrored. */
-export function WorldMap({ width, height, stories, onContinent, onStories, completed = NO_STORIES, isPro = false, continueSlug }: WorldMapProps) {
+export function WorldMap({ width, height, stories, regions, onContinent, onStories, completed = NO_STORIES, isPro = false, continueSlug }: WorldMapProps) {
   const { t, language } = useLanguage();
   const layout = useMemo(() => worldLayout(width, height), [width, height]);
-
-  const counts = useMemo(() => {
-    const result = Object.fromEntries(continents.map((c) => [c, 0])) as Record<Continent, number>;
-    for (const story of stories) result[continentAt(story.location.lat, story.location.lng)] += 1;
-    return result;
-  }, [stories]);
 
   const now = Date.now();
   // Only a few stories are pins on the world map (BACKLOG #160); the rest wait inside their continent.
@@ -80,22 +75,26 @@ export function WorldMap({ width, height, stories, onContinent, onStories, compl
 
       {continents.map((key, index) => {
         const rect = layout.tile(key);
+        const { stories: localStories, progress } = regions[key];
+        const total = localStories.length;
+        const name = t(`map.${key}`);
+        const label = total ? `${name}, ${t('map.storyCount', { count: total })}` : name;
         return (
           <BouncyTile key={key} index={index} rect={rect}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={counts[key] ? `${t(`map.${key}`)}, ${t('map.storyCount', { count: counts[key] })}` : t(`map.${key}`)}
+              accessibilityLabel={progress === 1 ? `${label}, ${t('map.completed')}` : label}
               onPress={() => onContinent(key)}
               style={({ pressed }) => [styles.tile, pressed && styles.raised]}
             >
-              <Image source={worldTileArt[key]} style={StyleSheet.absoluteFill} contentFit={worldTileFit[key]} accessibilityIgnoresInvertColors />
+              <PaintedContinent world continent={key} progress={progress} />
               <View style={styles.label}>
                 <AppText variant="caption" bold>
-                  {t(`map.${key}`)}
+                  {name}
                 </AppText>
-                {counts[key] > 0 && (
-                  <View style={styles.count}>
-                    <AppText variant="caption" bold color="textOnPrimary">{count.format(counts[key])}</AppText>
+                {total > 0 && (
+                  <View style={[styles.count, progress === 1 && styles.complete]}>
+                    <AppText variant="caption" bold color="textOnPrimary">{count.format(total)}</AppText>
                   </View>
                 )}
               </View>
@@ -289,6 +288,7 @@ const styles = StyleSheet.create({
     ...tokens.shadow.card,
   },
   count: { minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.primary },
+  complete: { backgroundColor: tokens.color.success },
   abs: { position: 'absolute' },
   origin: { start: 0, top: 0 },
 });
