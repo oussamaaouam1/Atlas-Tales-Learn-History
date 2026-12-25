@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
@@ -24,6 +24,7 @@ import type { ContinentProgress } from './continentProgress';
 import { PaintedContinent } from './PaintedContinent';
 import { continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
 import { worldLayout, type WorldLayout } from './worldLayout';
+import { placeLabel, placePin, WORLD_PIN_SIZE, type Size } from './mapPlacement';
 
 type Story = Doc<'stories'>;
 type Point = { x: number; y: number };
@@ -47,20 +48,29 @@ interface WorldMapProps {
 }
 
 const NO_STORIES: ReadonlySet<string> = new Set();
-const PIN_SIZE = 40;
 
 /** Illustrated world (owner choice): painted continents, living ocean, story pins. Never mirrored. */
 export function WorldMap({ width, height, stories, regions, onContinent, onStories, completed = NO_STORIES, isPro = false, continueSlug }: WorldMapProps) {
   const { t, language } = useLanguage();
   const layout = useMemo(() => worldLayout(width, height), [width, height]);
+  const [sizes, setSizes] = useState<Partial<Record<Continent, Size>>>({});
 
   const now = Date.now();
   // Only a few stories are pins on the world map (BACKLOG #160); the rest wait inside their continent.
   const highlights = worldHighlights(stories, now, { completed, isPro, continueSlug });
   const groups = groupNearby(
     highlights.map((story) => ({ ...layout.story(story.location.lat, story.location.lng), item: story })),
-    PIN_SIZE,
+    WORLD_PIN_SIZE,
   );
+  const stage = { width, height };
+  const pins = groups.map((group) => ({ ...placePin(group, stage, WORLD_PIN_SIZE), items: group.items }));
+  const occupied = pins.map((pin) => pin.bounds);
+  const labels = continents.map((key) => {
+    const neighbors = continents.filter((other) => other !== key).map(layout.tile);
+    const box = placeLabel(layout.tile(key), sizes[key] ?? { width: 0, height: 0 }, stage, occupied, neighbors);
+    occupied.push(box);
+    return { key, box };
+  });
   const count = new Intl.NumberFormat(language);
 
   return (
@@ -75,29 +85,14 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
 
       {continents.map((key, index) => {
         const rect = layout.tile(key);
-        const { stories: localStories, progress } = regions[key];
-        const total = localStories.length;
-        const name = t(`map.${key}`);
-        const label = total ? `${name}, ${t('map.storyCount', { count: total })}` : name;
         return (
           <BouncyTile key={key} index={index} rect={rect}>
             <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={progress === 1 ? `${label}, ${t('map.completed')}` : label}
+              accessible={false}
               onPress={() => onContinent(key)}
               style={({ pressed }) => [styles.tile, pressed && styles.raised]}
             >
-              <PaintedContinent world continent={key} progress={progress} />
-              <View style={styles.label}>
-                <AppText variant="caption" bold>
-                  {name}
-                </AppText>
-                {total > 0 && (
-                  <View style={[styles.count, progress === 1 && styles.complete]}>
-                    <AppText variant="caption" bold color="textOnPrimary">{count.format(total)}</AppText>
-                  </View>
-                )}
-              </View>
+              <PaintedContinent world continent={key} progress={regions[key].progress} />
             </Pressable>
           </BouncyTile>
         );
@@ -105,8 +100,41 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
 
       <CloudLayer layout={layout} width={width} />
 
+      {/* Independent tap targets keep displaced labels reachable beyond the moving artwork. */}
+      {labels.map(({ key, box }) => {
+        const { stories: localStories, progress } = regions[key];
+        const total = localStories.length;
+        const name = t(`map.${key}`);
+        const label = total ? `${name}, ${t('map.storyCount', { count: total })}` : name;
+        return (
+          <Pressable
+            key={key}
+            accessibilityRole="button"
+            accessibilityLabel={progress === 1 ? `${label}, ${t('map.completed')}` : label}
+            onPress={() => onContinent(key)}
+            hitSlop={6}
+            onLayout={({ nativeEvent: { layout: measured } }) => {
+              const { width, height } = measured;
+              setSizes((prev) => prev[key]?.width === width && prev[key]?.height === height
+                ? prev : { ...prev, [key]: { width, height } });
+            }}
+            style={({ pressed }) => [
+              styles.label,
+              { transform: [{ translateX: box.x }, { translateY: box.y }], opacity: !sizes[key] ? 0 : pressed ? 0.8 : 1 },
+            ]}
+          >
+            <AppText variant="caption" bold>{name}</AppText>
+            {total > 0 && (
+              <View style={[styles.count, progress === 1 && styles.complete]}>
+                <AppText variant="caption" bold color="textOnPrimary">{count.format(total)}</AppText>
+              </View>
+            )}
+          </Pressable>
+        );
+      })}
+
       {/* Highlighted stories only: reading, early access, new (BACKLOG #160). Several at one spot open the cards. */}
-      {groups.map((group, i) => {
+      {pins.map((group, i) => {
         const first = group.items[0]!;
         const ring = pinRing(storyBadge(first, now, { completed: completed.has(first.slug), isPro }), first.slug === continueSlug);
         return (
@@ -114,7 +142,8 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
             key={first.slug}
             x={group.x}
             y={group.y}
-            size={PIN_SIZE}
+            below={group.below}
+            size={WORLD_PIN_SIZE}
             coverUrl={first.coverImageUrl}
             ring={ring}
             count={group.items.length}
@@ -278,6 +307,7 @@ const styles = StyleSheet.create({
   tile: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   raised: { transform: [{ translateY: -5 }, { scale: 1.04 }] },
   label: {
+    position: 'absolute', start: 0, top: 0,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,

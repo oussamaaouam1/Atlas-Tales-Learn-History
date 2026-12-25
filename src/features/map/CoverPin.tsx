@@ -21,6 +21,8 @@ type Props = {
   x: number;
   y: number;
   size: number;
+  /** Put the cover below its tip when there is no space above the place. */
+  below?: boolean;
   coverUrl: string;
   ring: PinRing;
   /** Spoken name (story title). */
@@ -37,7 +39,7 @@ type Props = {
  * A round cut of the story's own cover on a pin (owner, BACKLOG #160): children recognise the picture
  * before they can read the title. UI is code; the cover is the only artwork (BUILD_GUIDE §19).
  */
-export function CoverPin({ x, y, size, coverUrl, ring, title, caption, count, delay = 0, onPress }: Props) {
+export function CoverPin({ x, y, size, below = false, coverUrl, ring, title, caption, count, delay = 0, onPress }: Props) {
   const still = useReducedMotion();
   const border = Math.max(3, Math.round(size * 0.09));
   const glyph = count && count > 1 ? String(count) : GLYPH[ring];
@@ -45,13 +47,13 @@ export function CoverPin({ x, y, size, coverUrl, ring, title, caption, count, de
   return (
     <Animated.View
       entering={still ? undefined : ZoomIn.delay(300 + delay).springify().damping(10)}
-      style={[styles.abs, { start: x - size / 2, top: y - height, width: size, height }]}
+      style={[styles.abs, { start: x - size / 2, top: below ? y : y - height, width: size, height }]}
     >
-      <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={onPress} hitSlop={8} style={({ pressed }) => pressed && styles.pressed}>
+      <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={onPress} hitSlop={8} style={({ pressed }) => [below && styles.below, pressed && styles.pressed]}>
         <View style={[styles.face, { width: size, height: size, borderRadius: size / 2, borderWidth: border, borderColor: RING_COLOR[ring] }]}>
           <Image source={{ uri: coverUrl }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityIgnoresInvertColors />
         </View>
-        <View style={[styles.point, { borderTopColor: RING_COLOR[ring], start: size / 2 - 6 }]} />
+        <View style={[styles.point, { start: size / 2 - 6, borderTopColor: RING_COLOR[ring] }, below && styles.pointUp]} />
         {glyph && (
           <View style={[styles.glyph, { backgroundColor: ring === 'plain' ? tokens.color.text : RING_COLOR[ring] }]}>
             <AppText variant="caption" bold color={ring === 'new' ? 'text' : 'textOnPrimary'}>{glyph}</AppText>
@@ -71,6 +73,8 @@ export function CoverPin({ x, y, size, coverUrl, ring, title, caption, count, de
 
 const styles = StyleSheet.create({
   abs: { position: 'absolute' },
+  below: { marginTop: 8 },
+  pointUp: { top: -8, bottom: undefined, transform: [{ rotate: '180deg' }] },
   face: { overflow: 'hidden', backgroundColor: tokens.color.surfaceMuted, shadowColor: '#14213D', shadowOpacity: 0.3, shadowRadius: 3, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
   point: { position: 'absolute', bottom: -7, width: 0, height: 0, borderStartWidth: 6, borderEndWidth: 6, borderTopWidth: 9, borderStartColor: 'transparent', borderEndColor: 'transparent' },
   glyph: { position: 'absolute', top: -4, end: -6, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: tokens.color.surface },
