@@ -21,8 +21,7 @@ test('on a phone with safe insets, the Europe label avoids both Rome and norther
   const africa = layout.tile('africa');
   const label = placeLabel(layout.tile('europe'), { width: 90, height: 30 }, area, [rome.bounds], [africa]);
   expect(label.y + label.height).toBeLessThan(africa.y);
-  // The larger Europe tile also leaves room directly above the cover.
-  expect(label.x + label.width < rome.bounds.x || label.y + label.height < rome.bounds.y).toBe(true);
+  expect(label.x + label.width).toBeLessThan(rome.bounds.x);
 });
 
 test('a northern pin points up without displacing its tip', () => {
