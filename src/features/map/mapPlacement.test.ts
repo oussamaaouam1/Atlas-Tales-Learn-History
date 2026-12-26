@@ -18,10 +18,10 @@ test('on a phone with safe insets, the Europe label avoids both Rome and norther
   const area = { width: 844 - 94, height: 390 - 52 - 21 };
   const layout = worldLayout(area.width, area.height);
   const rome = placePin(layout.story(41.9, 12.5), area, WORLD_PIN_SIZE);
-  const africa = layout.labelArea('africa');
-  const label = placeLabel(layout.labelArea('europe'), { width: 90, height: 30 }, area, [rome.bounds], [africa]);
+  const africa = layout.tile('africa');
+  const label = placeLabel(layout.tile('europe'), { width: 90, height: 30 }, area, [rome.bounds], [africa]);
   expect(label.y + label.height).toBeLessThan(africa.y);
-  // Keep the label above or west of the cover.
+  // The larger Europe tile also leaves room directly above the cover.
   expect(label.x + label.width < rome.bounds.x || label.y + label.height < rome.bounds.y).toBe(true);
 });
 
@@ -61,8 +61,8 @@ test.each([[915, 412], [844, 390], [1180, 820]])('%d × %d keeps labels clear of
       return pin.bounds;
     });
     for (const key of continents) {
-      const neighbors = continents.filter((other) => other !== key).map(layout.labelArea);
-      const label = placeLabel(layout.labelArea(key), { width: labelWidth, height: 32 }, area, occupied, neighbors);
+      const neighbors = continents.filter((other) => other !== key).map(layout.tile);
+      const label = placeLabel(layout.tile(key), { width: labelWidth, height: 32 }, area, occupied, neighbors);
       expect(label.x).toBeGreaterThanOrEqual(0);
       expect(label.y).toBeGreaterThanOrEqual(0);
       expect(label.x + label.width).toBeLessThanOrEqual(area.width);

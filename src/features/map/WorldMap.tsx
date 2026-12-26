@@ -1,5 +1,4 @@
-import { Image } from 'expo-image';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
@@ -8,6 +7,7 @@ import Animated, {
   useSharedValue,
   withDelay,
   withRepeat,
+  withSequence,
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
@@ -22,8 +22,7 @@ import { CoverPin } from './CoverPin';
 import { pinRing, worldHighlights } from './mapHighlights';
 import type { ContinentProgress } from './continentProgress';
 import { PaintedContinent } from './PaintedContinent';
-import { worldArt } from './continentArt';
-import { continents, groupNearby, type Continent } from './geography';
+import { continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
 import { worldLayout, type WorldLayout } from './worldLayout';
 import { placeLabel, placePin, WORLD_PIN_SIZE, type Size } from './mapPlacement';
 
@@ -34,7 +33,7 @@ export const OCEAN = '#79C9E8';
 const NAVY = tokens.color.text;
 
 interface WorldMapProps {
-  /** Available stage below the toolbar, including the ocean margins. */
+  /** Screen (stage) size in px; the world is laid out to fill it exactly. */
   width: number;
   height: number;
   stories: readonly Story[];
@@ -67,8 +66,8 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
   const pins = groups.map((group) => ({ ...placePin(group, stage, WORLD_PIN_SIZE), items: group.items }));
   const occupied = pins.map((pin) => pin.bounds);
   const labels = continents.map((key) => {
-    const neighbors = continents.filter((other) => other !== key).map(layout.labelArea);
-    const box = placeLabel(layout.labelArea(key), sizes[key] ?? { width: 0, height: 0 }, stage, occupied, neighbors);
+    const neighbors = continents.filter((other) => other !== key).map(layout.tile);
+    const box = placeLabel(layout.tile(key), sizes[key] ?? { width: 0, height: 0 }, stage, occupied, neighbors);
     occupied.push(box);
     return { key, box };
   });
@@ -78,36 +77,31 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
     <View style={{ width, height }}>
       {/* Ocean decoration under the land: routes and compass. */}
       <Svg pointerEvents="none" style={[styles.abs, { start: layout.origin.x, top: layout.origin.y }]}
-        width={layout.frame.width} height={layout.frame.height} viewBox="0 0 1000 500">
-        <Path d="M246 150 Q348 85 485 144 M340 328 Q410 376 510 287 M580 245 Q700 380 841 334" fill="none" stroke="#EAF9FF" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 8" />
+        width={worldWidth * layout.s} height={worldHeight * layout.s} viewBox={`0 0 ${worldWidth} ${worldHeight}`}>
+        <Path d="M198 130 Q316 139 440 184 M254 295 Q411 412 582 315 M603 274 Q715 388 857 291" fill="none" stroke="#EAF9FF" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 8" />
       </Svg>
       <Compass at={layout.ocean({ x: 103, y: 382 })} size={48 * layout.s} />
 
       <OceanLife layout={layout} />
 
-      <View style={[styles.abs, { start: layout.origin.x, top: layout.origin.y, ...layout.frame }]}>
-        <Image source={worldArt} contentFit="fill" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
-        {continents.map((key) => {
-          const { x, y, width, height } = layout.mask(key);
-          return (
-            <View key={key} pointerEvents="none" style={[styles.abs, { start: x, top: y, width, height }]}>
+      {continents.map((key, index) => {
+        const rect = layout.tile(key);
+        return (
+          <BouncyTile key={key} index={index} rect={rect}>
+            <Pressable
+              accessible={false}
+              onPress={() => onContinent(key)}
+              style={({ pressed }) => [styles.tile, pressed && styles.raised]}
+            >
               <PaintedContinent world continent={key} progress={regions[key].progress} />
-            </View>
-          );
-        })}
-        <Pressable
-          accessible={false}
-          style={StyleSheet.absoluteFill}
-          onPress={({ nativeEvent: { locationX, locationY } }) => {
-            const key = layout.regionAt(locationX, locationY);
-            if (key) onContinent(key);
-          }}
-        />
-      </View>
+            </Pressable>
+          </BouncyTile>
+        );
+      })}
 
       <CloudLayer layout={layout} width={width} />
 
-      {/* Independent tap targets keep displaced labels reachable beyond the painted coast. */}
+      {/* Independent tap targets keep displaced labels reachable beyond the moving artwork. */}
       {labels.map(({ key, box }) => {
         const { stories: localStories, progress } = regions[key];
         const total = localStories.length;
@@ -173,9 +167,39 @@ function Compass({ at, size }: { at: Point; size: number }) {
   );
 }
 
+/**
+ * A continent that gently floats up and settles, staggered per continent so the map feels alive
+ * without everything moving at once (owner, BACKLOG #19, softened in #22). Still with reduce motion.
+ */
+function BouncyTile({ index, rect, children }: { index: number; rect: { x: number; y: number; width: number; height: number }; children: ReactNode }) {
+  const still = useReducedMotion();
+  const lift = useSharedValue(0);
+  useEffect(() => {
+    if (still) return;
+    lift.value = withDelay(
+      index * 420,
+      withRepeat(
+        withSequence(
+          withTiming(1, { duration: 1600, easing: Easing.inOut(Easing.sin) }),
+          withTiming(0, { duration: 1600, easing: Easing.inOut(Easing.sin) }),
+          withTiming(0, { duration: 1400 }),
+        ),
+        -1,
+        false,
+      ),
+    );
+  }, [lift, index, still]);
+  const style = useAnimatedStyle(() => ({ transform: [{ translateY: -lift.value * 2.5 }] }));
+  return (
+    <Animated.View style={[styles.abs, { start: rect.x, top: rect.y, width: rect.width, height: rect.height }, style]}>
+      {children}
+    </Animated.View>
+  );
+}
+
 // ---------------------------------------------------------------------------------------------
 // Living map: calm ambient motion over the open ocean (tokens: "calm, no flashing").
-// Positions are in world units (1000 × 500), placed in the gaps between the painted continents.
+// Positions are in world units (1000 × 510), placed in the gaps between the painted continents.
 
 const CLOUDS = [
   { y: 70, width: 92, duration: 70_000, offset: 0.1 },
@@ -183,10 +207,10 @@ const CLOUDS = [
   { y: 410, width: 82, duration: 80_000, offset: 0.8 },
 ];
 const WAVES: Point[] = [
-  { x: 90, y: 300 }, { x: 54, y: 345 }, { x: 60, y: 414 }, { x: 700, y: 300 },
-  { x: 725, y: 385 }, { x: 205, y: 395 }, { x: 610, y: 405 }, { x: 961, y: 298 },
+  { x: 90, y: 300 }, { x: 86, y: 345 }, { x: 60, y: 440 }, { x: 700, y: 300 },
+  { x: 725, y: 385 }, { x: 145, y: 468 }, { x: 770, y: 470 }, { x: 944, y: 315 },
 ];
-const BOAT_ROUTE: [Point, Point] = [{ x: 350, y: 145 }, { x: 380, y: 197 }];
+const BOAT_ROUTE: [Point, Point] = [{ x: 301, y: 132 }, { x: 296, y: 203 }];
 
 /** Waves and the boat sail on the ocean, under the continents. */
 function OceanLife({ layout }: { layout: WorldLayout }) {
@@ -281,6 +305,8 @@ function Cloud(props: { y: number; size: number; span: number; duration: number;
 }
 
 const styles = StyleSheet.create({
+  tile: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  raised: { transform: [{ translateY: -5 }, { scale: 1.04 }] },
   label: {
     position: 'absolute', start: 0, top: 0,
     flexDirection: 'row',
