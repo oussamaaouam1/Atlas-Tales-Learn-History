@@ -1,5 +1,5 @@
 import { continents, placements } from './geography';
-import { worldLayout } from './worldLayout';
+import { TILE_LIFT, worldLayout } from './worldLayout';
 
 describe('worldLayout fits any screen without cropping', () => {
   test.each([
@@ -16,9 +16,32 @@ describe('worldLayout fits any screen without cropping', () => {
       expect(rect.x + rect.width).toBeLessThanOrEqual(width + 0.01);
       expect(rect.y + rect.height).toBeLessThanOrEqual(height + 0.01);
       const box = placements[continent];
-      expect(rect.width / rect.height).toBeCloseTo(box.width / box.height, 5);
+      const aspect = continent === 'europe' ? 850 / 785 : box.width / box.height;
+      expect(rect.width / rect.height).toBeCloseTo(aspect, 5);
     }
   });
+
+  test.each([[915, 344], [750, 317], [1180, 723], [800, 408]])(
+    '%d × %d keeps larger Europe above Africa and clear of the toolbar even at peak lift',
+    (width, height) => {
+      const { tile, s, sy } = worldLayout(width, height);
+      const europe = tile('europe');
+      const africa = tile('africa');
+      const original = placements.europe;
+      expect(europe.height).toBeCloseTo(original.height * 1.32 * s);
+      expect(europe.y + europe.height / 2).toBeLessThan((original.y + original.height / 2) * sy);
+      expect(europe.y - TILE_LIFT).toBeGreaterThanOrEqual(0);
+      expect(europe.x + europe.width).toBeLessThan(tile('asia').x);
+      expect(europe.x).toBeGreaterThanOrEqual(tile('northAmerica').x + tile('northAmerica').width);
+      const ocean = africa.y - (europe.y + europe.height);
+      expect(ocean - TILE_LIFT).toBeGreaterThan(2);
+      expect(ocean).toBeLessThan(12);
+      expect(africa.y + africa.height).toBeLessThan(tile('antarctica').y - TILE_LIFT);
+      for (const key of continents) {
+        if (key !== 'europe') expect(tile(key).width).toBeCloseTo(placements[key].width * s);
+      }
+    },
+  );
 
   test('a story lands inside its continent artwork', () => {
     const layout = worldLayout(800, 390);

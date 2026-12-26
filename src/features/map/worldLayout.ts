@@ -1,7 +1,10 @@
-import { continentAt, placements, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
+import { continentAt, europeAspect, placements, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
 
 type Point = { x: number; y: number };
 type Rect = Point & { width: number; height: number };
+
+const EUROPE_HEIGHT_SCALE = 1.32;
+export const TILE_LIFT = 2.5;
 
 /**
  * Fits the illustrated world to any screen shape without cropping or scrolling (owner, BACKLOG #18).
@@ -12,11 +15,39 @@ export function worldLayout(width: number, height: number) {
   const sx = width / worldWidth;
   const sy = height / worldHeight;
   const s = Math.min(sx, sy);
-  const tile = (continent: Continent): Rect => {
+  const baseTile = (continent: Continent): Rect => {
     const box = placements[continent];
     const w = box.width * s;
     const h = box.height * s;
     return { x: (box.x + box.width / 2) * sx - w / 2, y: (box.y + box.height / 2) * sy - h / 2, width: w, height: h };
+  };
+  // Anchor Europe above Africa at its native aspect. On short stages move the
+  // southern tiles only as far as needed to keep ocean visible at peak lift.
+  const gap = Math.max(TILE_LIFT + 2.5, 9 * s);
+  const top = TILE_LIFT + 0.5;
+  const original = baseTile('europe');
+  const africa = baseTile('africa');
+  const asia = baseTile('asia');
+  const antarctica = baseTile('antarctica');
+  const available = height - top - 2 * gap - africa.height - antarctica.height;
+  const h = Math.min(original.height * EUROPE_HEIGHT_SCALE, available);
+  const w = h * europeAspect;
+  africa.y = Math.max(africa.y, top + h + gap);
+  antarctica.y = Math.max(antarctica.y, africa.y + africa.height + gap);
+  const europe = {
+    x: Math.min(original.x + (original.width - w) / 2, asia.x - w - gap),
+    y: africa.y - gap - h,
+    width: w, height: h,
+  };
+  // Close a third of the spare water on wider phones without joining the tiles.
+  const spare = Math.max(0, asia.x - (europe.x + w) - gap);
+  asia.x -= Math.min(18 * s, spare / 3);
+  const tile = (continent: Continent): Rect => {
+    if (continent === 'europe') return europe;
+    if (continent === 'asia') return asia;
+    if (continent === 'africa') return africa;
+    if (continent === 'antarctica') return antarctica;
+    return baseTile(continent);
   };
   /** Open-ocean positions (waves, boat, compass) spread with the continents. */
   const ocean = (p: Point): Point => ({ x: p.x * sx, y: p.y * sy });

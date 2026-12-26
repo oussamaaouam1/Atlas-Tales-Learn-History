@@ -23,7 +23,7 @@ import { pinRing, worldHighlights } from './mapHighlights';
 import type { ContinentProgress } from './continentProgress';
 import { PaintedContinent } from './PaintedContinent';
 import { continents, groupNearby, worldHeight, worldWidth, type Continent } from './geography';
-import { worldLayout, type WorldLayout } from './worldLayout';
+import { TILE_LIFT, worldLayout, type WorldLayout } from './worldLayout';
 import { placeLabel, placePin, WORLD_PIN_SIZE, type Size } from './mapPlacement';
 
 type Story = Doc<'stories'>;
@@ -90,7 +90,7 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
             <Pressable
               accessible={false}
               onPress={() => onContinent(key)}
-              style={({ pressed }) => [styles.tile, pressed && styles.raised]}
+              style={({ pressed }) => [styles.tile, pressed && (key === 'europe' ? styles.pressedIn : styles.raised)]}
             >
               <PaintedContinent world continent={key} progress={regions[key].progress} />
             </Pressable>
@@ -188,7 +188,7 @@ function BouncyTile({ index, rect, children }: { index: number; rect: { x: numbe
       ),
     );
   }, [lift, index, still]);
-  const style = useAnimatedStyle(() => ({ transform: [{ translateY: -lift.value * 2.5 }] }));
+  const style = useAnimatedStyle(() => ({ transform: [{ translateY: -lift.value * TILE_LIFT }] }));
   return (
     <Animated.View style={[styles.abs, { start: rect.x, top: rect.y, width: rect.width, height: rect.height }, style]}>
       {children}
@@ -306,6 +306,7 @@ function Cloud(props: { y: number; size: number; span: number; duration: number;
 const styles = StyleSheet.create({
   tile: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   raised: { transform: [{ translateY: -5 }, { scale: 1.04 }] },
+  pressedIn: { transform: [{ scale: 0.98 }] }, // No headroom to lift Europe above its resting position.
   label: {
     position: 'absolute', start: 0, top: 0,
     flexDirection: 'row',

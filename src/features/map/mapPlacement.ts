@@ -48,9 +48,10 @@ export function placeLabel(tile: Rect, label: Size, stage: Size, occupied: reado
   for (const x of xs) {
     for (const y of ys) {
       if (x < EDGE || y < EDGE || x + width > stage.width - EDGE || y + height > stage.height - EDGE) continue;
+      // The centre can be in the Mediterranean while the chip covers northern Africa.
       const overNeighbor = neighbors.some((box) =>
-        x + width / 2 > box.x && x + width / 2 < box.x + box.width &&
-        y + height / 2 > box.y && y + height / 2 < box.y + box.height
+        x + width > box.x && x < box.x + box.width &&
+        y + height > box.y && y < box.y + box.height
       );
       const d = (x - cx) ** 2 + (y - cy) ** 2 + (overNeighbor ? stage.width ** 2 : 0);
       if (d >= distance) continue;

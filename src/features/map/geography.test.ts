@@ -40,6 +40,10 @@ describe('continentAt follows the map', () => {
 import { calibratedPoint, calibration, fitAffine } from './geography';
 
 describe('artwork calibration', () => {
+  test('the Asian coast stays on the same side of the tile across the date line', () => {
+    expect(storyPoint('asia', 66, -179)).toEqual(storyPoint('asia', 66, 181));
+  });
+
   test.each(Object.entries(calibration))('%s: measured places land exactly where they are painted', (_, points) => {
     const fit = fitAffine(points!);
     for (const p of points!) {

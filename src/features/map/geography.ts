@@ -6,6 +6,8 @@ export type Continent = typeof continents[number];
 // Base canvas size: the continent view is worldHeight tall; the world view is worldWidth wide.
 export const worldWidth = 1000;
 export const worldHeight = 510;
+// Native width / height of placeholder-europe.webp, shared by both zoom levels.
+export const europeAspect = 850 / 785;
 
 type Box = { x: number; y: number; width: number; height: number };
 /** Where each painted continent sits on the illustrated world (1000 × 510 units). */
@@ -69,6 +71,7 @@ type ControlPoint = { lat: number; lng: number; u: number; v: number };
 export const calibration: Partial<Record<Continent, ControlPoint[]>> = {
   africa: [
     { lat: 35.8, lng: -5.8, u: 0.17, v: 0.04 }, // Tangier, north-west tip
+    { lat: 16.7735, lng: -3.0074, u: 0.233, v: 0.269 }, // Timbuktu, western Sahel
     { lat: 14.7, lng: -17.4, u: 0.01, v: 0.29 }, // Dakar, westmost bulge
     { lat: 4.0, lng: 9.7, u: 0.27, v: 0.43 }, // Gulf of Guinea corner
     { lat: 30.0, lng: 31.2, u: 0.7, v: 0.11 }, // Cairo / Nile delta
@@ -76,7 +79,9 @@ export const calibration: Partial<Record<Continent, ControlPoint[]>> = {
     { lat: -34.4, lng: 18.5, u: 0.43, v: 0.98 }, // Cape of Good Hope
   ],
   europe: [
-    { lat: 36.1, lng: -5.35, u: 0.13, v: 0.93 }, // Gibraltar
+    { lat: 36.1408, lng: -5.3536, u: 0.104, v: 0.911 }, // Gibraltar
+    { lat: 38.1157, lng: 13.3615, u: 0.485, v: 0.913 }, // Palermo, north coast of Sicily
+    { lat: 41.9028, lng: 12.4964, u: 0.487, v: 0.79 }, // Rome
     { lat: 38.7, lng: -9.5, u: 0.01, v: 0.82 }, // Cabo da Roca
     { lat: 48.4, lng: -4.5, u: 0.2, v: 0.61 }, // Brittany
     { lat: 53.3, lng: -6.3, u: 0.15, v: 0.4 }, // Dublin
@@ -84,6 +89,16 @@ export const calibration: Partial<Record<Continent, ControlPoint[]>> = {
     { lat: 71.0, lng: 25.8, u: 0.66, v: 0.02 }, // North Cape
     { lat: 38.0, lng: 15.7, u: 0.57, v: 0.88 }, // Toe of Italy
     { lat: 41.0, lng: 29.0, u: 0.86, v: 0.73 }, // Istanbul
+  ],
+  asia: [
+    { lat: 33.3152, lng: 44.3661, u: 0.129, v: 0.461 }, // Baghdad, northwest of the Persian Gulf
+    { lat: 32.0603, lng: 118.7969, u: 0.831, v: 0.472 }, // Nanjing, inland from the east coast
+    { lat: 39.9042, lng: 116.4074, u: 0.795, v: 0.387 }, // Beijing
+    { lat: 26.9124, lng: 75.7873, u: 0.388, v: 0.535 }, // Jaipur
+    { lat: 21.03, lng: 105.85, u: 0.668, v: 0.601 }, // Hanoi
+    { lat: 55.03, lng: 82.92, u: 0.462, v: 0.223 }, // Novosibirsk
+    { lat: 35.6762, lng: 139.65, u: 0.942, v: 0.414 }, // Tokyo
+    { lat: 15.37, lng: 44.19, u: 0.099, v: 0.644 }, // Sanaa
   ],
 };
 
@@ -147,14 +162,14 @@ const fitted: Partial<Record<Continent, Affine>> = Object.fromEntries(
 
 export function storyPoint(continent: Continent, lat: number, lng: number) {
   const clamp = (n: number) => Math.max(0.03, Math.min(0.97, n));
+  const [west, east, south, north] = extents[continent];
+  const longitude = east > 180 && lng < 0 ? lng + 360 : lng;
   const fit = fitted[continent];
   const points = calibration[continent];
   if (fit && points) {
-    const p = calibratedPoint(points, fit, lat, lng);
+    const p = calibratedPoint(points, fit, lat, longitude);
     return { x: clamp(p.u), y: clamp(p.v) };
   }
-  const [west, east, south, north] = extents[continent];
-  const longitude = east > 180 && lng < 0 ? lng + 360 : lng;
   return { x: clamp((longitude - west) / (east - west)), y: clamp((north - lat) / (north - south)) };
 }
 
