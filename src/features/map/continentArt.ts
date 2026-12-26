@@ -18,17 +18,13 @@ export const continentAspect = {
   antarctica: 850 / 749,
 } as const;
 
-/**
- * Art for the small tiles on the world view. Most continents reuse their painting; Antarctica's
- * painting is roughly square but its world tile is a long strip, so it is drawn at its own
- * proportions ('contain') instead of being stretched. The world tile uses a wide painting made for the strip
- * (BACKLOG #92); the zoomed-in continent view keeps the original.
- */
-export const worldTileArt: Record<keyof typeof continentArt, number> = {
-  ...continentArt,
-  antarctica: require('../../../assets/map/placeholder-antarctica-wide.webp'),
-};
-export const worldTileFit: Record<keyof typeof continentArt, 'fill' | 'contain'> = {
-  africa: 'fill', europe: 'fill', asia: 'fill', northAmerica: 'fill', southAmerica: 'fill', oceania: 'fill',
-  antarctica: 'contain',
+export const worldArt = require('../../../assets/map/placeholder-world-atlas.webp');
+export const worldMasks: Record<keyof typeof continentArt, number> = {
+  africa: require('../../../assets/map/placeholder-world-africa-mask.webp'),
+  europe: require('../../../assets/map/placeholder-world-europe-mask.webp'),
+  asia: require('../../../assets/map/placeholder-world-asia-mask.webp'),
+  northAmerica: require('../../../assets/map/placeholder-world-north-america-mask.webp'),
+  southAmerica: require('../../../assets/map/placeholder-world-south-america-mask.webp'),
+  oceania: require('../../../assets/map/placeholder-world-oceania-mask.webp'),
+  antarctica: require('../../../assets/map/placeholder-world-antarctica-mask.webp'),
 };

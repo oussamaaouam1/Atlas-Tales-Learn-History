@@ -7,17 +7,16 @@ import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, w
 
 import { useSession } from '../../providers/SessionProvider';
 import { tokens } from '../../theme/tokens';
-import { continentArt, worldTileArt, worldTileFit } from './continentArt';
+import { continentArt, worldMasks } from './continentArt';
 import { paintTransition, parchmentOpacity } from './continentProgress';
 import type { Continent } from './geography';
 
 type Props = { continent: Continent; progress: number | undefined; world?: boolean };
 
-/** The matching, tinted cutout washes just the land. Both layers share the same fit, including
- * Antarctica's wide world tile. Controls and pins are siblings above the paint. */
+/** The world has one continuous base under its cropped washes. Zoomed views
+ * provide their own detailed base and reuse its alpha for the wash. */
 export function PaintedContinent({ continent, progress, world = false }: Props) {
-  const source = world ? worldTileArt[continent] : continentArt[continent];
-  const contentFit = world ? worldTileFit[continent] : 'fill';
+  const source = world ? worldMasks[continent] : continentArt[continent];
   const { ownerKey } = useSession();
   const focused = useIsFocused();
   const still = useReducedMotion();
@@ -47,9 +46,9 @@ export function PaintedContinent({ continent, progress, world = false }: Props) 
 
   return (
     <>
-      <Image source={source} contentFit={contentFit} style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
+      {!world && <Image source={source} contentFit="fill" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />}
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, wash]}>
-        <Image source={source} contentFit={contentFit} tintColor={tokens.color.land} style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
+        <Image source={source} contentFit="fill" tintColor={tokens.color.land} style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
       </Animated.View>
     </>
   );
