@@ -10,6 +10,11 @@
       "channel": "development",
       "android": { "buildType": "apk" }
     },
+    "development-testflight": {
+      "extends": "development",
+      "distribution": "store",
+      "ios": { "autoIncrement": true }
+    },
     "preview": {
       "distribution": "internal",
       "channel": "preview",
@@ -21,6 +26,7 @@
     }
   },
   "submit": {
+    "development-testflight": {},
     "production": {}
   }
 }
