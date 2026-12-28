@@ -1,0 +1,39 @@
+// Gradle init script for EAS Android builds (backlog #177).
+// Prints memory and the biggest processes every 30 seconds, so a frozen build
+// shows whether it is memory (swap/OOM counters), a sleeping compiler, or Java GC.
+// Every 10 minutes it also prints Java thread dumps and heap info.
+def atlasScript = '''
+echo "--- atlas-monitor $(date -u +%H:%M:%S)"
+free -m
+cat /sys/fs/cgroup/memory.events 2>/dev/null
+ps -eo pid,ppid,stat,etime,pcpu,rss,comm --sort=-rss | head -12
+'''
+def atlasJavaScript = '''
+for p in $(pgrep -f GradleDaemon) $(pgrep -f KotlinCompileDaemon); do
+  echo "--- atlas-java $p"; jcmd $p GC.heap_info 2>&1 | head -20; jcmd $p Thread.print 2>&1 | grep -A6 '"' | head -120
+done
+'''
+def atlasMonitor = new Thread({
+  int tick = 0
+  while (true) {
+    try {
+      Thread.sleep(30000)
+      tick++
+      def run = { String s ->
+        def p = ['bash', '-c', s].execute()
+        def out = new StringBuilder()
+        p.consumeProcessOutput(out, out)
+        p.waitForOrKill(20000)
+        println out
+      }
+      run(atlasScript)
+      if (tick % 20 == 0) run(atlasJavaScript)
+    } catch (InterruptedException ignored) {
+      break
+    } catch (Throwable e) {
+      println "atlas-monitor error: ${e}"
+    }
+  }
+} as Runnable, 'atlas-monitor')
+atlasMonitor.daemon = true
+atlasMonitor.start()

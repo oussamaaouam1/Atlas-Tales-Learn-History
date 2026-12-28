@@ -50,6 +50,8 @@ const config: ExpoConfig = {
     'expo-secure-store',
     'expo-font',
     'expo-image',
+    // Android: at most 2 C++ compile/link jobs per native library (EAS worker memory, backlog #177).
+    './plugins/withNinjaJobPools',
   ],
   updates: EAS_PROJECT_ID ? { url: `https://u.expo.dev/${EAS_PROJECT_ID}` } : undefined,
   runtimeVersion: { policy: 'appVersion' },
