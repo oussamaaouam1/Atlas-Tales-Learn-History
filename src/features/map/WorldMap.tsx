@@ -90,7 +90,7 @@ export function WorldMap({ width, height, stories, regions, onContinent, onStori
             <Pressable
               accessible={false}
               onPress={() => onContinent(key)}
-              style={({ pressed }) => [styles.tile, pressed && (key === 'europe' ? styles.pressedIn : styles.raised)]}
+              style={({ pressed }) => [styles.tile, pressed && (key === 'europe' || key === 'africa' ? styles.pressedIn : styles.raised)]}
             >
               <PaintedContinent world continent={key} progress={regions[key].progress} />
             </Pressable>
@@ -306,7 +306,7 @@ function Cloud(props: { y: number; size: number; span: number; duration: number;
 const styles = StyleSheet.create({
   tile: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   raised: { transform: [{ translateY: -5 }, { scale: 1.04 }] },
-  pressedIn: { transform: [{ scale: 0.98 }] }, // No headroom to lift Europe above its resting position.
+  pressedIn: { transform: [{ scale: 0.98 }] }, // Preserve the toolbar clearance and Mediterranean gap.
   label: {
     position: 'absolute', start: 0, top: 0,
     flexDirection: 'row',

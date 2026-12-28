@@ -16,29 +16,36 @@ describe('worldLayout fits any screen without cropping', () => {
       expect(rect.x + rect.width).toBeLessThanOrEqual(width + 0.01);
       expect(rect.y + rect.height).toBeLessThanOrEqual(height + 0.01);
       const box = placements[continent];
-      const aspect = continent === 'europe' ? 850 / 785 : box.width / box.height;
+      const aspect = continent === 'europe' ? 850 / 785 : continent === 'africa' ? 793 / 850
+        : continent === 'antarctica' && rect.x > width / 2 ? 1400 / 286 : box.width / box.height;
       expect(rect.width / rect.height).toBeCloseTo(aspect, 5);
     }
   });
 
-  test.each([[915, 344], [750, 317], [1180, 723], [800, 408]])(
+  // Stage width, stage height, toolbar height and previous screen top of Europe
+  // (all excluding safe area insets). The iPad retains its full toolbar padding.
+  test.each([[915, 349, 47, 55], [750, 322, 47, 55], [1180, 723, 52, 77], [800, 408, 47, 55]])(
     '%d × %d keeps larger Europe above Africa and clear of the toolbar even at peak lift',
-    (width, height) => {
-      const { tile, s, sy } = worldLayout(width, height);
+    (width, height, toolbar, previousTop) => {
+      const { tile, s } = worldLayout(width, height);
       const europe = tile('europe');
       const africa = tile('africa');
       const original = placements.europe;
-      expect(europe.height).toBeCloseTo(original.height * 1.32 * s);
-      expect(europe.y + europe.height / 2).toBeLessThan((original.y + original.height / 2) * sy);
+      expect(europe.height).toBeCloseTo(original.height * 1.32 * 1.08 * s);
+      expect(africa.height).toBeCloseTo(placements.africa.height * 1.12 * s);
+      expect(toolbar + europe.y).toBeLessThan(previousTop - 5);
       expect(europe.y - TILE_LIFT).toBeGreaterThanOrEqual(0);
       expect(europe.x + europe.width).toBeLessThan(tile('asia').x);
       expect(europe.x).toBeGreaterThanOrEqual(tile('northAmerica').x + tile('northAmerica').width);
       const ocean = africa.y - (europe.y + europe.height);
-      expect(ocean - TILE_LIFT).toBeGreaterThan(2);
+      expect(ocean - TILE_LIFT).toBeGreaterThanOrEqual(2);
       expect(ocean).toBeLessThan(12);
-      expect(africa.y + africa.height).toBeLessThan(tile('antarctica').y - TILE_LIFT);
-      for (const key of continents) {
-        if (key !== 'europe') expect(tile(key).width).toBeCloseTo(placements[key].width * s);
+      const ice = tile('antarctica');
+      expect(ice.y + ice.height).toBeLessThanOrEqual(height);
+      expect(ice.x + ice.width).toBeLessThanOrEqual(width);
+      if (ice.y - TILE_LIFT < africa.y + africa.height) {
+        expect(ice.x).toBeGreaterThan(africa.x + africa.width);
+        expect(ice.y - TILE_LIFT).toBeGreaterThan(tile('oceania').y + tile('oceania').height);
       }
     },
   );

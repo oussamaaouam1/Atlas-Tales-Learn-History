@@ -6,8 +6,9 @@ export type Continent = typeof continents[number];
 // Base canvas size: the continent view is worldHeight tall; the world view is worldWidth wide.
 export const worldWidth = 1000;
 export const worldHeight = 510;
-// Native width / height of placeholder-europe.webp, shared by both zoom levels.
+// Native painting proportions shared by both zoom levels.
 export const europeAspect = 850 / 785;
+export const africaAspect = 793 / 850;
 
 type Box = { x: number; y: number; width: number; height: number };
 /** Where each painted continent sits on the illustrated world (1000 × 510 units). */
@@ -69,6 +70,15 @@ function naturalEarthContinentAt(lat: number, lng: number): Continent {
  */
 type ControlPoint = { lat: number; lng: number; u: number; v: number };
 export const calibration: Partial<Record<Continent, ControlPoint[]>> = {
+  northAmerica: [
+    { lat: 28.5729, lng: -80.649, u: 0.719, v: 0.715 }, // Kennedy Space Center, Florida
+    { lat: 40.7128, lng: -74.006, u: 0.806, v: 0.526 }, // New York
+    { lat: 29.95, lng: -90.07, u: 0.575, v: 0.676 }, // New Orleans
+    { lat: 37.77, lng: -122.42, u: 0.152, v: 0.554 }, // San Francisco
+    { lat: 49.28, lng: -123.12, u: 0.197, v: 0.399 }, // Vancouver
+    { lat: 41.88, lng: -87.63, u: 0.625, v: 0.502 }, // Chicago
+    { lat: 19.43, lng: -99.13, u: 0.408, v: 0.814 }, // Mexico City
+  ],
   africa: [
     { lat: 35.8, lng: -5.8, u: 0.17, v: 0.04 }, // Tangier, north-west tip
     { lat: 16.7735, lng: -3.0074, u: 0.233, v: 0.269 }, // Timbuktu, western Sahel

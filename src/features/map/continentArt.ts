@@ -1,4 +1,4 @@
-﻿import { europeAspect } from './geography';
+﻿import { africaAspect, europeAspect } from './geography';
 
 export const continentArt = {
   africa: require('../../../assets/map/placeholder-africa.webp'),
@@ -11,7 +11,7 @@ export const continentArt = {
 } as const;
 
 export const continentAspect = {
-  africa: 793 / 850,
+  africa: africaAspect,
   europe: europeAspect,
   asia: 850 / 739,
   northAmerica: 816 / 850,

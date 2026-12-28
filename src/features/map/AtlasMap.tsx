@@ -151,7 +151,10 @@ export function AtlasMap({ continent, openContinent, openStory, openPassport, op
             </Animated.View>
           </GestureDetector>
         </View>
-        <View style={styles.toolbar} onLayout={event => setToolbarHeight(event.nativeEvent.layout.height)}>
+        <View
+          style={[styles.toolbar, !continent && size.height < 500 && styles.compactToolbar]}
+          onLayout={event => setToolbarHeight(event.nativeEvent.layout.height)}
+        >
           <View style={styles.titleRow}>
             {continent && onBack && (
               <Pressable style={[styles.round, styles.back]} accessibilityRole="button" accessibilityLabel={t('common.back')} onPress={onBack} hitSlop={6}>
@@ -184,6 +187,7 @@ const styles = StyleSheet.create({
   ocean: { flex: 1, backgroundColor: OCEAN },
   viewport: { flex: 1 },
   toolbar: { position: 'absolute', top: 0, start: 0, end: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingTop: 8, gap: 8 },
+  compactToolbar: { paddingTop: 3 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', ...tokens.shadow.card },
   back: { backgroundColor: tokens.color.surface },

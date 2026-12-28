@@ -1,9 +1,11 @@
-import { continentAt, europeAspect, placements, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
+import { africaAspect, continentAt, europeAspect, placements, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
 
 type Point = { x: number; y: number };
 type Rect = Point & { width: number; height: number };
 
-const EUROPE_HEIGHT_SCALE = 1.32;
+const EUROPE_HEIGHT_SCALE = 1.32 * 1.08;
+const AFRICA_HEIGHT_SCALE = 1.12;
+const ANTARCTICA_ASPECT = 1400 / 286; // placeholder-antarctica-wide.webp
 export const TILE_LIFT = 2.5;
 
 /**
@@ -21,24 +23,37 @@ export function worldLayout(width: number, height: number) {
     const h = box.height * s;
     return { x: (box.x + box.width / 2) * sx - w / 2, y: (box.y + box.height / 2) * sy - h / 2, width: w, height: h };
   };
-  // Anchor Europe above Africa at its native aspect. On short stages move the
-  // southern tiles only as far as needed to keep ocean visible at peak lift.
-  const gap = Math.max(TILE_LIFT + 2.5, 9 * s);
-  const top = TILE_LIFT + 0.5;
+  // Anchor Europe above Africa with ocean visible throughout their independent lifts.
+  const gap = Math.max(TILE_LIFT + 2, 8 * s);
   const original = baseTile('europe');
   const africa = baseTile('africa');
   const asia = baseTile('asia');
   const antarctica = baseTile('antarctica');
-  const available = height - top - 2 * gap - africa.height - antarctica.height;
-  const h = Math.min(original.height * EUROPE_HEIGHT_SCALE, available);
+  const h = original.height * EUROPE_HEIGHT_SCALE;
   const w = h * europeAspect;
-  africa.y = Math.max(africa.y, top + h + gap);
-  antarctica.y = Math.max(antarctica.y, africa.y + africa.height + gap);
+  africa.height *= AFRICA_HEIGHT_SCALE;
+  const africaWidth = africa.height * africaAspect;
+  africa.x += (africa.width - africaWidth) / 2;
+  africa.width = africaWidth;
+  africa.y = Math.max(africa.y, TILE_LIFT + h + gap);
+  asia.x = Math.max(asia.x, africa.x + africa.width + gap);
   const europe = {
     x: Math.min(original.x + (original.width - w) / 2, asia.x - w - gap),
-    y: africa.y - gap - h,
+    y: africa.y - (gap + h),
     width: w, height: h,
   };
+  // On short screens the ice shelf fits below the Indian Ocean. Keeping it
+  // there leaves room for its Arabic label without shrinking the entire map.
+  const south = africa.y + africa.height + gap;
+  if (south + antarctica.height <= height) {
+    antarctica.y = Math.max(antarctica.y, south);
+  } else {
+    const oceania = baseTile('oceania');
+    antarctica.x = africa.x + africa.width + gap;
+    antarctica.height = Math.min(antarctica.height, height - (oceania.y + oceania.height) - gap - 3);
+    antarctica.width = antarctica.height * ANTARCTICA_ASPECT;
+    antarctica.y = height - antarctica.height - 3;
+  }
   // Close a third of the spare water on wider phones without joining the tiles.
   const spare = Math.max(0, asia.x - (europe.x + w) - gap);
   asia.x -= Math.min(18 * s, spare / 3);
