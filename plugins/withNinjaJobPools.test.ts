@@ -6,7 +6,7 @@ const { addNinjaJobPools } = require('./withNinjaJobPools.js') as {
   addNinjaJobPools: (contents: string, size: number) => string;
 };
 
-const ROOT = 'apply plugin: "expo-root-project"\napply plugin: "com.facebook.react.rootproject"\n';
+const ROOT = "rootProject.name = 'Atlas Tales'\ninclude ':app'\n";
 
 describe('addNinjaJobPools', () => {
   it('appends a CMake job pool for every Android library and the app', () => {
@@ -14,6 +14,7 @@ describe('addNinjaJobPools', () => {
     expect(out.startsWith(ROOT.trimEnd())).toBe(true);
     expect(out).toContain('"-DCMAKE_JOB_POOLS=atlas=2", "-DCMAKE_JOB_POOL_COMPILE=atlas", "-DCMAKE_JOB_POOL_LINK=atlas"');
     expect(out).toContain('["com.android.library", "com.android.application"]');
+    expect(out).toContain('gradle.beforeProject');
     expect(out).toContain('finalizeDsl');
   });
 

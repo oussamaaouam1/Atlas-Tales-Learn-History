@@ -3,20 +3,22 @@
 // Why: the free EAS Android worker (4 vCPU, 15.6 GB) froze or ran out of memory
 // in four builds while several CMake builds ran Ninja at full width (backlog #177).
 // AGP runs Ninja directly, so CMAKE_BUILD_PARALLEL_LEVEL has no effect; a CMake job
-// pool does. Applied in finalizeDsl so library build scripts cannot overwrite it.
-const { withProjectBuildGradle } = require('expo/config-plugins');
+// pool does. The hook lives in settings.gradle (gradle.beforeProject), so it is
+// registered before any project is evaluated: from the root build.gradle it was too
+// late, because expo-root-project evaluates library projects early.
+const { withSettingsGradle } = require('expo/config-plugins');
 
 const MARKER = '// @atlas-ninja-job-pools';
 
-/** Groovy appended to android/build.gradle. */
+/** Groovy appended to android/settings.gradle. */
 function ninjaJobPoolsGradle(size) {
   return `
 ${MARKER}
-def atlasNinjaArgs = ["-DCMAKE_JOB_POOLS=atlas=${size}", "-DCMAKE_JOB_POOL_COMPILE=atlas", "-DCMAKE_JOB_POOL_LINK=atlas"]
-subprojects { sub ->
+gradle.beforeProject { project ->
+  def atlasNinjaArgs = ["-DCMAKE_JOB_POOLS=atlas=${size}", "-DCMAKE_JOB_POOL_COMPILE=atlas", "-DCMAKE_JOB_POOL_LINK=atlas"]
   ["com.android.library", "com.android.application"].each { pluginId ->
-    sub.plugins.withId(pluginId) {
-      sub.androidComponents.finalizeDsl { ext ->
+    project.plugins.withId(pluginId) {
+      project.androidComponents.finalizeDsl { ext ->
         ext.defaultConfig.externalNativeBuild.cmake.arguments(*atlasNinjaArgs)
       }
     }
@@ -34,9 +36,9 @@ function addNinjaJobPools(contents, size) {
 /** @type {import('expo/config-plugins').ConfigPlugin<{ size?: number } | void>} */
 const withNinjaJobPools = (config, props) => {
   const size = (props && props.size) || 2;
-  return withProjectBuildGradle(config, (cfg) => {
+  return withSettingsGradle(config, (cfg) => {
     if (cfg.modResults.language !== 'groovy') {
-      throw new Error('withNinjaJobPools: android/build.gradle is not Groovy; update the plugin.');
+      throw new Error('withNinjaJobPools: android/settings.gradle is not Groovy; update the plugin.');
     }
     cfg.modResults.contents = addNinjaJobPools(cfg.modResults.contents, size);
     return cfg;
