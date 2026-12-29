@@ -31,7 +31,7 @@ test.each([
   for (const stage of [{ width: 915, height: 349 }, { width: 750, height: 322 }, { width: 1180, height: 723 }]) {
     const layout = worldLayout(stage.width, stage.height);
     const tile = layout.tile(key);
-    if (key === 'europe' || key === 'africa') expect(tile.width / tile.height).toBeCloseTo(info.width / info.height, 6);
+    if (key !== 'asia') expect(tile.width / tile.height).toBeCloseTo(info.width / info.height, 6);
     const tip = placePin(layout.story(lat, lng), stage, WORLD_PIN_SIZE);
     expect(tip.x).toBeCloseTo(tile.x + point.x * tile.width);
     expect(tip.y).toBeCloseTo(tile.y + point.y * tile.height);
@@ -40,5 +40,31 @@ test.each([
     for (let row = y; row <= end; row++) {
       expect(data[row * info.width + x]).toBeGreaterThan(200);
     }
+  }
+});
+
+// Transparent corners can overlap. The later tile's entire rectangular tap
+// target must still miss the earlier painting, even at the peak of its lift.
+test.each([
+  ['northAmerica', 'southAmerica', 'north-america'],
+  ['southAmerica', 'antarctica', 'south-america'],
+] as const)('%s stays clear of the %s tap target', async (key, next, asset) => {
+  const { data, info } = await sharp(`assets/map/placeholder-${asset}.webp`)
+    .extractChannel('alpha').raw().toBuffer({ resolveWithObject: true });
+  for (const [width, height] of [[915, 349], [750, 322], [1180, 723], [800, 408]] as const) {
+    const { tile } = worldLayout(width, height);
+    const art = tile(key);
+    const target = tile(next);
+    const firstRow = Math.floor((target.y - TILE_LIFT - art.y) * info.height / art.height);
+    let east = 0;
+    for (let y = Math.max(0, firstRow); y < info.height; y++) {
+      for (let x = info.width - 1; x >= east; x--) {
+        if (data[y * info.width + x]! >= 100) {
+          east = x + 1;
+          break;
+        }
+      }
+    }
+    expect(art.x + east * art.width / info.width).toBeLessThan(target.x - 1);
   }
 });

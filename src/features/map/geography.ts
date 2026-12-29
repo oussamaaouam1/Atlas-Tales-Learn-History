@@ -9,6 +9,8 @@ export const worldHeight = 510;
 // Native painting proportions shared by both zoom levels.
 export const europeAspect = 850 / 785;
 export const africaAspect = 793 / 850;
+export const northAmericaAspect = 816 / 850;
+export const southAmericaAspect = 583 / 850;
 
 type Box = { x: number; y: number; width: number; height: number };
 /** Where each painted continent sits on the illustrated world (1000 × 510 units). */

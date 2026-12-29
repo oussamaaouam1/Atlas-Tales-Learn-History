@@ -17,6 +17,7 @@ describe('worldLayout fits any screen without cropping', () => {
       expect(rect.y + rect.height).toBeLessThanOrEqual(height + 0.01);
       const box = placements[continent];
       const aspect = continent === 'europe' ? 850 / 785 : continent === 'africa' ? 793 / 850
+        : continent === 'northAmerica' ? 816 / 850 : continent === 'southAmerica' ? 583 / 850
         : continent === 'antarctica' && rect.x > width / 2 ? 1400 / 286 : box.width / box.height;
       expect(rect.width / rect.height).toBeCloseTo(aspect, 5);
     }
@@ -46,6 +47,42 @@ describe('worldLayout fits any screen without cropping', () => {
       if (ice.y - TILE_LIFT < africa.y + africa.height) {
         expect(ice.x).toBeGreaterThan(africa.x + africa.width);
         expect(ice.y - TILE_LIFT).toBeGreaterThan(tile('oceania').y + tile('oceania').height);
+      }
+    },
+  );
+
+  test('the S25 keeps the other five tiles at their #179 positions and sizes', () => {
+    const { tile } = worldLayout(915, 349);
+    const expected = {
+      europe: [405.621, 2.5, 153.169, 141.456],
+      africa: [382.606, 149.430, 158.023, 169.381],
+      asia: [580.473, 13.002, 245.669, 166.288],
+      oceania: [698.477, 173.816, 153.971, 121.124],
+      antarctica: [546.103, 300.414, 223.150, 45.586],
+    } as const;
+    for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
+      const { x, y, width, height } = tile(key);
+      const [x0, y0, w, h] = expected[key];
+      expect(x).toBeCloseTo(x0);
+      expect(y).toBeCloseTo(y0);
+      expect(width).toBeCloseTo(w);
+      expect(height).toBeCloseTo(h);
+    }
+  });
+
+  test.each([[915, 349], [750, 322], [1180, 723]])(
+    '%d x %d enlarges and lowers the Americas while keeping the Atlantic clear',
+    (width, height) => {
+      const { tile, s, sy } = worldLayout(width, height);
+      for (const key of ['northAmerica', 'southAmerica'] as const) {
+        const rect = tile(key);
+        const old = placements[key];
+        expect(rect.width * rect.height).toBeCloseTo(old.width * old.height * s * s * 1.09);
+        expect(rect.y + rect.height / 2).toBeGreaterThan((old.y + old.height / 2) * sy);
+        expect(rect.y).toBeGreaterThanOrEqual(TILE_LIFT);
+        expect(rect.y + rect.height).toBeLessThan(height);
+        expect(rect.x).toBeGreaterThan(0);
+        expect(rect.x + rect.width).toBeLessThan(Math.min(tile('africa').x, tile('europe').x));
       }
     },
   );

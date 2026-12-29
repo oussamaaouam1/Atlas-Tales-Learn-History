@@ -1,10 +1,14 @@
-import { africaAspect, continentAt, europeAspect, placements, storyPoint, worldHeight, worldWidth, type Continent } from './geography';
+import {
+  africaAspect, continentAt, europeAspect, northAmericaAspect, placements,
+  southAmericaAspect, storyPoint, worldHeight, worldWidth, type Continent,
+} from './geography';
 
 type Point = { x: number; y: number };
 type Rect = Point & { width: number; height: number };
 
 const EUROPE_HEIGHT_SCALE = 1.32 * 1.08;
 const AFRICA_HEIGHT_SCALE = 1.12;
+const AMERICAS_AREA_SCALE = 1.09;
 const ANTARCTICA_ASPECT = 1400 / 286; // placeholder-antarctica-wide.webp
 export const TILE_LIFT = 2.5;
 
@@ -57,11 +61,40 @@ export function worldLayout(width: number, height: number) {
   // Close a third of the spare water on wider phones without joining the tiles.
   const spare = Math.max(0, asia.x - (europe.x + w) - gap);
   asia.x -= Math.min(18 * s, spare / 3);
+
+  // The old boxes stretched the Americas horizontally. Grow the painted area
+  // while using each WebP's native proportions and leaving the other tiles fixed.
+  const resizeAmerica = (key: 'northAmerica' | 'southAmerica', aspect: number) => {
+    const box = baseTile(key);
+    const h = Math.sqrt(box.width * box.height * AMERICAS_AREA_SCALE / aspect);
+    return { ...box, width: h * aspect, height: h };
+  };
+  const northAmerica = resizeAmerica('northAmerica', northAmericaAspect);
+  const southAmerica = resizeAmerica('southAmerica', southAmericaAspect);
+
+  // On wide stages South America sits east of the Caribbean. On narrower
+  // stages tuck it below the islands, keeping Panama clear of its tap target.
+  southAmerica.x = Math.min(southAmerica.x + 24 * s, africa.x - 7 * s - southAmerica.width);
+  const stack = southAmerica.x < 0.91 * northAmerica.width + 2 * s;
+  const dx = stack ? 0.74 : 0.91;
+  const dy = stack ? 0.86 : 0.65;
+  const limit = height - 3;
+  const fit = Math.min(1, (limit - TILE_LIFT) / (dy * northAmerica.height + southAmerica.height));
+  for (const rect of [northAmerica, southAmerica]) {
+    rect.width *= fit;
+    rect.height *= fit;
+  }
+  northAmerica.x = Math.max(2 * s, Math.min(northAmerica.x - 4 * s, southAmerica.x - dx * northAmerica.width));
+  southAmerica.y = Math.min(limit - southAmerica.height, Math.max(southAmerica.y + 7 * s, TILE_LIFT + dy * northAmerica.height));
+  northAmerica.y = Math.min(northAmerica.y + 6 * s, southAmerica.y - dy * northAmerica.height);
+
   const tile = (continent: Continent): Rect => {
     if (continent === 'europe') return europe;
     if (continent === 'asia') return asia;
     if (continent === 'africa') return africa;
     if (continent === 'antarctica') return antarctica;
+    if (continent === 'northAmerica') return northAmerica;
+    if (continent === 'southAmerica') return southAmerica;
     return baseTile(continent);
   };
   /** Open-ocean positions (waves, boat, compass) spread with the continents. */
